@@ -1,0 +1,55 @@
+{
+  "quant_exposed_window": "2025-10-21 to 2026-10-23",
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Chronological split (train<=2021-09-29, val<=2023-03-09, test>2023-03-09) with strict_window_isolation=True and train-only scaler. Test period overlaps Quant exposed window (2025-10-21..2026-10-23).",
+      "evidence": "train_model.py lines 193-214, 275-287",
+      "source_file": "trained_agents/01_momentum/train_model.py",
+      "reference": "eligible_rows",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "No train/val leakage; note test overlaps exposed Quant window."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Chronological split (train<=2018-08-10, val<=2020-03-30, test>2020-03-30) with strict_window_isolation=True and outcome purging (_OUTCOME_END <= split_end). No leakage.",
+      "evidence": "sp02_nb_code.py lines 570-597, 710",
+      "source_file": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "reference": "eligible_rows",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "No train/val leakage."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Boundary window overlap: strict_window_isolation is NOT enforced in eligible_rows() (only ROW_IN_SYM >= L-1), so the first 29 bars of val and test have 30-bar input sequences overlapping the prior split. Also test overlaps exposed Quant window.",
+      "evidence": "train_indian_market_sp03.py lines 287-295",
+      "source_file": "trained_agents/03_trend_following/train_indian_market_sp03.py",
+      "reference": "eligible_rows",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "Enforce win_start >= split_start (strict_window_isolation) in future runs."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Chronological split (train<=2019-10-16, val<=2021-02-10, test>2021-02-10) with strict_window_isolation and outcome purging. No train/val leakage.",
+      "evidence": "sp04_nb_code.py eligible_rows",
+      "source_file": "trained_agents/04_breakout/04_breakout_policy.ipynb",
+      "reference": "eligible_rows",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "No train/val leakage."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Chronological split (train<=2021-09-03, val<=2022-10-24, test>2022-12-07) with strict_window_isolation=True. However, unseen_holdout_cohort accuracy collapses to 86.42% (bal_acc=46.02%, SELL F1=0.000) vs 98.15% on main test.",
+      "evidence": "run_sp05_training.py lines 292-302 & evaluation_metrics.json lines 400-505",
+      "source_file": "trained_agents/05_risk_aware/run_sp05_training.py",
+      "reference": "eligible_rows",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Investigate why SP-05 fails to generalize to unseen_holdout_cohort."
+    }
+  ]
+}

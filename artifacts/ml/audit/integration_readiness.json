@@ -1,0 +1,75 @@
+{
+  "proposed_common_contract": [
+    "model_id",
+    "model_version",
+    "symbol",
+    "timestamp",
+    "prediction",
+    "direction",
+    "confidence",
+    "probability",
+    "expected_return",
+    "prediction_horizon",
+    "estimated_risk",
+    "uncertainty",
+    "regime",
+    "data_quality_status"
+  ],
+  "models": {
+    "SP-01": {
+      "source_integrity": "READY",
+      "training_integrity": "READY",
+      "data_integrity": "RESEARCH ONLY",
+      "statistical_validity": "RESEARCH ONLY",
+      "predictive_performance": "NOT READY",
+      "regime_robustness": "NOT READY",
+      "inference_reliability": "READY",
+      "quant_integration_readiness": "NOT READY",
+      "overall": "NOT READY"
+    },
+    "SP-02": {
+      "source_integrity": "READY",
+      "training_integrity": "CONDITIONALLY READY",
+      "data_integrity": "NOT READY",
+      "statistical_validity": "RESEARCH ONLY",
+      "predictive_performance": "NOT READY",
+      "regime_robustness": "NOT READY",
+      "inference_reliability": "READY",
+      "quant_integration_readiness": "NOT READY",
+      "overall": "NOT READY"
+    },
+    "SP-03": {
+      "source_integrity": "READY",
+      "training_integrity": "READY",
+      "data_integrity": "NOT READY",
+      "statistical_validity": "RESEARCH ONLY",
+      "predictive_performance": "NOT READY",
+      "regime_robustness": "RESEARCH ONLY",
+      "inference_reliability": "READY",
+      "quant_integration_readiness": "NOT READY",
+      "overall": "NOT READY"
+    },
+    "SP-04": {
+      "source_integrity": "READY",
+      "training_integrity": "READY",
+      "data_integrity": "NOT READY",
+      "statistical_validity": "RESEARCH ONLY",
+      "predictive_performance": "NOT READY",
+      "regime_robustness": "NOT READY",
+      "inference_reliability": "READY",
+      "quant_integration_readiness": "NOT READY",
+      "overall": "NOT READY"
+    },
+    "SP-05": {
+      "source_integrity": "READY",
+      "training_integrity": "READY",
+      "data_integrity": "READY",
+      "statistical_validity": "RESEARCH ONLY",
+      "predictive_performance": "NOT READY",
+      "regime_robustness": "RESEARCH ONLY",
+      "inference_reliability": "READY",
+      "quant_integration_readiness": "CONDITIONALLY READY (RiskController gate only; neural policy NOT READY)",
+      "overall": "RESEARCH ONLY"
+    }
+  }
+}

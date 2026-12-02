@@ -1,0 +1,262 @@
+{
+  "regime_definition": "Causal NIFTY 50 20d return (>3% bull, <-3% bear, else sideways) and 20d realized vol vs 2020-2023 median",
+  "per_model_regime_5d_returns": {
+    "SP-01": {
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 527,
+          "buy_mean_5d": 0.00045,
+          "sell_n": 100,
+          "sell_mean_5d": -0.004568
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 46,
+          "buy_mean_5d": -0.000435,
+          "sell_n": 449,
+          "sell_mean_5d": 0.005763
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 892,
+          "buy_mean_5d": 0.00237,
+          "sell_n": 643,
+          "sell_mean_5d": 0.003877
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 178,
+          "buy_mean_5d": 0.00838,
+          "sell_n": 210,
+          "sell_mean_5d": 0.004336
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1287,
+          "buy_mean_5d": 0.000652,
+          "sell_n": 982,
+          "sell_mean_5d": 0.003781
+        }
+      }
+    },
+    "SP-02": {
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 23,
+          "buy_mean_5d": -0.003212,
+          "sell_n": 201,
+          "sell_mean_5d": 0.004619
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 78,
+          "buy_mean_5d": 0.002195,
+          "sell_n": 12,
+          "sell_mean_5d": -0.006306
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 197,
+          "buy_mean_5d": -0.000395,
+          "sell_n": 267,
+          "sell_mean_5d": -0.001456
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 22,
+          "buy_mean_5d": 0.006295,
+          "sell_n": 81,
+          "sell_mean_5d": 0.004353
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 276,
+          "buy_mean_5d": -0.000431,
+          "sell_n": 399,
+          "sell_mean_5d": 0.000279
+        }
+      }
+    },
+    "SP-03": {
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 598,
+          "buy_mean_5d": 0.002321,
+          "sell_n": 121,
+          "sell_mean_5d": -0.000927
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 24,
+          "buy_mean_5d": -0.000913,
+          "sell_n": 310,
+          "sell_mean_5d": 0.005911
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 1175,
+          "buy_mean_5d": 0.003141,
+          "sell_n": 390,
+          "sell_mean_5d": 0.002621
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 243,
+          "buy_mean_5d": 0.011114,
+          "sell_n": 217,
+          "sell_mean_5d": 0.006848
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1554,
+          "buy_mean_5d": 0.001516,
+          "sell_n": 604,
+          "sell_mean_5d": 0.00208
+        }
+      }
+    },
+    "SP-04": {
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 138,
+          "buy_mean_5d": -0.002334,
+          "sell_n": 5,
+          "sell_mean_5d": 0.019394
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 9,
+          "buy_mean_5d": 0.002163,
+          "sell_n": 45,
+          "sell_mean_5d": 0.015733
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 123,
+          "buy_mean_5d": -0.000506,
+          "sell_n": 76,
+          "sell_mean_5d": -0.00077
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 52,
+          "buy_mean_5d": 0.003664,
+          "sell_n": 14,
+          "sell_mean_5d": 0.007096
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 218,
+          "buy_mean_5d": -0.002547,
+          "sell_n": 112,
+          "sell_mean_5d": 0.005777
+        }
+      }
+    },
+    "SP-05": {
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 641,
+          "buy_mean_5d": 0.005893,
+          "sell_n": 0,
+          "sell_mean_5d": null
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 34,
+          "buy_mean_5d": -0.011083,
+          "sell_n": 1,
+          "sell_mean_5d": -0.008299
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 1300,
+          "buy_mean_5d": 0.001573,
+          "sell_n": 18,
+          "sell_mean_5d": 0.010764
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 118,
+          "buy_mean_5d": 0.001981,
+          "sell_n": 0,
+          "sell_mean_5d": null
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1857,
+          "buy_mean_5d": 0.002807,
+          "sell_n": 19,
+          "sell_mean_5d": 0.00976
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "BUY 5d return is +0.045% in bull, -0.044% in bear, +0.237% in sideways; SELL 5d return is +0.576% in bear (shorting into bounces).",
+      "evidence": "cross_model_empirical.json SP-01 by_regime",
+      "source_file": "artifacts/ml/audit/regime_robustness_report.json",
+      "reference": "SP-01",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Short signals fail in bear/sideways."
+    },
+    {
+      "model": "SP-02",
+      "finding": "BUY 5d return is +0.220% in bear (mean reversion works slightly on dips) but -0.321% in bull and -0.040% in sideways.",
+      "evidence": "cross_model_empirical.json SP-02 by_regime",
+      "source_file": "artifacts/ml/audit/regime_robustness_report.json",
+      "reference": "SP-02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Restrict to oversold bear-market bounces if researched further."
+    },
+    {
+      "model": "SP-03",
+      "finding": "BUY 5d return is +0.232% in bull, +0.314% in sideways, +1.111% in high_vol; SELL 5d return is +0.591% in bear (wrong sign for shorts).",
+      "evidence": "cross_model_empirical.json SP-03 by_regime",
+      "source_file": "artifacts/ml/audit/regime_robustness_report.json",
+      "reference": "SP-03",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "Disable shorting; evaluate long-only in trending regimes."
+    },
+    {
+      "model": "SP-04",
+      "finding": "BUY 5d return is negative in bull (-0.233%) and sideways (-0.051%); SELL 5d return is +1.573% in bear (wrong sign).",
+      "evidence": "cross_model_empirical.json SP-04 by_regime",
+      "source_file": "artifacts/ml/audit/regime_robustness_report.json",
+      "reference": "SP-04",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Not robust across regimes."
+    },
+    {
+      "model": "SP-05",
+      "finding": "BUY 5d return is +0.589% in bull (n=641) and +0.157% in sideways, but -1.108% in bear (n=34). Virtually never issues SELL (n=19 in 10,595 obs).",
+      "evidence": "cross_model_empirical.json SP-05 by_regime",
+      "source_file": "artifacts/ml/audit/regime_robustness_report.json",
+      "reference": "SP-05",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "Bear-market BUY filter needed."
+    }
+  ]
+}

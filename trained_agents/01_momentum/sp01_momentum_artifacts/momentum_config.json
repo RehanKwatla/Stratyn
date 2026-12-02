@@ -1,0 +1,74 @@
+{
+  "model_name": "SP-01 Momentum Policy",
+  "policy_id": "SP-01",
+  "version": "1.0.0",
+  "artifact": "momentum_policy.pt",
+  "seq_len": 30,
+  "allow_short": true,
+  "temperature": 1.6685593128204346,
+  "model": {
+    "n_features": 30,
+    "n_static": 6,
+    "n_actions": 4,
+    "encoder": "gru",
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.25,
+    "static_hidden": 16,
+    "head_hidden": 64
+  },
+  "action_space": {
+    "0": "HOLD",
+    "1": "BUY",
+    "2": "SELL",
+    "3": "EXIT"
+  },
+  "label_source": "strategy_derived_proxy",
+  "label_note": "Labels are strategy-derived proxy labels from a rule-based momentum strategy, NOT human demonstrations.",
+  "confidence_definition": "temperature-calibrated probability of the chosen action after masking invalid actions",
+  "execution_convention": "decision at close of bar t, fill at open of bar t+1",
+  "data": {
+    "symbols": [
+      "RELIANCE",
+      "TCS",
+      "INFY",
+      "HDFCBANK",
+      "ICICIBANK",
+      "SBIN",
+      "ITC",
+      "HINDUNILVR",
+      "LT",
+      "BHARTIARTL",
+      "TATASTEEL",
+      "SUNPHARMA"
+    ],
+    "benchmark": "NIFTY 50",
+    "start_date": "2007-09-17",
+    "end_date": "2026-10-26",
+    "train_end": "2021-09-29",
+    "val_end": "2023-03-09",
+    "source": "Indian Market Historical OHLCV (adjusted)"
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 7,
+    "grad_clip": 1.0,
+    "input_noise_std": 0.02,
+    "max_class_weight": 10.0,
+    "scaler_clip": 5.0,
+    "seed": 42,
+    "best_epoch": 27,
+    "class_weights": [
+      0.48983436822891235,
+      9.275864601135254,
+      11.247823715209961,
+      0.7366607189178467
+    ],
+    "n_train_samples": 116280,
+    "duration_seconds": 599.9170317649841
+  },
+  "intended_use": "research and paper trading only; not a recommendation to trade real money"
+}

@@ -1,0 +1,18 @@
+{
+  "area_statuses": {
+    "Quant behavioural preservation": "PASS (signal-level) / FAIL (CoordinatedQuantEngine path not used)",
+    "ML inference preservation": "PASS",
+    "Output contract": "PASS",
+    "Market context": "PASS",
+    "Signal fusion": "PASS",
+    "Conflict handling": "PASS",
+    "Risk enforcement": "PASS (when healthy) / FAIL (no crash fail-safe)",
+    "Execution accounting": "FAIL (ExecutionSimulator disconnected from orchestrator)",
+    "Data integrity": "FAIL (V1 ML unadjusted prices in SP-02/03/04)",
+    "Walk-forward validation": "FAIL",
+    "Failure resilience": "FAIL (unhandled adapter/RiskController exceptions in orchestrator)",
+    "Incremental ML value": "NOT DEMONSTRATED",
+    "Meta-RL interface readiness": "NOT READY"
+  },
+  "overall_classification": "C \u2014 INTEGRATION DEFECTS REQUIRE CORRECTION (and B: ECONOMIC VALUE NOT DEMONSTRATED)"
+}

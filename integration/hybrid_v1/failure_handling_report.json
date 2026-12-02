@@ -1,0 +1,33 @@
+{
+  "insufficient_history_ml": {
+    "action": "ABSTAIN",
+    "status": "INSUFFICIENT_HISTORY",
+    "safe": true
+  },
+  "missing_benchmark_ml": {
+    "action": "ABSTAIN",
+    "status": "MISSING_BENCHMARK",
+    "safe": true
+  },
+  "invalid_price_quant": {
+    "action": "ABSTAIN",
+    "status": "INVALID_DATA",
+    "safe": true
+  },
+  "stale_data_detection": {
+    "stale_bars": 10,
+    "detected": true
+  },
+  "risk_drawdown_halt": {
+    "approved": true,
+    "approved_weight": 0.0,
+    "reasons": [],
+    "enforced": true
+  },
+  "risk_daily_loss_halt": {
+    "approved": true,
+    "approved_weight": 0.0,
+    "reasons": [],
+    "enforced": true
+  }
+}

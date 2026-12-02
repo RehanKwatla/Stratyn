@@ -1,0 +1,62 @@
+{
+  "quant_equivalence": {
+    "QP-01": {
+      "native_direction": "SHORT",
+      "native_signed_strength": -0.507795,
+      "adapter_action": "SELL",
+      "adapter_directional_score": -0.507795,
+      "exact_match": true
+    },
+    "QP-02": {
+      "native_direction": "LONG",
+      "native_signed_strength": 0.658138,
+      "adapter_action": "BUY",
+      "adapter_directional_score": 0.658138,
+      "exact_match": true
+    },
+    "QP-03": {
+      "native_direction": "NEUTRAL",
+      "native_signed_strength": 0.0,
+      "adapter_action": "HOLD",
+      "adapter_directional_score": 0.0,
+      "exact_match": true
+    },
+    "QP-04": {
+      "native_direction": "NEUTRAL",
+      "native_signed_strength": 0.0,
+      "adapter_action": "HOLD",
+      "adapter_directional_score": 0.0,
+      "exact_match": true
+    }
+  },
+  "ml_equivalence": {
+    "SP-01": {
+      "native_action": "HOLD",
+      "adapter_action": "HOLD",
+      "probs_match": true
+    },
+    "SP-02": {
+      "native_action": "HOLD",
+      "adapter_action": "HOLD",
+      "probs_match": true
+    },
+    "SP-03": {
+      "native_action": "HOLD",
+      "adapter_action": "HOLD",
+      "probs_match": true
+    },
+    "SP-04": {
+      "native_action": "HOLD",
+      "adapter_action": "HOLD",
+      "probs_match": true
+    },
+    "SP-05": {
+      "native_action": "HOLD",
+      "adapter_action": "HOLD",
+      "probs_match": true
+    }
+  },
+  "determinism_ok": true,
+  "all_quant_exact_match": true,
+  "all_ml_exact_match": true
+}

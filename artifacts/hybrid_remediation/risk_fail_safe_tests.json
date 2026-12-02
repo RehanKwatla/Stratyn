@@ -1,0 +1,11 @@
+{
+  "risk_controller_exception": {
+    "passed": true
+  },
+  "invalid_portfolio_state": {
+    "passed": true
+  },
+  "missing_sector_mapping": {
+    "passed": true
+  }
+}

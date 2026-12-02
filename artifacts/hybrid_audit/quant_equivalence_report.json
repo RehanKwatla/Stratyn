@@ -1,0 +1,112 @@
+{
+  "signal_level_equivalence_tests": 36,
+  "all_signal_exact_match": true,
+  "max_score_diff": 0.0,
+  "sample_rows": [
+    {
+      "symbol": "HDFCBANK",
+      "date": "2024-01-15",
+      "component_id": "QP-01",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2024-01-15",
+      "component_id": "QP-02",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2024-01-15",
+      "component_id": "QP-03",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2024-01-15",
+      "component_id": "QP-04",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2025-03-10",
+      "component_id": "QP-01",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2025-03-10",
+      "component_id": "QP-02",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2025-03-10",
+      "component_id": "QP-03",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "date": "2025-03-10",
+      "component_id": "QP-04",
+      "ts_match": true,
+      "score_diff": 0.0,
+      "conf_diff": 0.0,
+      "exp_ret_diff": 0.0,
+      "risk_diff": 0.0,
+      "exact_match": true
+    }
+  ],
+  "coordinated_engine_comparison": {
+    "coordinated_engine_uses": [
+      "StrategyOrchestrator",
+      "SignalAggregator",
+      "ConflictResolver(majority_voting)",
+      "PositionSizer(equal_strategy)",
+      "ExecutionSimulator",
+      "BacktestPortfolio"
+    ],
+    "hybrid_orchestrator_uses": [
+      "QuantSpecialistAdapter",
+      "SignalFusionEngine(quant_only)",
+      "RiskController(evaluate_order)"
+    ],
+    "finding": "Signal-level outputs match 100% (0.0 diff), BUT HybridIntelligenceOrchestrator does NOT invoke CoordinatedQuantEngine's SignalAggregator, PositionSizer, ExecutionSimulator, or BacktestPortfolio. Phase 3 backtests used a standalone loop in run_phase3_validation.py.",
+    "severity": "MEDIUM"
+  }
+}

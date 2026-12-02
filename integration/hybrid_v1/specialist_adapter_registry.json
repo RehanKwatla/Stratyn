@@ -1,0 +1,34 @@
+{
+  "quant_adapters": [
+    "QP-01",
+    "QP-02",
+    "QP-03",
+    "QP-04"
+  ],
+  "ml_adapters": [
+    "SP-01",
+    "SP-02",
+    "SP-03",
+    "SP-04",
+    "SP-05"
+  ],
+  "matched_pairs": [
+    [
+      "QP-01",
+      "SP-01"
+    ],
+    [
+      "QP-02",
+      "SP-02"
+    ],
+    [
+      "QP-03",
+      "SP-03"
+    ],
+    [
+      "QP-04",
+      "SP-04"
+    ]
+  ],
+  "risk_gate": "quant_layer.models.quant_engine.portfolio_risk_quant.risk_controller.RiskController"
+}

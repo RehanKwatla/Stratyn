@@ -1,0 +1,19 @@
+{
+  "schema": "UnifiedSpecialistOutput",
+  "fields": [
+    "component_id",
+    "component_type",
+    "timestamp",
+    "symbol",
+    "action",
+    "directional_score",
+    "confidence",
+    "expected_return",
+    "risk_estimate",
+    "position_state",
+    "data_quality_status",
+    "model_or_config_version",
+    "inference_latency",
+    "diagnostic_metadata"
+  ]
+}

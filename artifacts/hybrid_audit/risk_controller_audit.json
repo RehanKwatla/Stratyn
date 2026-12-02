@@ -1,0 +1,11 @@
+{
+  "drawdown_halt_enforced": true,
+  "daily_loss_halt_enforced": true,
+  "risk_controller_crash_failsafe": false,
+  "inactive_risk_checks_in_orchestrator": [
+    "sector_map=None",
+    "return_correlations=None",
+    "sp05_RiskController_not_wired"
+  ],
+  "sp05_separation_verified": true
+}

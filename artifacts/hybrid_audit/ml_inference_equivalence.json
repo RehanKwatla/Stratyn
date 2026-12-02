@@ -1,0 +1,28 @@
+{
+  "n_tests": 30,
+  "all_exact_match": true,
+  "max_prob_diff": 0.0,
+  "edge_cases": {
+    "nan_last_bar": {
+      "SP-01": "HOLD",
+      "SP-02": "HOLD",
+      "SP-03": "HOLD",
+      "SP-04": "HOLD",
+      "SP-05": "HOLD"
+    },
+    "extreme_50pct_jump": {
+      "SP-01": "HOLD",
+      "SP-02": "HOLD",
+      "SP-03": "HOLD",
+      "SP-04": "HOLD",
+      "SP-05": "HOLD"
+    },
+    "insufficient_history": {
+      "SP-01": "INSUFFICIENT_HISTORY",
+      "SP-02": "INSUFFICIENT_HISTORY",
+      "SP-03": "INSUFFICIENT_HISTORY",
+      "SP-04": "INSUFFICIENT_HISTORY",
+      "SP-05": "INSUFFICIENT_HISTORY"
+    }
+  }
+}

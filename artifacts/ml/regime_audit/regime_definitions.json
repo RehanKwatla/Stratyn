@@ -1,0 +1,95 @@
+{
+  "evaluation_window": {
+    "start": "2023-04-03",
+    "end": "2026-10-23",
+    "n_days": 842,
+    "n_stocks": 30
+  },
+  "exposed_quant_window": {
+    "start": "2025-10-21",
+    "end": "2026-10-23",
+    "note": "Previously exposed in Quant research; reported separately as well as combined."
+  },
+  "mutual_exclusivity": "The 5 dimensions (A-E) are independent and overlapping (each bar has one label per dimension). The composite_regime is mutually exclusive across 6 states.",
+  "dimensions": {
+    "A_market_direction": {
+      "source": "NIFTY 50 (causal)",
+      "rules": {
+        "Bullish": "ret_20 > 0.02 AND ret_60 > 0.02 AND ema20 > ema50",
+        "Bearish": "ret_20 < -0.02 AND ret_60 < -0.02 AND ema20 < ema50",
+        "Sideways": "|ret_20| <= 0.02 AND |ret_60| <= 0.04",
+        "Transition": "All other conflicting / transitional states"
+      },
+      "counts": {
+        "Transition": 288,
+        "Bullish": 236,
+        "Sideways": 207,
+        "Bearish": 109
+      }
+    },
+    "B_volatility": {
+      "source": "NIFTY 50 20d realized vol 252d causal percentile",
+      "rules": {
+        "Low": "pct < 0.33",
+        "Medium": "0.33 <= pct <= 0.67",
+        "High": "pct > 0.67"
+      },
+      "counts": {
+        "Low": 324,
+        "High": 305,
+        "Medium": 211
+      }
+    },
+    "C_trend_strength": {
+      "source": "Per-stock Wilder ADX(14) and Kaufman ER(20)",
+      "rules": {
+        "Strong trend": "ADX >= 25 AND ER >= 0.35",
+        "No meaningful trend": "ADX < 18 AND ER < 0.25",
+        "Weak trend": "Intermediate"
+      },
+      "counts": {
+        "Weak trend": 15605,
+        "No meaningful trend": 5726,
+        "Strong trend": 3929
+      }
+    },
+    "D_price_behaviour": {
+      "source": "Per-stock lag-1 return autocorr(20), ADX(14), ATR5/ATR20, Donchian(20)",
+      "rules": {
+        "Breakout / expansion": "ATR5/ATR20 >= 1.20 AND (Close >= High20_prev OR Close <= Low20_prev)",
+        "Trending": "ac1_20 > 0.05 AND ADX >= 22",
+        "Mean-reverting": "ac1_20 < -0.05 AND ADX < 22",
+        "Unstable / transition": "Otherwise"
+      },
+      "counts": {
+        "Unstable / transition": 14195,
+        "Mean-reverting": 5825,
+        "Trending": 4550,
+        "Breakout / expansion": 690
+      }
+    },
+    "E_liquidity": {
+      "source": "Per-stock 20d median rupee turnover cross-sectional tertile on day t",
+      "rules": {
+        "High": ">= 67th pct",
+        "Medium": "33rd-67th pct",
+        "Low": "< 33rd pct"
+      },
+      "counts": {
+        "Low": 8420,
+        "Medium": 8420,
+        "High": 8420
+      }
+    },
+    "composite_regime": {
+      "counts_days": {
+        "Transition / unstable": 288,
+        "Sideways": 207,
+        "Bull / low vol": 139,
+        "Bull / high vol": 97,
+        "Bear / high vol": 77,
+        "Bear / low vol": 32
+      }
+    }
+  }
+}

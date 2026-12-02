@@ -1,0 +1,25 @@
+{
+  "all_match": true,
+  "details": [
+    {
+      "id": "QP-01",
+      "diff": 0.0,
+      "match": true
+    },
+    {
+      "id": "QP-02",
+      "diff": 0.0,
+      "match": true
+    },
+    {
+      "id": "QP-03",
+      "diff": 0.0,
+      "match": true
+    },
+    {
+      "id": "QP-04",
+      "diff": 0.0,
+      "match": true
+    }
+  ]
+}

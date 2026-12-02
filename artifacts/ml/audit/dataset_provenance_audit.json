@@ -1,0 +1,110 @@
+{
+  "raw_dataset_verification": {
+    "path": "Data/Raw/indian-market-historical-ohlcv.csv",
+    "columns": [
+      "asset_type",
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "adj_close",
+      "volume",
+      "dividends",
+      "stock_splits",
+      "symbol"
+    ],
+    "total_rows": 7967459,
+    "unique_symbols_total": 2704,
+    "symbols_by_asset_type": {
+      "stocks": 2654,
+      "commodities": 8,
+      "etfs": 17,
+      "forex": 8,
+      "indices": 17
+    },
+    "rows_by_asset_type": {
+      "stocks": 7747755,
+      "indices": 71320,
+      "etfs": 52359,
+      "commodities": 49134,
+      "forex": 46891
+    },
+    "date_range": {
+      "min": "1991-01-02",
+      "max": "2026-10-25"
+    },
+    "null_counts": {
+      "asset_type": 0,
+      "date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 38549,
+      "adj_close": 38549,
+      "volume": 0,
+      "dividends": 0,
+      "stock_splits": 0,
+      "symbol": 0
+    },
+    "duplicate_asset_symbol_date_rows": 0,
+    "invalid_ohlc_rows": 39790,
+    "zero_volume_rows": 419140,
+    "negative_volume_rows": 0,
+    "close_vs_adj_close_diff_rows": 5338367,
+    "nonzero_dividend_rows": 24283,
+    "nonzero_split_rows": 1580
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Uses only 12 pre-prepared NIFTY bluechip CSVs + NIFTY 50 in data_prepared/ (2007-09-17 to 2026-10-26), NOT the full 2,704-symbol raw dataset.",
+      "evidence": "train_model.py CONFIG['symbols'] has 12 tickers; data_prepared/ has 13 CSVs.",
+      "source_file": "trained_agents/01_momentum/train_model.py",
+      "reference": "CONFIG['symbols'] / load_symbol",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Limited universe (12 stocks) restricts cross-sectional generalization."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Uses Data/Raw/indian-market-historical-ohlcv.csv, but uses UNADJUSTED 'close' prices (adj_close is not used in sp02_nb_code.py). Raw dataset has 1,580 nonzero stock_splits and 5,338,367 close!=adj_close rows.",
+      "evidence": "'adj_close in code: False' verified in 02_mean_reversion_policy_trained.ipynb.",
+      "source_file": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "reference": "load_local_symbol",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Corporate actions (splits/bonuses) distort unadjusted price returns and indicators."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Uses Data/Raw/indian-market-historical-ohlcv.csv (1,795 main + 100 unseen stocks), but explicitly omits 'adj_close' in raw_cols, using UNADJUSTED open/high/low/close.",
+      "evidence": "train_indian_market_sp03.py line 160: raw_cols = ['asset_type', 'date', 'open', 'high', 'low', 'close', 'volume', 'symbol'].",
+      "source_file": "trained_agents/03_trend_following/train_indian_market_sp03.py",
+      "reference": "Stage 1 ingestion",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Re-ingest using adj_close adjustment factor before any future retraining."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Uses Data/Raw/indian-market-historical-ohlcv.csv (1,795 main + 100 unseen stocks), but does NOT use 'adj_close' in 04_breakout_policy.ipynb.",
+      "evidence": "'adj_close in code: False' verified in 04_breakout_policy.ipynb.",
+      "source_file": "trained_agents/04_breakout/04_breakout_policy.ipynb",
+      "reference": "data ingestion cell",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Use adjusted OHLCV consistently."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Uses Data/Raw/indian-market-historical-ohlcv.csv and properly adjusts O/H/L by factor = adj_close / close.",
+      "evidence": "run_sp05_training.py lines 211-214.",
+      "source_file": "trained_agents/05_risk_aware/run_sp05_training.py",
+      "reference": "Stage 2 cache builder",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Maintain this adjusted-price convention as the standard across all models."
+    }
+  ]
+}

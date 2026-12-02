@@ -1,0 +1,62 @@
+{
+  "shared_equations": {
+    "feature_scaling": "x_scaled = clip((where(isfinite(x), x, median_train) - mean_train) / std_train, -5.0, 5.0)",
+    "network_forward": "h_T = GRU(x_scaled)[:, -1, :]; s = GELU(W_s * static + b_s); logits = W_2 * Dropout(GELU(W_1 * [h_T; s] + b_1)) + b_2",
+    "action_masking": "logits_masked = where(valid_mask, logits, -1e9)",
+    "calibrated_probs": "p = softmax(logits_masked / T, dim=-1)",
+    "training_loss": "L = CrossEntropyLoss(logits_masked, y_proxy, weight=class_weights)",
+    "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4), ReduceLROnPlateau(factor=0.5, patience=2), grad_clip=1.0, input_noise_std=0.02"
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Trained with weighted CrossEntropy (max_class_weight=10.0) and LBFGS temperature scaling T=1.669 on validation logits.",
+      "evidence": "train_model.py lines 333-427",
+      "source_file": "trained_agents/01_momentum/train_model.py",
+      "reference": "fit_temperature / training loop",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "None for audit."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Trained with weighted CrossEntropy (BUY/SELL weight=33.33) and temperature scaling T=1.678.",
+      "evidence": "evaluation_metrics.json class_weights and temperature",
+      "source_file": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "reference": "mean_reversion_rule_labels",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "High minority class weights (33.33x) drive low BUY/SELL precision (~23%)."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Trained with weighted CrossEntropy (BUY=19.23, SELL=22.77) and temperature T=1.320.",
+      "evidence": "trend_following_config.json",
+      "source_file": "trained_agents/03_trend_following/train_indian_market_sp03.py",
+      "reference": "trend_rule_labels",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "None for audit."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Trained with weighted CrossEntropy (BUY/SELL=32.65) and temperature T=1.192.",
+      "evidence": "breakout_config.json",
+      "source_file": "trained_agents/04_breakout/04_breakout_policy.ipynb",
+      "reference": "breakout_rule_labels",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "High minority class weights (32.65x) cause excessive false positive entries (BUY precision 21.6%, SELL precision 17.9%)."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Trained with weighted CrossEntropy (BUY/SELL=20.0) and T=1.250; paired with deterministic RiskController hard gate.",
+      "evidence": "conservative_config.json and sp05_risk.py",
+      "source_file": "trained_agents/05_risk_aware/sp05_risk.py",
+      "reference": "RiskController.review_batch",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Distinguish neural proposal from deterministic RiskController gate in integration."
+    }
+  ]
+}

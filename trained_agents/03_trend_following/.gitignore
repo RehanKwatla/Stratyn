@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Data directories (Raw historical OHLCV market feeds and large dumps)
+data/
+data/raw/
+data/processed/
+*.pkl
+!outputs/**/preprocessing.pkl
+
+# Temporary and log files
+*.log
+*.tmp
+outputs/sp03_trend_following/error_log.txt
+outputs/sp03_trend_following/indian_market_run_001/error_log.txt
+outputs/sp03_trend_following/yfinance_baseline_run/
+
+# Obsolete Yahoo Finance baseline runs
+outputs/sp03_trend_following/checkpoints/
+outputs/sp03_trend_following/yfinance_baseline_run/
+
+# Intermediate epoch checkpoints (Keep best, epoch 35, final, latest, and policy bundle)
+outputs/sp03_trend_following/indian_market_run_001/checkpoints/checkpoint_epoch_*.pt
+!outputs/sp03_trend_following/indian_market_run_001/checkpoints/checkpoint_epoch_35.pt
+
+# IDE / Editor configuration
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

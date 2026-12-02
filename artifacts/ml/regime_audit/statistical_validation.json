@@ -1,0 +1,413 @@
+{
+  "block_bootstrap_10d_1000x_sharpe_ci95": {
+    "SP-01_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -0.287,
+        "ci95_hi": 1.703,
+        "p_gt_0": 0.923
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": -1.134,
+        "ci95_hi": 3.402,
+        "p_gt_0": 0.787
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -2.731,
+        "ci95_hi": 2.89,
+        "p_gt_0": 0.424
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": 1.613,
+        "ci95_hi": 8.624,
+        "p_gt_0": 0.998
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": -5.539,
+        "ci95_hi": 2.2,
+        "p_gt_0": 0.227
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -0.64,
+        "ci95_hi": 3.368,
+        "p_gt_0": 0.921
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -1.404,
+        "ci95_hi": 2.409,
+        "p_gt_0": 0.684
+      }
+    },
+    "SP-02_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -0.677,
+        "ci95_hi": 1.67,
+        "p_gt_0": 0.783
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": 1.577,
+        "ci95_hi": 6.162,
+        "p_gt_0": 0.999
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -2.981,
+        "ci95_hi": 2.997,
+        "p_gt_0": 0.399
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": -1.87,
+        "ci95_hi": 5.551,
+        "p_gt_0": 0.786
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": -3.32,
+        "ci95_hi": 3.902,
+        "p_gt_0": 0.518
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -0.612,
+        "ci95_hi": 3.558,
+        "p_gt_0": 0.918
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -2.613,
+        "ci95_hi": 1.488,
+        "p_gt_0": 0.324
+      }
+    },
+    "SP-03_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -1.179,
+        "ci95_hi": 1.115,
+        "p_gt_0": 0.43
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": -2.316,
+        "ci95_hi": 2.198,
+        "p_gt_0": 0.329
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -4.567,
+        "ci95_hi": 1.051,
+        "p_gt_0": 0.106
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": 0.93,
+        "ci95_hi": 7.84,
+        "p_gt_0": 0.982
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": -4.997,
+        "ci95_hi": -1.117,
+        "p_gt_0": 0.001
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -2.225,
+        "ci95_hi": 2.156,
+        "p_gt_0": 0.546
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -1.532,
+        "ci95_hi": 2.679,
+        "p_gt_0": 0.681
+      }
+    },
+    "SP-04_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -1.417,
+        "ci95_hi": 0.799,
+        "p_gt_0": 0.35
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": -3.952,
+        "ci95_hi": 0.829,
+        "p_gt_0": 0.095
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -1.22,
+        "ci95_hi": 3.313,
+        "p_gt_0": 0.792
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": -4.848,
+        "ci95_hi": 8.664,
+        "p_gt_0": 0.697
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": -4.283,
+        "ci95_hi": -0.011,
+        "p_gt_0": 0.025
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -2.96,
+        "ci95_hi": 1.516,
+        "p_gt_0": 0.26
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -2.09,
+        "ci95_hi": 1.779,
+        "p_gt_0": 0.512
+      }
+    },
+    "SP-05_neural_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -0.813,
+        "ci95_hi": 1.366,
+        "p_gt_0": 0.653
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": -0.628,
+        "ci95_hi": 4.835,
+        "p_gt_0": 0.909
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -2.012,
+        "ci95_hi": 2.147,
+        "p_gt_0": 0.385
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": -2.806,
+        "ci95_hi": 4.914,
+        "p_gt_0": 0.933
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": -0.2,
+        "ci95_hi": 3.773,
+        "p_gt_0": 0.967
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -4.197,
+        "ci95_hi": 0.576,
+        "p_gt_0": 0.072
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -1.974,
+        "ci95_hi": 1.974,
+        "p_gt_0": 0.497
+      }
+    },
+    "SP-05_combined_LO": {
+      "FULL": {
+        "n_days": 841,
+        "adequate_sample": true,
+        "ci95_lo": -0.751,
+        "ci95_hi": 1.566,
+        "p_gt_0": 0.742
+      },
+      "Bull / low vol": {
+        "n_days": 139,
+        "adequate_sample": true,
+        "ci95_lo": -0.613,
+        "ci95_hi": 5.192,
+        "p_gt_0": 0.915
+      },
+      "Bull / high vol": {
+        "n_days": 97,
+        "adequate_sample": true,
+        "ci95_lo": -1.601,
+        "ci95_hi": 2.687,
+        "p_gt_0": 0.512
+      },
+      "Bear / low vol": {
+        "n_days": 32,
+        "adequate_sample": false,
+        "ci95_lo": -1.803,
+        "ci95_hi": 2.984,
+        "p_gt_0": 0.851
+      },
+      "Bear / high vol": {
+        "n_days": 76,
+        "adequate_sample": true,
+        "ci95_lo": 0.0,
+        "ci95_hi": 3.79,
+        "p_gt_0": 0.974
+      },
+      "Sideways": {
+        "n_days": 207,
+        "adequate_sample": true,
+        "ci95_lo": -4.23,
+        "ci95_hi": 0.72,
+        "p_gt_0": 0.083
+      },
+      "Transition / unstable": {
+        "n_days": 288,
+        "adequate_sample": true,
+        "ci95_lo": -1.892,
+        "ci95_hi": 1.981,
+        "p_gt_0": 0.464
+      }
+    }
+  },
+  "multiple_testing_note": "30 regime-specialist cells tested (5 models x 6 regimes); Bonferroni alpha = 0.05/30 = 0.0017.",
+  "threshold_sensitivity_buy_5d": {
+    "SP-01": {
+      "dir_regime": {
+        "Bearish": -0.006849,
+        "Bullish": -0.001996,
+        "Sideways": 0.002973,
+        "Transition": 0.002317
+      },
+      "dir_regime_tight": {
+        "Bearish": -0.008777,
+        "Bullish": -0.000431,
+        "Sideways": 0.004042,
+        "Transition": -0.001914
+      },
+      "dir_regime_loose": {
+        "Bearish": -0.003317,
+        "Bullish": -0.001069,
+        "Sideways": 0.007127,
+        "Transition": -2.3e-05
+      }
+    },
+    "SP-02": {
+      "dir_regime": {
+        "Bearish": 0.011823,
+        "Bullish": -0.009249,
+        "Sideways": 0.005756,
+        "Transition": -0.000577
+      },
+      "dir_regime_tight": {
+        "Bearish": 0.012416,
+        "Bullish": -0.01263,
+        "Sideways": 0.007045,
+        "Transition": -0.001487
+      },
+      "dir_regime_loose": {
+        "Bearish": 0.011132,
+        "Bullish": -0.010554,
+        "Sideways": 0.004625,
+        "Transition": 0.002399
+      }
+    },
+    "SP-03": {
+      "dir_regime": {
+        "Bearish": -0.014094,
+        "Bullish": -0.001364,
+        "Sideways": 0.003477,
+        "Transition": -0.001263
+      },
+      "dir_regime_tight": {
+        "Bearish": -0.016505,
+        "Bullish": -0.000828,
+        "Sideways": 0.003124,
+        "Transition": -0.00284
+      },
+      "dir_regime_loose": {
+        "Bearish": -0.008411,
+        "Bullish": -0.002246,
+        "Sideways": 0.007281,
+        "Transition": -0.000295
+      }
+    },
+    "SP-04": {
+      "dir_regime": {
+        "Bearish": -0.00927,
+        "Bullish": 0.003441,
+        "Sideways": -0.006637,
+        "Transition": 0.015129
+      },
+      "dir_regime_tight": {
+        "Bearish": 0.015186,
+        "Bullish": 0.002692,
+        "Sideways": -0.001778,
+        "Transition": 0.010489
+      },
+      "dir_regime_loose": {
+        "Bearish": -0.004422,
+        "Bullish": 0.007466,
+        "Sideways": 0.001847,
+        "Transition": -0.000385
+      }
+    },
+    "SP-05": {
+      "dir_regime": {
+        "Bearish": 0.017978,
+        "Bullish": 0.00483,
+        "Sideways": 0.002662,
+        "Transition": -8.8e-05
+      },
+      "dir_regime_tight": {
+        "Bearish": -0.00277,
+        "Bullish": 0.007927,
+        "Sideways": 0.001368,
+        "Transition": 0.000685
+      },
+      "dir_regime_loose": {
+        "Bearish": 0.013812,
+        "Bullish": 0.003586,
+        "Sideways": 0.007252,
+        "Transition": -0.000201
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Configuration,Total Return,CAGR,Ann. Volatility,Sharpe (rf=6%),Max Drawdown,Trade Count,Win Rate,Profit Factor
+Top-20 Equities: Config A (Original Exit),-6.77%,-1.67%,nan%,0.000,nan%,208,34.62%,0.851
+Top-20 Equities: Config B (Break-Even Stop: +1.5% act -> +0.2% stop),-41.64%,-12.13%,nan%,0.000,nan%,503,34.00%,0.207
+Top-20 Equities: Config C (Trailing Stop: +1.5% act -> 1.0% trail),-51.91%,-16.13%,nan%,0.000,nan%,610,36.89%,0.187
+Top-20 Equities: Config A + 6% Cash Sweeping,6.22%,1.46%,nan%,0.000,nan%,208,34.62%,0.851
+Top-20 Equities: Config B + 6% Cash Sweeping,-33.00%,-9.17%,nan%,0.000,nan%,503,34.00%,0.207
+Top-20 Equities: Config C + 6% Cash Sweeping,-44.59%,-13.23%,nan%,0.000,nan%,610,36.89%,0.187

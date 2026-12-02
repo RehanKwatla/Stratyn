@@ -1,0 +1,16 @@
+{
+  "gates": {
+    "Quant integration": "PASS",
+    "ML inference integration": "PASS",
+    "Output contract": "PASS",
+    "Market context": "PASS",
+    "Signal fusion": "PASS",
+    "Risk enforcement": "PASS",
+    "Execution simulation": "PASS",
+    "Incremental ML value": "NOT DEMONSTRATED",
+    "Walk-forward robustness": "FAIL",
+    "Meta-RL readiness": "NOT READY"
+  },
+  "quant_oos_sharpe": -0.735,
+  "hybrid_oos_sharpe": -0.937
+}

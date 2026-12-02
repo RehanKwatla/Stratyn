@@ -1,0 +1,147 @@
+{
+  "horizon_1d": {
+    "horizon": 1,
+    "sample_size": 38,
+    "effective_sample_size": 38.0,
+    "block_size": 2,
+    "mean_estimate": -0.0025399479877437274,
+    "mean_95ci": [
+      -0.0054977359824166195,
+      0.0008634359512922825
+    ],
+    "median_estimate": -0.0015877335070998422,
+    "median_95ci": [
+      -0.005575291525206194,
+      0.0019840613013889508
+    ],
+    "win_rate_estimate": 0.47368421052631576,
+    "win_rate_95ci": [
+      0.3157894736842105,
+      0.6578947368421053
+    ],
+    "unconditional_mean": -0.0010165421670123658,
+    "difference_in_expectancy": -0.0015234058207313616,
+    "diff_95ci": [
+      -0.004481193815404253,
+      0.0018799781183046482
+    ],
+    "prob_positive_expectancy": 0.2078,
+    "p_value_raw": 0.7922
+  },
+  "horizon_5d": {
+    "horizon": 5,
+    "sample_size": 38,
+    "effective_sample_size": 35.9,
+    "block_size": 3,
+    "mean_estimate": -0.00013648235616490085,
+    "mean_95ci": [
+      -0.00483326940536067,
+      0.00555921946802987
+    ],
+    "median_estimate": 0.0015900932906848242,
+    "median_95ci": [
+      -0.005581039314545788,
+      0.0074454140290064474
+    ],
+    "win_rate_estimate": 0.5263157894736842,
+    "win_rate_95ci": [
+      0.3684210526315789,
+      0.6842105263157895
+    ],
+    "unconditional_mean": 0.0009581961330536769,
+    "difference_in_expectancy": -0.0010946784892185777,
+    "diff_95ci": [
+      -0.005791465538414347,
+      0.004601023334976193
+    ],
+    "prob_positive_expectancy": 0.4107,
+    "p_value_raw": 0.5893
+  },
+  "horizon_10d": {
+    "horizon": 10,
+    "sample_size": 38,
+    "effective_sample_size": 28.3,
+    "block_size": 4,
+    "mean_estimate": 0.0012018693283133634,
+    "mean_95ci": [
+      -0.003958078567521591,
+      0.00758056657504193
+    ],
+    "median_estimate": 0.0025109196480467277,
+    "median_95ci": [
+      -0.006647820751710221,
+      0.006317079406210735
+    ],
+    "win_rate_estimate": 0.5263157894736842,
+    "win_rate_95ci": [
+      0.39473684210526316,
+      0.6842105263157895
+    ],
+    "unconditional_mean": 0.003374688592778935,
+    "difference_in_expectancy": -0.0021728192644655717,
+    "diff_95ci": [
+      -0.007332767160300526,
+      0.004205877982262995
+    ],
+    "prob_positive_expectancy": 0.2633,
+    "p_value_raw": 0.7367
+  },
+  "horizon_20d": {
+    "horizon": 20,
+    "sample_size": 38,
+    "effective_sample_size": 34.8,
+    "block_size": 5,
+    "mean_estimate": 0.0031125904149353666,
+    "mean_95ci": [
+      -0.006229511132221215,
+      0.011216563587824368
+    ],
+    "median_estimate": 0.0020267787299984574,
+    "median_95ci": [
+      -0.0027138817973221263,
+      0.01852734731476613
+    ],
+    "win_rate_estimate": 0.6052631578947368,
+    "win_rate_95ci": [
+      0.47368421052631576,
+      0.7368421052631579
+    ],
+    "unconditional_mean": 0.00804205878150946,
+    "difference_in_expectancy": -0.004929468366574094,
+    "diff_95ci": [
+      -0.014271569913730676,
+      0.0031745048063149075
+    ],
+    "prob_positive_expectancy": 0.1109,
+    "p_value_raw": 0.8891
+  },
+  "horizon_40d": {
+    "horizon": 40,
+    "sample_size": 38,
+    "effective_sample_size": 26.4,
+    "block_size": 7,
+    "mean_estimate": 0.014323738506236394,
+    "mean_95ci": [
+      -0.00012479668181564286,
+      0.029965929025121674
+    ],
+    "median_estimate": 0.026416233879187345,
+    "median_95ci": [
+      0.01263176378302866,
+      0.03241757021434277
+    ],
+    "win_rate_estimate": 0.6842105263157895,
+    "win_rate_95ci": [
+      0.5526315789473685,
+      0.8421052631578947
+    ],
+    "unconditional_mean": 0.017154290032809556,
+    "difference_in_expectancy": -0.0028305515265731624,
+    "diff_95ci": [
+      -0.0172790867146252,
+      0.012811638992312118
+    ],
+    "prob_positive_expectancy": 0.4755,
+    "p_value_raw": 0.5245
+  }
+}

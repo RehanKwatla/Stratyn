@@ -1,0 +1,206 @@
+{
+  "audit_timestamp": "2026-12-03T00:27:57.268139",
+  "models": {
+    "SP-01": {
+      "model_name": "Momentum ML (SP-01 Momentum Policy)",
+      "model_directory": "trained_agents/01_momentum",
+      "artifact_directory": "trained_agents/01_momentum/sp01_momentum_artifacts",
+      "framework": "PyTorch 2.12.1+cpu",
+      "architecture": "2-layer GRU + Static MLP + 4-class Action Head (MomentumPolicyNet)",
+      "algorithm_type": "Supervised Behavioral Cloning / Strategy Imitation (Classification)",
+      "input_dimensions": {
+        "sequence": [
+          30,
+          30
+        ],
+        "static": [
+          6
+        ]
+      },
+      "output_dimensions": {
+        "action_probs": [
+          4
+        ]
+      },
+      "n_parameters": 48948,
+      "weight_format": "PyTorch .pt bundle (format_version=1)",
+      "weight_file": "trained_agents/01_momentum/sp01_momentum_artifacts/momentum_policy.pt",
+      "checkpoint_files": [
+        "trained_agents/01_momentum/sp01_momentum_artifacts/best_checkpoint.pt"
+      ],
+      "training_script": "trained_agents/01_momentum/train_model.py",
+      "evaluation_script": "trained_agents/01_momentum/train_model.py",
+      "preprocessing_file": "trained_agents/01_momentum/sp01_momentum_artifacts/preprocessing.pkl",
+      "feature_file": "trained_agents/01_momentum/sp01_features.py",
+      "dependencies": [
+        "torch",
+        "numpy",
+        "pandas",
+        "scikit-learn",
+        "matplotlib"
+      ],
+      "last_modified_weights": "2026-11-30T01:47:45.113986",
+      "status": "FULLY_TRAINED_AND_LOADABLE"
+    },
+    "SP-02": {
+      "model_name": "Mean Reversion ML (SP-02 Mean-Reversion Policy)",
+      "model_directory": "trained_agents/02_mean_reversion",
+      "artifact_directory": "trained_agents/02_mean_reversion",
+      "framework": "PyTorch 2.12.1+cpu",
+      "architecture": "2-layer GRU + Static MLP + 4-class Action Head (MeanReversionPolicyNet)",
+      "algorithm_type": "Supervised Behavioral Cloning / Outcome-Confirmed Strategy Imitation (Classification)",
+      "input_dimensions": {
+        "sequence": [
+          30,
+          40
+        ],
+        "static": [
+          8
+        ]
+      },
+      "output_dimensions": {
+        "action_probs": [
+          4
+        ]
+      },
+      "n_parameters": 50900,
+      "weight_format": "PyTorch .pt bundle (format_version=1)",
+      "weight_file": "trained_agents/02_mean_reversion/mean_reversion_policy.pt",
+      "checkpoint_files": [],
+      "training_script": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "evaluation_script": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "preprocessing_file": "trained_agents/02_mean_reversion/preprocessing.pkl",
+      "feature_file": "trained_agents/02_mean_reversion/sp02_features.py",
+      "dependencies": [
+        "torch",
+        "numpy",
+        "pandas"
+      ],
+      "last_modified_weights": "2026-11-30T01:45:32.217886",
+      "status": "FULLY_TRAINED_AND_LOADABLE"
+    },
+    "SP-03": {
+      "model_name": "Trend Following ML (SP-03 Trend-Following Policy)",
+      "model_directory": "trained_agents/03_trend_following",
+      "artifact_directory": "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001",
+      "framework": "PyTorch 2.12.1+cpu",
+      "architecture": "2-layer GRU + Static MLP + 4-class Action Head (TrendFollowingPolicyNet)",
+      "algorithm_type": "Supervised Behavioral Cloning / Strategy Imitation (Classification)",
+      "input_dimensions": {
+        "sequence": [
+          30,
+          42
+        ],
+        "static": [
+          8
+        ]
+      },
+      "output_dimensions": {
+        "action_probs": [
+          4
+        ]
+      },
+      "n_parameters": 51284,
+      "weight_format": "PyTorch .pt bundle (format_version=1)",
+      "weight_file": "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001/trend_following_policy.pt",
+      "checkpoint_files": [
+        "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001/checkpoints/best_checkpoint.pt",
+        "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001/checkpoints/final_checkpoint.pt"
+      ],
+      "training_script": "trained_agents/03_trend_following/train_indian_market_sp03.py",
+      "evaluation_script": "trained_agents/03_trend_following/run_phase7_predictive_validation.py",
+      "preprocessing_file": "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001/preprocessing.pkl",
+      "feature_file": "trained_agents/03_trend_following/sp03_features.py",
+      "dependencies": [
+        "torch",
+        "numpy",
+        "pandas",
+        "scikit-learn"
+      ],
+      "last_modified_weights": "2026-11-30T01:44:12.505485",
+      "status": "FULLY_TRAINED_AND_LOADABLE"
+    },
+    "SP-04": {
+      "model_name": "Breakout ML (SP-04 Breakout Policy)",
+      "model_directory": "trained_agents/04_breakout",
+      "artifact_directory": "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001",
+      "framework": "PyTorch 2.12.1+cpu",
+      "architecture": "2-layer GRU + Static MLP + 4-class Action Head (BreakoutPolicyNet)",
+      "algorithm_type": "Supervised Behavioral Cloning / Outcome-Confirmed Strategy Imitation (Classification)",
+      "input_dimensions": {
+        "sequence": [
+          30,
+          53
+        ],
+        "static": [
+          8
+        ]
+      },
+      "output_dimensions": {
+        "action_probs": [
+          4
+        ]
+      },
+      "n_parameters": 53396,
+      "weight_format": "PyTorch .pt bundle (format_version=1)",
+      "weight_file": "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001/breakout_policy.pt",
+      "checkpoint_files": [
+        "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001/best_checkpoint.pt",
+        "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001/final_checkpoint.pt"
+      ],
+      "training_script": "trained_agents/04_breakout/04_breakout_policy.ipynb",
+      "evaluation_script": "trained_agents/04_breakout/finish_pipeline.py",
+      "preprocessing_file": "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001/preprocessing.pkl",
+      "feature_file": "trained_agents/04_breakout/sp04_features.py",
+      "dependencies": [
+        "torch",
+        "numpy",
+        "pandas",
+        "scikit-learn"
+      ],
+      "last_modified_weights": "2026-11-30T01:46:08.680439",
+      "status": "FULLY_TRAINED_AND_LOADABLE"
+    },
+    "SP-05": {
+      "model_name": "Conservative ML (SP-05 Conservative Risk-Aware Policy)",
+      "model_directory": "trained_agents/05_risk_aware",
+      "artifact_directory": "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001",
+      "framework": "PyTorch 2.12.1+cpu",
+      "architecture": "2-layer GRU + Static MLP + 4-class Action Head (ConservativePolicyNet) + Deterministic RiskController",
+      "algorithm_type": "Supervised Behavioral Cloning / Strategy Imitation + Rule-Based Hard Gate",
+      "input_dimensions": {
+        "sequence": [
+          30,
+          43
+        ],
+        "static": [
+          12
+        ]
+      },
+      "output_dimensions": {
+        "action_probs": [
+          4
+        ]
+      },
+      "n_parameters": 51540,
+      "weight_format": "PyTorch .pt bundle (format_version=1)",
+      "weight_file": "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001/conservative_policy.pt",
+      "checkpoint_files": [
+        "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001/best_checkpoint.pt",
+        "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001/final_checkpoint.pt"
+      ],
+      "training_script": "trained_agents/05_risk_aware/run_sp05_training.py",
+      "evaluation_script": "trained_agents/05_risk_aware/run_sp05_training.py",
+      "preprocessing_file": "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001/preprocessing.pkl",
+      "feature_file": "trained_agents/05_risk_aware/sp05_features.py",
+      "dependencies": [
+        "torch",
+        "numpy",
+        "pandas",
+        "scikit-learn"
+      ],
+      "last_modified_weights": "2026-11-30T01:46:58.435333",
+      "status": "FULLY_TRAINED_AND_LOADABLE"
+    }
+  }
+}

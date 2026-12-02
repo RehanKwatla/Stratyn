@@ -1,0 +1,116 @@
+{
+  "SENSEX_Baseline": {
+    "trade_count": 38,
+    "mean_trade_ret": 7.602955263918088e-05,
+    "mean_trade_ret_95ci": [
+      -0.009589220881825771,
+      0.011103079368028458
+    ],
+    "win_rate": 0.2631578947368421,
+    "win_rate_95ci": [
+      0.13157894736842105,
+      0.39473684210526316
+    ],
+    "profit_factor": 1.0069753936551857,
+    "profit_factor_95ci": [
+      0.28111727686854954,
+      2.348325193019161
+    ],
+    "prob_positive_expectancy": 0.4815
+  },
+  "SENSEX_Config_C1_1.5x_ATR_Initial": {
+    "trade_count": 38,
+    "mean_trade_ret": 0.002141998562691296,
+    "mean_trade_ret_95ci": [
+      -0.0069023146469709366,
+      0.01277805074911701
+    ],
+    "win_rate": 0.2631578947368421,
+    "win_rate_95ci": [
+      0.13157894736842105,
+      0.42105263157894735
+    ],
+    "profit_factor": 1.2424800603457455,
+    "profit_factor_95ci": [
+      0.3483333187180465,
+      2.792482988952279
+    ],
+    "prob_positive_expectancy": 0.646
+  },
+  "SENSEX_Config_F2_Model_2.5x_ATR_Trail": {
+    "trade_count": 38,
+    "mean_trade_ret": 0.00017525078726918366,
+    "mean_trade_ret_95ci": [
+      -0.006867232238418074,
+      0.007951486841244188
+    ],
+    "win_rate": 0.3157894736842105,
+    "win_rate_95ci": [
+      0.18421052631578946,
+      0.47368421052631576
+    ],
+    "profit_factor": 1.0210000650583706,
+    "profit_factor_95ci": [
+      0.33918827760814557,
+      2.2979511922852955
+    ],
+    "prob_positive_expectancy": 0.4958
+  },
+  "Equities_Baseline": {
+    "trade_count": 208,
+    "mean_trade_ret": -0.0028154050791868697,
+    "mean_trade_ret_95ci": [
+      -0.009835796136643975,
+      0.004665497840283633
+    ],
+    "win_rate": 0.34615384615384615,
+    "win_rate_95ci": [
+      0.28365384615384615,
+      0.40865384615384615
+    ],
+    "profit_factor": 0.8508085901563912,
+    "profit_factor_95ci": [
+      0.5329363238223948,
+      1.2777477371918131
+    ],
+    "prob_positive_expectancy": 0.2171
+  },
+  "Equities_Config_C2_2.0x_ATR_Initial": {
+    "trade_count": 240,
+    "mean_trade_ret": -0.002258308211076731,
+    "mean_trade_ret_95ci": [
+      -0.008010206085199654,
+      0.004206620015179384
+    ],
+    "win_rate": 0.325,
+    "win_rate_95ci": [
+      0.26666666666666666,
+      0.3875
+    ],
+    "profit_factor": 0.8700063370153649,
+    "profit_factor_95ci": [
+      0.5724246463170402,
+      1.264796169873406
+    ],
+    "prob_positive_expectancy": 0.2341
+  },
+  "Equities_Config_D3_2.5x_ATR_Trailing": {
+    "trade_count": 287,
+    "mean_trade_ret": -0.001185610715354309,
+    "mean_trade_ret_95ci": [
+      -0.005981855776427047,
+      0.003791107144182177
+    ],
+    "win_rate": 0.36585365853658536,
+    "win_rate_95ci": [
+      0.31010452961672474,
+      0.42160278745644597
+    ],
+    "profit_factor": 0.9300166562803426,
+    "profit_factor_95ci": [
+      0.6798803347780286,
+      1.2482257921075655
+    ],
+    "prob_positive_expectancy": 0.3129
+  }
+}

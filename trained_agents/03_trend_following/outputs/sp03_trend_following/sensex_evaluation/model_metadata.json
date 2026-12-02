@@ -1,0 +1,51 @@
+{
+  "evaluation_target": "BSE SENSEX Historical Daily (2016-01-01 to 2026-11-17)",
+  "primary_model": {
+    "checkpoint": "outputs\\sp03_trend_following\\indian_market_run_001\\checkpoints\\best_checkpoint.pt",
+    "epoch": 38,
+    "val_loss": 0.00977338757365942,
+    "val_macro_f1": 0.9576199421358911,
+    "temperature": 1.3201931715011597
+  },
+  "secondary_model": {
+    "checkpoint": "outputs\\sp03_trend_following\\indian_market_run_001\\checkpoints\\checkpoint_epoch_35.pt",
+    "epoch": 35,
+    "val_loss": 0.009887203574180603,
+    "val_macro_f1": 0.9592751248542065
+  },
+  "architecture": {
+    "n_features": 42,
+    "n_static": 8,
+    "n_actions": 4,
+    "encoder": "gru",
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.25,
+    "static_hidden": 16,
+    "head_hidden": 64
+  },
+  "features": {
+    "n_sequence_features": 42,
+    "n_static_features": 8,
+    "sequence_length": 30,
+    "actions": [
+      "HOLD",
+      "BUY",
+      "SELL",
+      "EXIT"
+    ]
+  },
+  "backtest_parameters": {
+    "initial_capital": 100000.0,
+    "fee_bps": 5,
+    "slippage_bps": 5,
+    "short_borrow_annual_bps": 50,
+    "risk_free_rate_annual": 0.06,
+    "execution_convention": "decision at close t, fill at open t+1"
+  },
+  "period_split_dates": {
+    "period_a_train_overlap": "2016-01-01 to 2021-07-12",
+    "period_b_val_overlap": "2021-07-13 to 2022-07-26",
+    "period_c_untouched_test": "2022-07-27 to 2026-11-17"
+  }
+}

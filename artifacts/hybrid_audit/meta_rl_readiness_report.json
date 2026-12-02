@@ -1,0 +1,16 @@
+{
+  "meta_rl_ready": false,
+  "state_contract_defined": true,
+  "action_space_defined": [
+    "SELECT_SPECIALIST",
+    "WEIGHT_SPECIALISTS",
+    "ADJUST_EXPOSURE",
+    "NO_TRADE"
+  ],
+  "blockers": [
+    "Incremental ML value NOT DEMONSTRATED (Hybrid OOS Sharpe -0.937 vs Quant-Only -0.735)",
+    "HybridIntelligenceOrchestrator lacks try/except fail-safe around adapter.predict() and risk_controller.evaluate_order()",
+    "SP-02/SP-03/SP-04 V1 checkpoints trained on unadjusted prices & rule-cloning proxy labels",
+    "ExecutionSimulator not wired into HybridIntelligenceOrchestrator"
+  ]
+}

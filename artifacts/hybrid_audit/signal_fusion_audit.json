@@ -1,0 +1,242 @@
+{
+  "scenario_matrix": {
+    "BUY_BUY": {
+      "quant_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "ml_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "equal_weight_hybrid": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "specialist_agreement": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "conflict_aware": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "regime_conditional": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      }
+    },
+    "BUY_HOLD": {
+      "quant_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "ml_only": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "ml_neutral"
+      },
+      "equal_weight_hybrid": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "specialist_agreement": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "no_matched_pair_agreement"
+      },
+      "conflict_aware": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "low_specialist_agreement"
+      },
+      "regime_conditional": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      }
+    },
+    "BUY_SELL": {
+      "quant_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "ml_only": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "equal_weight_hybrid": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "hybrid_neutral"
+      },
+      "specialist_agreement": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "no_matched_pair_agreement"
+      },
+      "conflict_aware": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "quant_ml_active_conflict"
+      },
+      "regime_conditional": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      }
+    },
+    "HOLD_BUY": {
+      "quant_only": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "quant_neutral"
+      },
+      "ml_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "equal_weight_hybrid": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "specialist_agreement": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "no_matched_pair_agreement"
+      },
+      "conflict_aware": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "regime_conditional": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "regime_neutral"
+      }
+    },
+    "SELL_SELL": {
+      "quant_only": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "ml_only": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "equal_weight_hybrid": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "specialist_agreement": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "conflict_aware": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      },
+      "regime_conditional": {
+        "action": "SELL",
+        "dir": -1,
+        "reason": null
+      }
+    },
+    "INVALID_BUY": {
+      "quant_only": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_quant_specialists"
+      },
+      "ml_only": {
+        "action": "BUY",
+        "dir": 1,
+        "reason": null
+      },
+      "equal_weight_hybrid": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_specialists_for_hybrid"
+      },
+      "specialist_agreement": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "no_matched_pair_agreement"
+      },
+      "conflict_aware": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_specialists"
+      },
+      "regime_conditional": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_quant"
+      }
+    },
+    "MISSING_MISSING": {
+      "quant_only": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_quant_specialists"
+      },
+      "ml_only": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_ml_specialists"
+      },
+      "equal_weight_hybrid": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_specialists_for_hybrid"
+      },
+      "specialist_agreement": {
+        "action": "HOLD",
+        "dir": 0,
+        "reason": "no_matched_pair_agreement"
+      },
+      "conflict_aware": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_specialists"
+      },
+      "regime_conditional": {
+        "action": "ABSTAIN",
+        "dir": 0,
+        "reason": "insufficient_quant"
+      }
+    }
+  },
+  "findings": [
+    {
+      "issue": "SP-05 (Conservative risk-filter) is averaged as a directional signal inside ML_ONLY, EQUAL_WEIGHT_HYBRID, and CONFLICT_AWARE",
+      "severity": "MEDIUM",
+      "file": "integration/hybrid_v1/fusion.py",
+      "function": "SignalFusionEngine.fuse"
+    },
+    {
+      "issue": "Correlated specialists (QP-01/QP-03 and SP-01/SP-03) are equally weighted without decorrelation",
+      "severity": "LOW",
+      "file": "integration/hybrid_v1/fusion.py",
+      "function": "SignalFusionEngine.fuse"
+    }
+  ]
+}

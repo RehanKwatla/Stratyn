@@ -1,0 +1,25 @@
+{
+  "raw_dataset": "Data/Raw/indian-market-historical-ohlcv.csv (7,967,459 rows, 2,704 symbols, 1991-01-02 to 2026-10-25)",
+  "findings": [
+    {
+      "issue": "Unadjusted prices used in SP-02, SP-03, SP-04 training",
+      "severity": "HIGH",
+      "detail": "Raw CSV has 1,580 nonzero stock splits and 5,338,367 rows where close != adj_close."
+    },
+    {
+      "issue": "SP-03 sequence boundary overlap",
+      "severity": "MEDIUM",
+      "detail": "strict_window_isolation omitted in train_indian_market_sp03.py eligible_rows()."
+    },
+    {
+      "issue": "Previously exposed Quant window (2025-10-21 to 2026-10-23)",
+      "severity": "MEDIUM",
+      "detail": "Reported separately in model_regime_performance.csv; not treated as pristine OOS."
+    },
+    {
+      "issue": "Phase 1 evaluation panel uses adjusted OHLCV across 30 stratified stocks",
+      "severity": "INFO",
+      "detail": "12 bluechips + 18 high/mid/low liquidity stocks, 2023-04-03 to 2026-10-23 (876 common trading days)."
+    }
+  ]
+}

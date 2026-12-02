@@ -1,0 +1,9 @@
+{
+  "sp05_excluded_from_directional_ml": true,
+  "modes_tested": [
+    "ml_only",
+    "equal_weight_hybrid",
+    "conflict_aware",
+    "regime_conditional"
+  ]
+}

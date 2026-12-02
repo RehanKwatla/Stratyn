@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "all_9_present": true,
+    "ml_expected_return_all_none": true,
+    "ml_risk_estimate_all_none": true,
+    "quant_expected_return_all_present": true,
+    "native_metadata_preserved": true
+  },
+  "status": "PASS"
+}

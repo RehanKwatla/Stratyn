@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Target is 4-class action (HOLD/BUY/SELL/EXIT) from deterministic rule teacher momentum_rule_labels (adx_14, ret_20, ret_60, rel_strength_60, ema20_ema50). Does NOT predict future returns.",
+      "evidence": "train_model.py lines 216-239",
+      "source_file": "trained_agents/01_momentum/train_model.py",
+      "reference": "momentum_rule_labels",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Replace rule-imitation target with return/risk-adjusted outcome target if predictive alpha is desired."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Target is outcome-confirmed mean-reversion rule (mr_candidates AND fwd_ret_10 >= 0.005 for BUY, <= -0.005 for SELL). Exit labels are purely rule-based.",
+      "evidence": "02_mean_reversion_policy_trained.ipynb mean_reversion_rule_labels",
+      "source_file": "trained_agents/02_mean_reversion/02_mean_reversion_policy_trained.ipynb",
+      "reference": "mean_reversion_rule_labels",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "recommended_action": "Extreme class imbalance (BUY ~0.24%, SELL ~0.26%) causes low entry precision (~23%)."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Target is decision-time trend rule trend_rule_labels (regime==1/3, adx_14, donchian_pos_55, drawdown_60). Does NOT incorporate future returns.",
+      "evidence": "train_indian_market_sp03.py lines 306-334",
+      "source_file": "trained_agents/03_trend_following/train_indian_market_sp03.py",
+      "reference": "trend_rule_labels",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Imitating a heuristic rule yields negative out-of-sample Sharpe (-0.168 L/O, -0.536 L/S)."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Target is outcome-confirmed breakout rule (breakout_candidates AND 10-bar follow-through >= 1% without 0.5% failure). Entry precision collapses to 21.6% BUY / 17.9% SELL on test.",
+      "evidence": "04_breakout_policy.ipynb breakout_rule_labels & evaluation_metrics.json",
+      "source_file": "trained_agents/04_breakout/04_breakout_policy.ipynb",
+      "reference": "breakout_rule_labels",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Model fails to distinguish genuine from false breakouts out-of-sample."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Target is decision-time conservative_rule_labels using synthetic random portfolio states (pdd, gross, rloss) and Sharpe60+structure utility. Does NOT predict realized downside risk.",
+      "evidence": "run_sp05_training.py lines 364-454",
+      "source_file": "trained_agents/05_risk_aware/run_sp05_training.py",
+      "reference": "conservative_rule_labels / build_split_samples",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Hard risk protection comes from deterministic RiskController, not the neural network."
+    }
+  ]
+}

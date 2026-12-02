@@ -1,0 +1,7 @@
+Strategy,Regime,Trades,Win Rate,Cumulative Return,Profit Factor
+SENSEX Config C1 (1.5x ATR),Pre-COVID (2016-2019),17,23.5%,-0.27%,1.031
+SENSEX Config C1 (1.5x ATR),COVID Cycle (2020-2021),7,42.9%,13.52%,4.286
+SENSEX Config C1 (1.5x ATR),Modern Regime (2022-2026),14,21.4%,-5.83%,0.595
+SENSEX Baseline,Pre-COVID (2016-2019),17,23.5%,-5.51%,0.769
+SENSEX Baseline,COVID Cycle (2020-2021),7,42.9%,15.22%,6.686
+SENSEX Baseline,Modern Regime (2022-2026),14,21.4%,-9.68%,0.462

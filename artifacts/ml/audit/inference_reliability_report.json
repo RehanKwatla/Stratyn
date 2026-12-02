@@ -1,0 +1,346 @@
+{
+  "test_results": {
+    "SP-01": {
+      "model_name": "Momentum ML",
+      "load_success": true,
+      "load_time_ms": 58.59,
+      "peak_load_mem_kb": 240.57,
+      "n_params": 48948,
+      "n_trainable_params": 48948,
+      "n_features": 30,
+      "n_static": 6,
+      "seq_len": 30,
+      "warmup_bars": 200,
+      "temperature": 1.6685593128204346,
+      "allow_short": true,
+      "single_inference_ms": 92.09,
+      "batch64_inference_ms": 14.47,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "SELL",
+          "confidence": 0.8258,
+          "probs": [
+            0.174,
+            0.0002,
+            0.8258,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 0.9988,
+          "probs": [
+            0.0012,
+            0.0,
+            0.0,
+            0.9988
+          ]
+        },
+        "-1": {
+          "action": "HOLD",
+          "confidence": 0.9973,
+          "probs": [
+            0.9973,
+            0.0,
+            0.0,
+            0.0027
+          ]
+        }
+      }
+    },
+    "SP-02": {
+      "model_name": "Mean Reversion ML",
+      "load_success": true,
+      "load_time_ms": 13.69,
+      "peak_load_mem_kb": 176.26,
+      "n_params": 50900,
+      "n_trainable_params": 50900,
+      "n_features": 40,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 200,
+      "temperature": 1.6778839826583862,
+      "allow_short": true,
+      "single_inference_ms": 24.6,
+      "batch64_inference_ms": 7.61,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 0.9979,
+          "probs": [
+            0.0021,
+            0.0,
+            0.0,
+            0.9979
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.9991,
+          "probs": [
+            0.0009,
+            0.0,
+            0.0,
+            0.9991
+          ]
+        }
+      }
+    },
+    "SP-03": {
+      "model_name": "Trend Following ML",
+      "load_success": true,
+      "load_time_ms": 23.43,
+      "peak_load_mem_kb": 195.11,
+      "n_params": 51284,
+      "n_trainable_params": 51284,
+      "n_features": 42,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 260,
+      "temperature": 1.3201931715011597,
+      "allow_short": true,
+      "single_inference_ms": 39.03,
+      "batch64_inference_ms": 9.99,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 0.7998,
+          "probs": [
+            0.7998,
+            0.0,
+            0.2002,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-1": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "SP-04": {
+      "model_name": "Breakout ML",
+      "load_success": true,
+      "load_time_ms": 26.27,
+      "peak_load_mem_kb": 197.17,
+      "n_params": 53396,
+      "n_trainable_params": 53396,
+      "n_features": 53,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 210,
+      "temperature": 1.1917880773544312,
+      "allow_short": true,
+      "single_inference_ms": 54.92,
+      "batch64_inference_ms": 7.48,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "HOLD",
+          "confidence": 0.9987,
+          "probs": [
+            0.9987,
+            0.0,
+            0.0,
+            0.0013
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.9277,
+          "probs": [
+            0.0723,
+            0.0,
+            0.0,
+            0.9277
+          ]
+        }
+      }
+    },
+    "SP-05": {
+      "model_name": "Conservative ML",
+      "load_success": true,
+      "load_time_ms": 26.19,
+      "peak_load_mem_kb": 195.7,
+      "n_params": 51540,
+      "n_trainable_params": 51540,
+      "n_features": 43,
+      "n_static": 12,
+      "seq_len": 30,
+      "warmup_bars": 290,
+      "temperature": 1.2498507499694824,
+      "allow_short": true,
+      "single_inference_ms": 48.06,
+      "batch64_inference_ms": 6.9,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 1.0,
+          "probs": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.999,
+          "probs": [
+            0.001,
+            0.0,
+            0.0,
+            0.999
+          ]
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Loads cleanly (58.59ms), deterministic=True, handles NaN/Inf/stale/shock inputs without NaN/Inf outputs, rejects wrong shapes and short history.",
+      "evidence": "Executed test_models_inference.py across all 5 policies.",
+      "source_file": "trained_agents/01_momentum/sp01_model.py",
+      "reference": "predict",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Operational inference wrapper is solid."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Loads cleanly (13.69ms), deterministic=True, handles NaN/Inf/stale/shock inputs without NaN/Inf outputs, rejects wrong shapes and short history.",
+      "evidence": "Executed test_models_inference.py across all 5 policies.",
+      "source_file": "trained_agents/02_mean_reversion/sp02_model.py",
+      "reference": "predict",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Operational inference wrapper is solid."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Loads cleanly (23.43ms), deterministic=True, handles NaN/Inf/stale/shock inputs without NaN/Inf outputs, rejects wrong shapes and short history.",
+      "evidence": "Executed test_models_inference.py across all 5 policies.",
+      "source_file": "trained_agents/03_trend_following/sp03_model.py",
+      "reference": "predict",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Operational inference wrapper is solid."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Loads cleanly (26.27ms), deterministic=True, handles NaN/Inf/stale/shock inputs without NaN/Inf outputs, rejects wrong shapes and short history.",
+      "evidence": "Executed test_models_inference.py across all 5 policies.",
+      "source_file": "trained_agents/04_breakout/sp04_model.py",
+      "reference": "predict",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Operational inference wrapper is solid."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Loads cleanly (26.19ms), deterministic=True, handles NaN/Inf/stale/shock inputs without NaN/Inf outputs, rejects wrong shapes and short history.",
+      "evidence": "Executed test_models_inference.py across all 5 policies.",
+      "source_file": "trained_agents/05_risk_aware/sp05_model.py",
+      "reference": "predict",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Operational inference wrapper is solid."
+    }
+  ]
+}

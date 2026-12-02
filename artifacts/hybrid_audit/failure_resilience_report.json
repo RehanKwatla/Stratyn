@@ -1,0 +1,56 @@
+{
+  "SP-01_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_SP-01",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "SP-02_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_SP-02",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "SP-03_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_SP-03",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "SP-04_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_SP-04",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "SP-05_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_SP-05",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "QP01_unavailable": {
+    "handled": false,
+    "error": "simulated_crash_QP-01",
+    "defect": "Orchestrator.evaluate_symbol lacks try/except around adapter.predict()"
+  },
+  "multiple_unavailable": {
+    "handled": true,
+    "action": "ABSTAIN",
+    "reason": "insufficient_specialists_for_hybrid"
+  },
+  "invalid_market_data": {
+    "handled": true,
+    "quant_available": 0,
+    "approved_weight": 0.0
+  },
+  "stale_data": {
+    "stale_bars": 10,
+    "detected": true
+  },
+  "risk_rejection_dd_and_loss": {
+    "dd_weight": 0.0,
+    "dl_weight": 0.0,
+    "enforced": true
+  },
+  "risk_controller_failure": {
+    "fail_safe": false,
+    "error": "simulated_risk_controller_crash",
+    "defect": "No try/except fail-safe around risk_controller.evaluate_order()"
+  }
+}

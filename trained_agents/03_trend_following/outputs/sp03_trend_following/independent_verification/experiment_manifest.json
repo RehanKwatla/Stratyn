@@ -1,0 +1,87 @@
+{
+  "outputs/sp03_trend_following/indian_market_run_001/checkpoints/best_checkpoint.pt": {
+    "size_bytes": 647152,
+    "sha256": "6675e63a82b8a0bf565e8ef8323e78ac0cbafbee1a89dd0d208a6c7d63d6d7f6",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/indian_market_run_001/checkpoints/checkpoint_epoch_35.pt": {
+    "size_bytes": 647724,
+    "sha256": "1c85a0a08bcd25805227b746f088686d0f194f71ff462525c165ff91eb11d43e",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/indian_market_run_001/preprocessing.pkl": {
+    "size_bytes": 1335,
+    "sha256": "f63b7564ac9dcd1bd31365dd89e2a04d97820e880ec031a80c965a8bd84706ea",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/indian_market_run_001/feature_schema.json": {
+    "size_bytes": 7107,
+    "sha256": "df2c9f12e8f241b725b1739e3904b7f3d3474e6e580d0c05c3c688464c8271b7",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/indian_market_run_001/trend_following_config.json": {
+    "size_bytes": 1607,
+    "sha256": "d03608e7e6a265525ca6fee29f730e4d9ced3c627ab0f1e684f4d9b05d22c809",
+    "exists": true
+  },
+  "data/raw/SENSEX_01012016_18112026.csv": {
+    "size_bytes": 249594,
+    "sha256": "5579ac7aa21c69af45ff6bf68519d892164bac807f319a72579754e6a1cc27e6",
+    "exists": true
+  },
+  "data/raw/top20_bluechips.pkl": {
+    "size_bytes": 7181862,
+    "sha256": "94407eec9c261435011353d088eb04e69c35d929bbf431efdd158100645ea976",
+    "exists": true
+  },
+  "data/raw/nifty50_benchmark.pkl": {
+    "size_bytes": 245145,
+    "sha256": "cebd19f506d225352bc7b8c57bfc6b22845327ebb042ada8ec99e2974cf6a49d",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/sensex_evaluation/sensex_predictions.csv": {
+    "size_bytes": 356285,
+    "sha256": "060a4d7fa8535741f7d59222b2da5ad6ee72b797de2cc59557e92e2a96dca8da",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/sensex_evaluation/sensex_trade_log.csv": {
+    "size_bytes": 9767,
+    "sha256": "2494ef613b0fedeaa99e2016323cdfff8ffc59f8f3e0d0b2d02bcce63af284ac",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/controlled_ablation/experiment_manifest.json": {
+    "size_bytes": 2313,
+    "sha256": "d8f484193d4a052e35fa1dc78e803d5f86baab536bcc505526a6a3ac35434e81",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/controlled_ablation/sensex_exit_ablation_results.csv": {
+    "size_bytes": 781,
+    "sha256": "b6e9a3122557242576fa596dd9fe0387d8dcd7432f7bf9127d0b19ead63c32f3",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/controlled_ablation/bluechips_exit_ablation_results.csv": {
+    "size_bytes": 718,
+    "sha256": "1b4c91a92ea263df3594b128fb9453be38fc46feec39b909b4efbb96af33f9a0",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/volatility_adaptive_risk/experiment_manifest.json": {
+    "size_bytes": 2713,
+    "sha256": "ca40eae586d18bf9057a8ad1468ff1dbf27acbb97507fcbd530a40798dd8da5a",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/volatility_adaptive_risk/accounting_audit.json": {
+    "size_bytes": 656,
+    "sha256": "bc2a120618fd40c380f166832d5a9da7ee3cf59adbfcf455a570a8619047f692",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/volatility_adaptive_risk/sensex_volatility_adaptive_results.csv": {
+    "size_bytes": 2019,
+    "sha256": "21a1f4b66f9c56d1fb7ef99b19d8051492ff0caf25c664e64ae9cb3dd9a12222",
+    "exists": true
+  },
+  "outputs/sp03_trend_following/volatility_adaptive_risk/bluechips_volatility_adaptive_results.csv": {
+    "size_bytes": 2147,
+    "sha256": "1f17daaf489c5547b08fa1b53c69c8b48dcc4523acf778f7e7c8a3486ee26a3e",
+    "exists": true
+  }
+}

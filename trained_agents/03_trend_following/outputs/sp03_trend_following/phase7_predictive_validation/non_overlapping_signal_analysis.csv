@@ -1,0 +1,6 @@
+Horizon,All_Signals_Count,All_Signals_Mean,All_Signals_WinRate,Non_Overlapping_Count,Non_Overlapping_Mean,Non_Overlapping_Median,Non_Overlapping_WinRate,Non_Overlapping_Std
+1d,38,-0.25%,47.4%,38,-0.25%,-0.16%,47.4%,1.04%
+5d,38,-0.01%,52.6%,36,-0.03%,-0.06%,50.0%,1.67%
+10d,38,0.12%,52.6%,31,0.21%,0.24%,51.6%,2.03%
+20d,38,0.31%,60.5%,28,0.47%,0.56%,64.3%,2.85%
+40d,38,1.43%,68.4%,22,2.38%,2.95%,81.8%,4.63%

@@ -1,0 +1,180 @@
+{
+  "shared_base_features_30": [
+    "ret_1",
+    "logret_1",
+    "ret_5",
+    "ret_10",
+    "ret_20",
+    "ret_60",
+    "rsi_14",
+    "macd_pct",
+    "macd_signal_pct",
+    "macd_hist_pct",
+    "close_ema20",
+    "close_ema50",
+    "ema20_ema50",
+    "close_sma200",
+    "sma50_sma200",
+    "adx_14",
+    "di_diff",
+    "atr_pct",
+    "rv_20",
+    "rv_60",
+    "vol_chg_1",
+    "vol_ratio_20",
+    "vol_z_60",
+    "hl_range",
+    "gap_open",
+    "close_loc",
+    "rel_strength_20",
+    "rel_strength_60",
+    "bench_ret_20",
+    "bench_rv_20"
+  ],
+  "model_feature_counts": {
+    "SP-01": {
+      "n_features": 30,
+      "n_static": 6,
+      "warmup_bars": 200,
+      "extra_features": []
+    },
+    "SP-02": {
+      "n_features": 40,
+      "n_static": 8,
+      "warmup_bars": 200,
+      "extra_features": [
+        "bb_pos_20",
+        "bb_width_20",
+        "zscore_20",
+        "zscore_60",
+        "roll_std_pct_20",
+        "ret_3",
+        "dist_high_20",
+        "dist_low_20",
+        "rsi_5",
+        "atr_dislocation_20"
+      ]
+    },
+    "SP-03": {
+      "n_features": 42,
+      "n_static": 8,
+      "warmup_bars": 260,
+      "extra_features": [
+        "sma20_slope_5",
+        "sma50_slope_10",
+        "sma200_slope_20",
+        "ema12_ema26",
+        "sma20_sma50",
+        "drawdown_60",
+        "drawdown_252",
+        "vol_trend_20_60",
+        "efficiency_ratio_20",
+        "trend_r2_60",
+        "trend_slope_60",
+        "donchian_pos_55"
+      ]
+    },
+    "SP-04": {
+      "n_features": 53,
+      "n_static": 8,
+      "warmup_bars": 210,
+      "extra_features": [
+        "brk_up_flag_20",
+        "brk_down_flag_20",
+        "brk_up_flag_55",
+        "brk_down_flag_55",
+        "brk_dist_high_20",
+        "brk_dist_low_20",
+        "brk_dist_high_55",
+        "brk_dist_low_55",
+        "brk_range_pos_20",
+        "brk_range_width_20",
+        "brk_range_width_55",
+        "brk_compression_10_50",
+        "brk_atr_ratio_5_20",
+        "brk_bar_range_atr",
+        "brk_gap_atr",
+        "brk_vol_surge_20",
+        "brk_vol_surge_50",
+        "brk_bars_since_up",
+        "brk_bars_since_down",
+        "brk_follow_up",
+        "brk_hold_level_up",
+        "brk_follow_down",
+        "brk_hold_level_down"
+      ]
+    },
+    "SP-05": {
+      "n_features": 43,
+      "n_static": 12,
+      "warmup_bars": 290,
+      "extra_features": [
+        "atr_pct_pctile_252",
+        "rv20_pctile_252",
+        "dd_from_high_60",
+        "dd_from_high_252",
+        "maxdd_60",
+        "gap_abs_atr",
+        "abnormal_ret_z",
+        "range_z",
+        "vol_anomaly_z",
+        "bb_width_20",
+        "down_vol_20",
+        "bench_dd_60",
+        "bench_rv20_pctile_252"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Uses 30 sequential features (30 shared base + 0 policy-specific) and 6 static features. All rolling/ewm features are causal (no future look-ahead); scaler fitted on train split only.",
+      "evidence": "Inspected sp01_features.py build_features() and scale_features().",
+      "source_file": "trained_agents/01_momentum/sp01_features.py",
+      "reference": "build_features",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Note mild redundancy in base features (e.g. ret_1 vs logret_1)."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Uses 40 sequential features (30 shared base + 10 policy-specific) and 8 static features. All rolling/ewm features are causal (no future look-ahead); scaler fitted on train split only.",
+      "evidence": "Inspected sp02_features.py build_features() and scale_features().",
+      "source_file": "trained_agents/02_mean_reversion/sp02_features.py",
+      "reference": "build_features",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Note mild redundancy in base features (e.g. ret_1 vs logret_1)."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Uses 42 sequential features (30 shared base + 12 policy-specific) and 8 static features. All rolling/ewm features are causal (no future look-ahead); scaler fitted on train split only.",
+      "evidence": "Inspected sp03_features.py build_features() and scale_features().",
+      "source_file": "trained_agents/03_trend_following/sp03_features.py",
+      "reference": "build_features",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Note mild redundancy in base features (e.g. ret_1 vs logret_1)."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Uses 53 sequential features (30 shared base + 23 policy-specific) and 8 static features. All rolling/ewm features are causal (no future look-ahead); scaler fitted on train split only.",
+      "evidence": "Inspected sp04_features.py build_features() and scale_features().",
+      "source_file": "trained_agents/04_breakout/sp04_features.py",
+      "reference": "build_features",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Note mild redundancy in base features (e.g. ret_1 vs logret_1)."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Uses 43 sequential features (30 shared base + 13 policy-specific) and 12 static features. All rolling/ewm features are causal (no future look-ahead); scaler fitted on train split only.",
+      "evidence": "Inspected sp05_features.py build_features() and scale_features().",
+      "source_file": "trained_agents/05_risk_aware/sp05_features.py",
+      "reference": "build_features",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Note mild redundancy in base features (e.g. ret_1 vs logret_1)."
+    }
+  ]
+}

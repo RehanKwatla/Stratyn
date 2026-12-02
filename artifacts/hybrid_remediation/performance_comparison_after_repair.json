@@ -1,0 +1,465 @@
+{
+  "baseline_preserved_from_phase3": {
+    "1_Quant_Only_NoGate": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.09336,
+        "cagr": 0.02604,
+        "sharpe": 0.255,
+        "sortino": 0.353,
+        "max_drawdown": -0.2301,
+        "calmar": 0.113,
+        "avg_daily_turnover": 0.07003,
+        "avg_exposure": 0.7012
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.21091,
+        "cagr": -0.11066,
+        "sharpe": -0.965,
+        "sortino": -1.281,
+        "max_drawdown": -0.21662,
+        "calmar": -0.511,
+        "avg_daily_turnover": 0.07046,
+        "avg_exposure": 0.6291
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.23198,
+        "cagr": 0.08732,
+        "sharpe": 0.646,
+        "sortino": 0.899,
+        "max_drawdown": -0.15563,
+        "calmar": 0.561,
+        "avg_daily_turnover": 0.07468,
+        "avg_exposure": 0.7478
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.11251,
+        "cagr": -0.11466,
+        "sharpe": -0.977,
+        "sortino": -1.338,
+        "max_drawdown": -0.14606,
+        "calmar": -0.785,
+        "avg_daily_turnover": 0.05821,
+        "avg_exposure": 0.5828
+      }
+    },
+    "2_ML_Only": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": -0.00955,
+        "cagr": -0.00276,
+        "sharpe": 0.035,
+        "sortino": 0.048,
+        "max_drawdown": -0.18641,
+        "calmar": -0.015,
+        "avg_daily_turnover": 0.04122,
+        "avg_exposure": 0.4945
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.1478,
+        "cagr": -0.07613,
+        "sharpe": -0.889,
+        "sortino": -1.167,
+        "max_drawdown": -0.17778,
+        "calmar": -0.428,
+        "avg_daily_turnover": 0.0352,
+        "avg_exposure": 0.3656
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.0267,
+        "cagr": 0.01063,
+        "sharpe": 0.147,
+        "sortino": 0.203,
+        "max_drawdown": -0.13548,
+        "calmar": 0.078,
+        "avg_daily_turnover": 0.04957,
+        "avg_exposure": 0.591
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.0353,
+        "cagr": -0.03601,
+        "sharpe": -0.415,
+        "sortino": -0.547,
+        "max_drawdown": -0.09046,
+        "calmar": -0.398,
+        "avg_daily_turnover": 0.01999,
+        "avg_exposure": 0.2491
+      }
+    },
+    "3_Equal_Weight_Hybrid_NoGate": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.01308,
+        "cagr": 0.00375,
+        "sharpe": 0.1,
+        "sortino": 0.136,
+        "max_drawdown": -0.27859,
+        "calmar": 0.013,
+        "avg_daily_turnover": 0.02406,
+        "avg_exposure": 0.7192
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.25022,
+        "cagr": -0.13288,
+        "sharpe": -1.144,
+        "sortino": -1.502,
+        "max_drawdown": -0.25695,
+        "calmar": -0.517,
+        "avg_daily_turnover": 0.02205,
+        "avg_exposure": 0.6254
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.20472,
+        "cagr": 0.0776,
+        "sharpe": 0.557,
+        "sortino": 0.759,
+        "max_drawdown": -0.18094,
+        "calmar": 0.429,
+        "avg_daily_turnover": 0.02492,
+        "avg_exposure": 0.7506
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.15907,
+        "cagr": -0.16202,
+        "sharpe": -1.328,
+        "sortino": -1.768,
+        "max_drawdown": -0.17921,
+        "calmar": -0.904,
+        "avg_daily_turnover": 0.02188,
+        "avg_exposure": 0.6392
+      }
+    },
+    "4_Specialist_Agreement": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.02014,
+        "cagr": 0.00576,
+        "sharpe": 0.108,
+        "sortino": 0.154,
+        "max_drawdown": -0.18183,
+        "calmar": 0.032,
+        "avg_daily_turnover": 0.18561,
+        "avg_exposure": 0.5333
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.16458,
+        "cagr": -0.08518,
+        "sharpe": -0.906,
+        "sortino": -1.217,
+        "max_drawdown": -0.18091,
+        "calmar": -0.471,
+        "avg_daily_turnover": 0.16275,
+        "avg_exposure": 0.4126
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.13799,
+        "cagr": 0.05324,
+        "sharpe": 0.453,
+        "sortino": 0.661,
+        "max_drawdown": -0.11936,
+        "calmar": 0.446,
+        "avg_daily_turnover": 0.22287,
+        "avg_exposure": 0.6434
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.10356,
+        "cagr": -0.10554,
+        "sharpe": -1.344,
+        "sortino": -1.639,
+        "max_drawdown": -0.11547,
+        "calmar": -0.914,
+        "avg_daily_turnover": 0.09089,
+        "avg_exposure": 0.2533
+      }
+    },
+    "5_Conflict_Aware": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.03987,
+        "cagr": 0.01132,
+        "sharpe": 0.151,
+        "sortino": 0.205,
+        "max_drawdown": -0.20984,
+        "calmar": 0.054,
+        "avg_daily_turnover": 0.01929,
+        "avg_exposure": 0.6432
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.19237,
+        "cagr": -0.10037,
+        "sharpe": -0.924,
+        "sortino": -1.258,
+        "max_drawdown": -0.19854,
+        "calmar": -0.506,
+        "avg_daily_turnover": 0.01554,
+        "avg_exposure": 0.5611
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.19401,
+        "cagr": 0.07374,
+        "sharpe": 0.556,
+        "sortino": 0.754,
+        "max_drawdown": -0.14718,
+        "calmar": 0.501,
+        "avg_daily_turnover": 0.02067,
+        "avg_exposure": 0.6723
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.12909,
+        "cagr": -0.13153,
+        "sharpe": -1.165,
+        "sortino": -1.605,
+        "max_drawdown": -0.14176,
+        "calmar": -0.928,
+        "avg_daily_turnover": 0.0158,
+        "avg_exposure": 0.5694
+      }
+    },
+    "6_Regime_Conditional": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": -0.04134,
+        "cagr": -0.01209,
+        "sharpe": -0.072,
+        "sortino": -0.103,
+        "max_drawdown": -0.16946,
+        "calmar": -0.071,
+        "avg_daily_turnover": 0.06938,
+        "avg_exposure": 0.3558
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.11388,
+        "cagr": -0.0581,
+        "sharpe": -0.523,
+        "sortino": -0.734,
+        "max_drawdown": -0.13568,
+        "calmar": -0.428,
+        "avg_daily_turnover": 0.04441,
+        "avg_exposure": 0.2902
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": -0.04134,
+        "cagr": -0.0168,
+        "sharpe": -0.085,
+        "sortino": -0.121,
+        "max_drawdown": -0.16946,
+        "calmar": -0.099,
+        "avg_daily_turnover": 0.09666,
+        "avg_exposure": 0.4958
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": 0.0,
+        "cagr": 0.0,
+        "sharpe": 0.0,
+        "sortino": 0.0,
+        "max_drawdown": 0.0,
+        "calmar": 0.0,
+        "avg_daily_turnover": 0.0,
+        "avg_exposure": 0.0
+      }
+    },
+    "7_Quant_Only_With_RiskController": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.17565,
+        "cagr": 0.04771,
+        "sharpe": 0.438,
+        "sortino": 0.608,
+        "max_drawdown": -0.16099,
+        "calmar": 0.296,
+        "avg_daily_turnover": 0.06402,
+        "avg_exposure": 0.5877
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.13589,
+        "cagr": -0.06976,
+        "sharpe": -0.735,
+        "sortino": -0.962,
+        "max_drawdown": -0.14891,
+        "calmar": -0.468,
+        "avg_daily_turnover": 0.05536,
+        "avg_exposure": 0.4589
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.20957,
+        "cagr": 0.07934,
+        "sharpe": 0.616,
+        "sortino": 0.859,
+        "max_drawdown": -0.1498,
+        "calmar": 0.53,
+        "avg_daily_turnover": 0.08039,
+        "avg_exposure": 0.7194
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.02804,
+        "cagr": -0.0286,
+        "sharpe": -0.38,
+        "sortino": -0.512,
+        "max_drawdown": -0.0728,
+        "calmar": -0.393,
+        "avg_daily_turnover": 0.02239,
+        "avg_exposure": 0.2529
+      }
+    },
+    "8_Hybrid_With_RiskController": {
+      "FULL_2023_2026": {
+        "n_days": 875,
+        "net_return": 0.04886,
+        "cagr": 0.01383,
+        "sharpe": 0.168,
+        "sortino": 0.229,
+        "max_drawdown": -0.22152,
+        "calmar": 0.062,
+        "avg_daily_turnover": 0.02474,
+        "avg_exposure": 0.6662
+      },
+      "OOS_PostFusionTrain_2024_2026": {
+        "n_days": 509,
+        "net_return": -0.1999,
+        "cagr": -0.10454,
+        "sharpe": -0.937,
+        "sortino": -1.248,
+        "max_drawdown": -0.20482,
+        "calmar": -0.51,
+        "avg_daily_turnover": 0.0193,
+        "avg_exposure": 0.5704
+      },
+      "Unexposed_2023_2025": {
+        "n_days": 628,
+        "net_return": 0.17659,
+        "cagr": 0.06743,
+        "sharpe": 0.511,
+        "sortino": 0.698,
+        "max_drawdown": -0.16621,
+        "calmar": 0.406,
+        "avg_daily_turnover": 0.02822,
+        "avg_exposure": 0.7176
+      },
+      "Exposed_Quant_2025_2026": {
+        "n_days": 247,
+        "net_return": -0.10856,
+        "cagr": -0.11063,
+        "sharpe": -0.953,
+        "sortino": -1.294,
+        "max_drawdown": -0.12951,
+        "calmar": -0.854,
+        "avg_daily_turnover": 0.01587,
+        "avg_exposure": 0.5356
+      }
+    }
+  },
+  "note": "SP-05 separation removes SP-05 from directional ML averaging; V1 ML incremental value remains NOT DEMONSTRATED.",
+  "quant_only_with_risk": {
+    "FULL_2023_2026": {
+      "n_days": 875,
+      "net_return": 0.17565,
+      "cagr": 0.04771,
+      "sharpe": 0.438,
+      "sortino": 0.608,
+      "max_drawdown": -0.16099,
+      "calmar": 0.296,
+      "avg_daily_turnover": 0.06402,
+      "avg_exposure": 0.5877
+    },
+    "OOS_PostFusionTrain_2024_2026": {
+      "n_days": 509,
+      "net_return": -0.13589,
+      "cagr": -0.06976,
+      "sharpe": -0.735,
+      "sortino": -0.962,
+      "max_drawdown": -0.14891,
+      "calmar": -0.468,
+      "avg_daily_turnover": 0.05536,
+      "avg_exposure": 0.4589
+    },
+    "Unexposed_2023_2025": {
+      "n_days": 628,
+      "net_return": 0.20957,
+      "cagr": 0.07934,
+      "sharpe": 0.616,
+      "sortino": 0.859,
+      "max_drawdown": -0.1498,
+      "calmar": 0.53,
+      "avg_daily_turnover": 0.08039,
+      "avg_exposure": 0.7194
+    },
+    "Exposed_Quant_2025_2026": {
+      "n_days": 247,
+      "net_return": -0.02804,
+      "cagr": -0.0286,
+      "sharpe": -0.38,
+      "sortino": -0.512,
+      "max_drawdown": -0.0728,
+      "calmar": -0.393,
+      "avg_daily_turnover": 0.02239,
+      "avg_exposure": 0.2529
+    }
+  },
+  "hybrid_v1_with_risk": {
+    "FULL_2023_2026": {
+      "n_days": 875,
+      "net_return": 0.04886,
+      "cagr": 0.01383,
+      "sharpe": 0.168,
+      "sortino": 0.229,
+      "max_drawdown": -0.22152,
+      "calmar": 0.062,
+      "avg_daily_turnover": 0.02474,
+      "avg_exposure": 0.6662
+    },
+    "OOS_PostFusionTrain_2024_2026": {
+      "n_days": 509,
+      "net_return": -0.1999,
+      "cagr": -0.10454,
+      "sharpe": -0.937,
+      "sortino": -1.248,
+      "max_drawdown": -0.20482,
+      "calmar": -0.51,
+      "avg_daily_turnover": 0.0193,
+      "avg_exposure": 0.5704
+    },
+    "Unexposed_2023_2025": {
+      "n_days": 628,
+      "net_return": 0.17659,
+      "cagr": 0.06743,
+      "sharpe": 0.511,
+      "sortino": 0.698,
+      "max_drawdown": -0.16621,
+      "calmar": 0.406,
+      "avg_daily_turnover": 0.02822,
+      "avg_exposure": 0.7176
+    },
+    "Exposed_Quant_2025_2026": {
+      "n_days": 247,
+      "net_return": -0.10856,
+      "cagr": -0.11063,
+      "sharpe": -0.953,
+      "sortino": -1.294,
+      "max_drawdown": -0.12951,
+      "calmar": -0.854,
+      "avg_daily_turnover": 0.01587,
+      "avg_exposure": 0.5356
+    }
+  }
+}

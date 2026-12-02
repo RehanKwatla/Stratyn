@@ -1,0 +1,54 @@
+{
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Verified: seed=42, best_epoch=27/40, 116,280 train samples, 599.9s duration, weights match best_checkpoint.pt.",
+      "evidence": "momentum_config.json, evaluation_metrics.json, weights_and_pre_audit.json",
+      "source_file": "trained_agents/01_momentum/sp01_momentum_artifacts/momentum_config.json",
+      "reference": "training",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Provenance verified."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Partially verified: 15 epochs logged in evaluation_metrics.json (best_epoch=12, 1,264,074 train samples), but no standalone best_checkpoint.pt or train_model.py script (notebook only).",
+      "evidence": "evaluation_metrics.json training_history",
+      "source_file": "trained_agents/02_mean_reversion/evaluation_metrics.json",
+      "reference": "training_history",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Export standalone training script for reproducibility."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Verified: seed=42, best_epoch=38/40, 9,975,897 train samples, 255,326s (~70.9h) duration, weights match checkpoints/best_checkpoint.pt['model_state_dict'].",
+      "evidence": "trend_following_config.json, weights_and_pre_audit.json",
+      "source_file": "trained_agents/03_trend_following/outputs/sp03_trend_following/indian_market_run_001/trend_following_config.json",
+      "reference": "training",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Provenance verified."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Verified: seed=42, best_epoch=17/30, 2,036,346 train samples, weights match best_checkpoint.pt.",
+      "evidence": "breakout_config.json, evaluation_metrics.json, weights_and_pre_audit.json",
+      "source_file": "trained_agents/04_breakout/outputs/sp04_breakout_policy/indian_market_run_001/breakout_config.json",
+      "reference": "training",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Provenance verified."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Verified: seed=42, best_epoch=25/40, 360,000 subsampled train samples (from 3,455,587 bars), weights match best_checkpoint.pt.",
+      "evidence": "conservative_config.json, evaluation_metrics.json, weights_and_pre_audit.json",
+      "source_file": "trained_agents/05_risk_aware/outputs/sp05_conservative_policy/indian_market_run_001/conservative_config.json",
+      "reference": "training",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Provenance verified."
+    }
+  ]
+}

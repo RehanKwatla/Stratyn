@@ -1,0 +1,22 @@
+{
+  "DEFECT_1_unhandled_adapter_exceptions": {
+    "before": "OPEN (HIGH)",
+    "after": "FIXED (try/except per adapter -> ABSTAIN / INFERENCE_ERROR)"
+  },
+  "DEFECT_2_missing_risk_controller_failsafe": {
+    "before": "OPEN (HIGH)",
+    "after": "FIXED (try/except fail-closed -> approved_weight=0.0, RISK_CONTROLLER_ERROR)"
+  },
+  "DEFECT_3_disconnected_execution_and_sector_corr": {
+    "before": "OPEN (MEDIUM)",
+    "after": "FIXED (ExecutionSimulator + BacktestPortfolio + sector_map + return_correlations wired)"
+  },
+  "DEFECT_4_sp05_directional_alpha": {
+    "before": "OPEN (MEDIUM)",
+    "after": "FIXED (SP-05 strictly excluded from DIRECTIONAL_ML_IDS in SignalFusionEngine)"
+  },
+  "DEFECT_5_v1_ml_unadjusted_data_and_alpha": {
+    "before": "OPEN (HIGH)",
+    "after": "DOCUMENTED_LIMITATION (V1 weights preserved; warnings emitted; requires V2 retraining)"
+  }
+}

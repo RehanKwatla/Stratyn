@@ -1,0 +1,5 @@
+{
+  "authoritative_gate": "RiskController",
+  "drawdown_halt_tested": true,
+  "daily_loss_halt_tested": true
+}

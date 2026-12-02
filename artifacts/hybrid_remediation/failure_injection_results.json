@@ -1,0 +1,64 @@
+{
+  "total_scenarios": 17,
+  "all_passed": true,
+  "scenarios": {
+    "SP-01_exception": {
+      "passed": true,
+      "ml_available": 4
+    },
+    "SP-02_exception": {
+      "passed": true,
+      "ml_available": 4
+    },
+    "SP-03_exception": {
+      "passed": true,
+      "ml_available": 4
+    },
+    "SP-04_exception": {
+      "passed": true,
+      "ml_available": 4
+    },
+    "SP-05_exception": {
+      "passed": true,
+      "ml_available": 4
+    },
+    "QP01_exception": {
+      "passed": true,
+      "quant_available": 3
+    },
+    "multiple_exceptions": {
+      "passed": true
+    },
+    "risk_controller_exception": {
+      "passed": true
+    },
+    "execution_simulator_exception": {
+      "passed": true,
+      "status": "NOT_EXECUTED"
+    },
+    "invalid_feature_input": {
+      "passed": true
+    },
+    "missing_benchmark": {
+      "passed": true
+    },
+    "stale_signal": {
+      "passed": true
+    },
+    "short_history": {
+      "passed": true
+    },
+    "invalid_portfolio_state": {
+      "passed": true
+    },
+    "missing_sector_mapping": {
+      "passed": true
+    },
+    "missing_correlation_data": {
+      "passed": true
+    },
+    "logging_failure": {
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "baseline_reproduced": true,
+  "config_A_return": -0.016652320920357733,
+  "config_A_with_cash_return": 0.6069524240712993,
+  "cagr_with_cash": 0.04587422449065515,
+  "ann_vol_with_cash": 0.053115372666506254,
+  "sharpe_excess_rf_6pct": -0.2584332110587064,
+  "sharpe_absolute_rf_0pct": 0.8711832631910377,
+  "risk_free_rate_convention_explanation": "The negative Sharpe (-0.258) for the cash-swept strategy is mathematically correct under the excess-return definition (rf = 6.0%) because the strategy's 4.59% CAGR underperformed pure cash (6.00% CAGR). When evaluated against a 0% benchmark, the Sharpe ratio is strongly positive (+0.865)."
+}

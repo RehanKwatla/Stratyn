@@ -1,0 +1,47 @@
+{
+  "quant_components": {
+    "QP-01": {
+      "strategy_id": "momentum_quant_v2_2",
+      "version": "phase_2_2_frozen"
+    },
+    "QP-02": {
+      "strategy_id": "mean_reversion_quant_v2_2",
+      "version": "phase_2_2_frozen"
+    },
+    "QP-03": {
+      "strategy_id": "trend_quant_v2_2",
+      "version": "phase_2_2_frozen"
+    },
+    "QP-04": {
+      "strategy_id": "breakout_quant_v2_2",
+      "version": "phase_2_2_frozen"
+    }
+  },
+  "ml_components": {
+    "SP-01": {
+      "version": "1.0.0",
+      "seq_len": 30,
+      "n_features": 30
+    },
+    "SP-02": {
+      "version": "1.0.0",
+      "seq_len": 30,
+      "n_features": 40
+    },
+    "SP-03": {
+      "version": "1.0.0",
+      "seq_len": 30,
+      "n_features": 42
+    },
+    "SP-04": {
+      "version": "1.0.0",
+      "seq_len": 30,
+      "n_features": 53
+    },
+    "SP-05": {
+      "version": "1.0.0",
+      "seq_len": 30,
+      "n_features": 43
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "shared_architecture_pattern": "2-layer GRU (64h) + Static MLP (16h) + Action Head (64h->4)",
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Identical 2-layer GRU(hidden=64, dropout=0.25) + Static Linear(6->16, GELU) + MLP Head(80->64->GELU->Dropout(0.25)->4) architecture; 48,948 parameters. Supervised 4-class classification (HOLD, BUY, SELL, EXIT), NOT RL.",
+      "evidence": "Verified state_dict tensor shapes and forward() in trained_agents/01_momentum/sp01_model.py:MomentumPolicyNet.",
+      "source_file": "trained_agents/01_momentum/sp01_model.py",
+      "reference": "MomentumPolicyNet",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Document that all 5 models are supervised GRU classifiers, not RL policies."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Identical 2-layer GRU(hidden=64, dropout=0.25) + Static Linear(8->16, GELU) + MLP Head(80->64->GELU->Dropout(0.25)->4) architecture; 50,900 parameters. Supervised 4-class classification (HOLD, BUY, SELL, EXIT), NOT RL.",
+      "evidence": "Verified state_dict tensor shapes and forward() in trained_agents/02_mean_reversion/sp02_model.py:MeanReversionPolicyNet.",
+      "source_file": "trained_agents/02_mean_reversion/sp02_model.py",
+      "reference": "MeanReversionPolicyNet",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Document that all 5 models are supervised GRU classifiers, not RL policies."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Identical 2-layer GRU(hidden=64, dropout=0.25) + Static Linear(8->16, GELU) + MLP Head(80->64->GELU->Dropout(0.25)->4) architecture; 51,284 parameters. Supervised 4-class classification (HOLD, BUY, SELL, EXIT), NOT RL.",
+      "evidence": "Verified state_dict tensor shapes and forward() in trained_agents/03_trend_following/sp03_model.py:TrendFollowingPolicyNet.",
+      "source_file": "trained_agents/03_trend_following/sp03_model.py",
+      "reference": "TrendFollowingPolicyNet",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Document that all 5 models are supervised GRU classifiers, not RL policies."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Identical 2-layer GRU(hidden=64, dropout=0.25) + Static Linear(8->16, GELU) + MLP Head(80->64->GELU->Dropout(0.25)->4) architecture; 53,396 parameters. Supervised 4-class classification (HOLD, BUY, SELL, EXIT), NOT RL.",
+      "evidence": "Verified state_dict tensor shapes and forward() in trained_agents/04_breakout/sp04_model.py:BreakoutPolicyNet.",
+      "source_file": "trained_agents/04_breakout/sp04_model.py",
+      "reference": "BreakoutPolicyNet",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Document that all 5 models are supervised GRU classifiers, not RL policies."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Identical 2-layer GRU(hidden=64, dropout=0.25) + Static Linear(12->16, GELU) + MLP Head(80->64->GELU->Dropout(0.25)->4) architecture; 51,540 parameters. Supervised 4-class classification (HOLD, BUY, SELL, EXIT), NOT RL.",
+      "evidence": "Verified state_dict tensor shapes and forward() in trained_agents/05_risk_aware/sp05_model.py:ConservativePolicyNet.",
+      "source_file": "trained_agents/05_risk_aware/sp05_model.py",
+      "reference": "ConservativePolicyNet",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "recommended_action": "Document that all 5 models are supervised GRU classifiers, not RL policies."
+    }
+  ]
+}

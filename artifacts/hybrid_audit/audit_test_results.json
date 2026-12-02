@@ -1,0 +1,8 @@
+{
+  "quant_exact_match": true,
+  "ml_exact_match": true,
+  "market_context_causal": true,
+  "output_contract_valid": true,
+  "adapter_crash_isolation_in_orchestrator": false,
+  "risk_controller_crash_failsafe": false
+}

@@ -1,0 +1,564 @@
+{
+  "recorded_test_metrics": {
+    "SP-01": {
+      "proxy_acc": 0.952,
+      "macro_f1": 0.8309,
+      "bt_sharpe_balanced": -0.145,
+      "bt_total_ret": -0.0432,
+      "bt_mdd": -0.1624,
+      "bench_sharpe": 0.608
+    },
+    "SP-02": {
+      "proxy_acc": 0.9794,
+      "macro_f1": 0.6793,
+      "bt_sharpe_ls": -0.195,
+      "bt_total_ret_ls": -0.1416,
+      "bt_sharpe_lo": 0.423,
+      "bt_total_ret_lo": 0.2033,
+      "bench_sharpe": 1.111
+    },
+    "SP-03": {
+      "proxy_acc": 0.9933,
+      "macro_f1": 0.9609,
+      "bt_sharpe_lo": -0.168,
+      "bt_total_ret_lo": -0.0483,
+      "bt_sharpe_ls": -0.536,
+      "bench_sharpe": 0.646
+    },
+    "SP-04": {
+      "proxy_acc": 0.9872,
+      "macro_f1": 0.6589,
+      "bt_sharpe_ls": -0.52,
+      "bt_total_ret_ls": -0.3313,
+      "bt_sharpe_lo": -0.216,
+      "bench_sharpe": 0.581
+    },
+    "SP-05": {
+      "proxy_acc": 0.9815,
+      "macro_f1": 0.82,
+      "bt_sharpe_gated": -1.578,
+      "bt_total_ret_gated": -0.0552,
+      "bt_sharpe_ungated": -1.788,
+      "bench_sharpe": -0.734
+    }
+  },
+  "independent_12_bluechip_audit_2023_2026": {
+    "SP-01": {
+      "full_2023_2026": {
+        "HOLD": {
+          "count": 7891,
+          "pct": 74.48,
+          "mean_fwd_5d": 0.00172,
+          "hit_rate_5d_pos": 0.517,
+          "mean_fwd_10d": 0.003317,
+          "mean_conf": 0.9664
+        },
+        "BUY": {
+          "count": 1471,
+          "pct": 13.88,
+          "mean_fwd_5d": 0.001542,
+          "hit_rate_5d_pos": 0.5293,
+          "mean_fwd_10d": 0.003814,
+          "mean_conf": 0.8919
+        },
+        "SELL": {
+          "count": 1233,
+          "pct": 11.64,
+          "mean_fwd_5d": 0.003814,
+          "hit_rate_5d_pos": 0.5416,
+          "mean_fwd_10d": 0.006064,
+          "mean_conf": 0.8605
+        }
+      },
+      "quant_window_2025_2026": {
+        "HOLD": {
+          "count": 2152,
+          "pct": 70.63,
+          "mean_fwd_5d": -0.003651,
+          "hit_rate_5d_pos": 0.4298,
+          "mean_fwd_10d": -0.007995,
+          "mean_conf": 0.9527
+        },
+        "BUY": {
+          "count": 330,
+          "pct": 10.83,
+          "mean_fwd_5d": -0.002579,
+          "hit_rate_5d_pos": 0.4954,
+          "mean_fwd_10d": -0.006433,
+          "mean_conf": 0.8836
+        },
+        "SELL": {
+          "count": 565,
+          "pct": 18.54,
+          "mean_fwd_5d": 0.003224,
+          "hit_rate_5d_pos": 0.4972,
+          "mean_fwd_10d": 0.006248,
+          "mean_conf": 0.8399
+        }
+      },
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 527,
+          "buy_mean_5d": 0.00045,
+          "sell_n": 100,
+          "sell_mean_5d": -0.004568
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 46,
+          "buy_mean_5d": -0.000435,
+          "sell_n": 449,
+          "sell_mean_5d": 0.005763
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 892,
+          "buy_mean_5d": 0.00237,
+          "sell_n": 643,
+          "sell_mean_5d": 0.003877
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 178,
+          "buy_mean_5d": 0.00838,
+          "sell_n": 210,
+          "sell_mean_5d": 0.004336
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1287,
+          "buy_mean_5d": 0.000652,
+          "sell_n": 982,
+          "sell_mean_5d": 0.003781
+        }
+      }
+    },
+    "SP-02": {
+      "full_2023_2026": {
+        "HOLD": {
+          "count": 9788,
+          "pct": 92.38,
+          "mean_fwd_5d": 0.002078,
+          "hit_rate_5d_pos": 0.5228,
+          "mean_fwd_10d": 0.003981,
+          "mean_conf": 0.9864
+        },
+        "BUY": {
+          "count": 312,
+          "pct": 2.94,
+          "mean_fwd_5d": -0.000521,
+          "hit_rate_5d_pos": 0.4712,
+          "mean_fwd_10d": -0.003291,
+          "mean_conf": 0.7638
+        },
+        "SELL": {
+          "count": 495,
+          "pct": 4.67,
+          "mean_fwd_5d": 0.000697,
+          "hit_rate_5d_pos": 0.5286,
+          "mean_fwd_10d": 0.002519,
+          "mean_conf": 0.8048
+        }
+      },
+      "quant_window_2025_2026": {
+        "HOLD": {
+          "count": 2830,
+          "pct": 92.88,
+          "mean_fwd_5d": -0.002057,
+          "hit_rate_5d_pos": 0.4513,
+          "mean_fwd_10d": -0.00498,
+          "mean_conf": 0.987
+        },
+        "BUY": {
+          "count": 119,
+          "pct": 3.91,
+          "mean_fwd_5d": -0.006047,
+          "hit_rate_5d_pos": 0.395,
+          "mean_fwd_10d": -0.011032,
+          "mean_conf": 0.7805
+        },
+        "SELL": {
+          "count": 98,
+          "pct": 3.22,
+          "mean_fwd_5d": -0.003868,
+          "hit_rate_5d_pos": 0.4624,
+          "mean_fwd_10d": -0.006894,
+          "mean_conf": 0.7929
+        }
+      },
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 23,
+          "buy_mean_5d": -0.003212,
+          "sell_n": 201,
+          "sell_mean_5d": 0.004619
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 78,
+          "buy_mean_5d": 0.002195,
+          "sell_n": 12,
+          "sell_mean_5d": -0.006306
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 197,
+          "buy_mean_5d": -0.000395,
+          "sell_n": 267,
+          "sell_mean_5d": -0.001456
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 22,
+          "buy_mean_5d": 0.006295,
+          "sell_n": 81,
+          "sell_mean_5d": 0.004353
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 276,
+          "buy_mean_5d": -0.000431,
+          "sell_n": 399,
+          "sell_mean_5d": 0.000279
+        }
+      }
+    },
+    "SP-03": {
+      "full_2023_2026": {
+        "HOLD": {
+          "count": 7953,
+          "pct": 75.06,
+          "mean_fwd_5d": 0.00158,
+          "hit_rate_5d_pos": 0.5168,
+          "mean_fwd_10d": 0.003154,
+          "mean_conf": 0.9948
+        },
+        "BUY": {
+          "count": 1799,
+          "pct": 16.98,
+          "mean_fwd_5d": 0.002828,
+          "hit_rate_5d_pos": 0.5375,
+          "mean_fwd_10d": 0.005469,
+          "mean_conf": 0.9849
+        },
+        "SELL": {
+          "count": 843,
+          "pct": 7.96,
+          "mean_fwd_5d": 0.003388,
+          "hit_rate_5d_pos": 0.5318,
+          "mean_fwd_10d": 0.005039,
+          "mean_conf": 0.974
+        }
+      },
+      "quant_window_2025_2026": {
+        "HOLD": {
+          "count": 2348,
+          "pct": 77.06,
+          "mean_fwd_5d": -0.003854,
+          "hit_rate_5d_pos": 0.4278,
+          "mean_fwd_10d": -0.007088,
+          "mean_conf": 0.995
+        },
+        "BUY": {
+          "count": 295,
+          "pct": 9.68,
+          "mean_fwd_5d": 0.000727,
+          "hit_rate_5d_pos": 0.5322,
+          "mean_fwd_10d": -0.00374,
+          "mean_conf": 0.9838
+        },
+        "SELL": {
+          "count": 404,
+          "pct": 13.26,
+          "mean_fwd_5d": 0.004652,
+          "hit_rate_5d_pos": 0.5127,
+          "mean_fwd_10d": 0.004321,
+          "mean_conf": 0.9705
+        }
+      },
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 598,
+          "buy_mean_5d": 0.002321,
+          "sell_n": 121,
+          "sell_mean_5d": -0.000927
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 24,
+          "buy_mean_5d": -0.000913,
+          "sell_n": 310,
+          "sell_mean_5d": 0.005911
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 1175,
+          "buy_mean_5d": 0.003141,
+          "sell_n": 390,
+          "sell_mean_5d": 0.002621
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 243,
+          "buy_mean_5d": 0.011114,
+          "sell_n": 217,
+          "sell_mean_5d": 0.006848
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1554,
+          "buy_mean_5d": 0.001516,
+          "sell_n": 604,
+          "sell_mean_5d": 0.00208
+        }
+      }
+    },
+    "SP-04": {
+      "full_2023_2026": {
+        "HOLD": {
+          "count": 10199,
+          "pct": 96.26,
+          "mean_fwd_5d": 0.001975,
+          "hit_rate_5d_pos": 0.5222,
+          "mean_fwd_10d": 0.003769,
+          "mean_conf": 0.9977
+        },
+        "BUY": {
+          "count": 270,
+          "pct": 2.55,
+          "mean_fwd_5d": -0.001351,
+          "hit_rate_5d_pos": 0.4889,
+          "mean_fwd_10d": -0.000662,
+          "mean_conf": 0.8808
+        },
+        "SELL": {
+          "count": 126,
+          "pct": 1.19,
+          "mean_fwd_5d": 0.005924,
+          "hit_rate_5d_pos": 0.5397,
+          "mean_fwd_10d": 0.007451,
+          "mean_conf": 0.8284
+        }
+      },
+      "quant_window_2025_2026": {
+        "HOLD": {
+          "count": 2969,
+          "pct": 97.44,
+          "mean_fwd_5d": -0.002222,
+          "hit_rate_5d_pos": 0.4501,
+          "mean_fwd_10d": -0.005086,
+          "mean_conf": 0.9983
+        },
+        "BUY": {
+          "count": 43,
+          "pct": 1.41,
+          "mean_fwd_5d": -0.005639,
+          "hit_rate_5d_pos": 0.3953,
+          "mean_fwd_10d": -0.01593,
+          "mean_conf": 0.8671
+        },
+        "SELL": {
+          "count": 35,
+          "pct": 1.15,
+          "mean_fwd_5d": -0.00238,
+          "hit_rate_5d_pos": 0.4571,
+          "mean_fwd_10d": -0.007692,
+          "mean_conf": 0.8221
+        }
+      },
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 138,
+          "buy_mean_5d": -0.002334,
+          "sell_n": 5,
+          "sell_mean_5d": 0.019394
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 9,
+          "buy_mean_5d": 0.002163,
+          "sell_n": 45,
+          "sell_mean_5d": 0.015733
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 123,
+          "buy_mean_5d": -0.000506,
+          "sell_n": 76,
+          "sell_mean_5d": -0.00077
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 52,
+          "buy_mean_5d": 0.003664,
+          "sell_n": 14,
+          "sell_mean_5d": 0.007096
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 218,
+          "buy_mean_5d": -0.002547,
+          "sell_n": 112,
+          "sell_mean_5d": 0.005777
+        }
+      }
+    },
+    "SP-05": {
+      "full_2023_2026": {
+        "HOLD": {
+          "count": 8598,
+          "pct": 81.15,
+          "mean_fwd_5d": 0.001733,
+          "hit_rate_5d_pos": 0.5164,
+          "mean_fwd_10d": 0.00327,
+          "mean_conf": 0.9907
+        },
+        "BUY": {
+          "count": 1978,
+          "pct": 18.67,
+          "mean_fwd_5d": 0.00274,
+          "hit_rate_5d_pos": 0.5425,
+          "mean_fwd_10d": 0.005365,
+          "mean_conf": 0.9555
+        },
+        "SELL": {
+          "count": 19,
+          "pct": 0.18,
+          "mean_fwd_5d": 0.00976,
+          "hit_rate_5d_pos": 0.6316,
+          "mean_fwd_10d": 0.021281,
+          "mean_conf": 0.8306
+        }
+      },
+      "quant_window_2025_2026": {
+        "HOLD": {
+          "count": 2672,
+          "pct": 87.69,
+          "mean_fwd_5d": -0.002487,
+          "hit_rate_5d_pos": 0.4377,
+          "mean_fwd_10d": -0.005422,
+          "mean_conf": 0.9944
+        },
+        "BUY": {
+          "count": 375,
+          "pct": 12.31,
+          "mean_fwd_5d": -0.000791,
+          "hit_rate_5d_pos": 0.5307,
+          "mean_fwd_10d": -0.004302,
+          "mean_conf": 0.9566
+        },
+        "SELL": {
+          "count": 0,
+          "pct": 0.0,
+          "mean_fwd_5d": null,
+          "hit_rate_5d_pos": null,
+          "mean_fwd_10d": null,
+          "mean_conf": null
+        }
+      },
+      "by_regime": {
+        "bull": {
+          "n_obs": 2460,
+          "buy_n": 641,
+          "buy_mean_5d": 0.005893,
+          "sell_n": 0,
+          "sell_mean_5d": null
+        },
+        "bear": {
+          "n_obs": 1355,
+          "buy_n": 34,
+          "buy_mean_5d": -0.011083,
+          "sell_n": 1,
+          "sell_mean_5d": -0.008299
+        },
+        "sideways": {
+          "n_obs": 6684,
+          "buy_n": 1300,
+          "buy_mean_5d": 0.001573,
+          "sell_n": 18,
+          "sell_mean_5d": 0.010764
+        }
+      },
+      "by_vol_regime": {
+        "high_vol": {
+          "n_obs": 1668,
+          "buy_n": 118,
+          "buy_mean_5d": 0.001981,
+          "sell_n": 0,
+          "sell_mean_5d": null
+        },
+        "low_vol": {
+          "n_obs": 8831,
+          "buy_n": 1857,
+          "buy_mean_5d": 0.002807,
+          "sell_n": 19,
+          "sell_mean_5d": 0.00976
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "High proxy-label accuracy (95.20%) masks negative out-of-sample trading Sharpe in recorded backtests.",
+      "evidence": "evaluation_metrics.json & independent 12-bluechip forward-return audit",
+      "source_file": "artifacts/ml/audit/model_performance_report.json",
+      "reference": "recorded_test_metrics",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Do not deploy for alpha generation without return-based retraining."
+    },
+    {
+      "model": "SP-02",
+      "finding": "High proxy-label accuracy (97.94%) masks negative out-of-sample trading Sharpe in recorded backtests.",
+      "evidence": "evaluation_metrics.json & independent 12-bluechip forward-return audit",
+      "source_file": "artifacts/ml/audit/model_performance_report.json",
+      "reference": "recorded_test_metrics",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Do not deploy for alpha generation without return-based retraining."
+    },
+    {
+      "model": "SP-03",
+      "finding": "High proxy-label accuracy (99.33%) masks negative out-of-sample trading Sharpe in recorded backtests.",
+      "evidence": "evaluation_metrics.json & independent 12-bluechip forward-return audit",
+      "source_file": "artifacts/ml/audit/model_performance_report.json",
+      "reference": "recorded_test_metrics",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Do not deploy for alpha generation without return-based retraining."
+    },
+    {
+      "model": "SP-04",
+      "finding": "High proxy-label accuracy (98.72%) masks negative out-of-sample trading Sharpe in recorded backtests.",
+      "evidence": "evaluation_metrics.json & independent 12-bluechip forward-return audit",
+      "source_file": "artifacts/ml/audit/model_performance_report.json",
+      "reference": "recorded_test_metrics",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Do not deploy for alpha generation without return-based retraining."
+    },
+    {
+      "model": "SP-05",
+      "finding": "High proxy-label accuracy (98.15%) masks negative out-of-sample trading Sharpe in recorded backtests.",
+      "evidence": "evaluation_metrics.json & independent 12-bluechip forward-return audit",
+      "source_file": "artifacts/ml/audit/model_performance_report.json",
+      "reference": "recorded_test_metrics",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Do not deploy for alpha generation without return-based retraining."
+    }
+  ]
+}

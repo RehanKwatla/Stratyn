@@ -1,0 +1,20 @@
+{
+  "schema": "SharedMarketContext",
+  "fields": [
+    "symbol",
+    "timestamp",
+    "market_direction",
+    "market_volatility",
+    "composite_regime",
+    "is_transition",
+    "trend_strength",
+    "price_behaviour",
+    "liquidity_tier",
+    "last_close",
+    "atr_pct",
+    "rv_20",
+    "data_quality_status",
+    "n_bars",
+    "stale_bars"
+  ]
+}

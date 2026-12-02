@@ -1,0 +1,62 @@
+{
+  "primary_checkpoint_epoch_38": {
+    "path": "outputs/sp03_trend_following/indian_market_run_001/checkpoints/best_checkpoint.pt",
+    "size_bytes": 647152,
+    "sha256": "6675e63a82b8a0bf565e8ef8323e78ac0cbafbee1a89dd0d208a6c7d63d6d7f6",
+    "verified_against_previous": true
+  },
+  "secondary_checkpoint_epoch_35": {
+    "path": "outputs/sp03_trend_following/indian_market_run_001/checkpoints/checkpoint_epoch_35.pt",
+    "size_bytes": 647724,
+    "sha256": "1c85a0a08bcd25805227b746f088686d0f194f71ff462525c165ff91eb11d43e",
+    "verified_against_previous": true
+  },
+  "preprocessing_scaler": {
+    "path": "outputs/sp03_trend_following/indian_market_run_001/preprocessing.pkl",
+    "size_bytes": 1335,
+    "sha256": "f63b7564ac9dcd1bd31365dd89e2a04d97820e880ec031a80c965a8bd84706ea",
+    "verified_against_previous": true
+  },
+  "feature_schema": {
+    "path": "outputs/sp03_trend_following/indian_market_run_001/feature_schema.json",
+    "size_bytes": 7107,
+    "sha256": "df2c9f12e8f241b725b1739e3904b7f3d3474e6e580d0c05c3c688464c8271b7",
+    "verified_against_previous": true
+  },
+  "trend_following_config": {
+    "path": "outputs/sp03_trend_following/indian_market_run_001/trend_following_config.json",
+    "size_bytes": 1607,
+    "sha256": "d03608e7e6a265525ca6fee29f730e4d9ced3c627ab0f1e684f4d9b05d22c809",
+    "verified_against_previous": true
+  },
+  "sensex_predictions": {
+    "path": "outputs/sp03_trend_following/sensex_evaluation/sensex_predictions.csv",
+    "size_bytes": 356285,
+    "sha256": "060a4d7fa8535741f7d59222b2da5ad6ee72b797de2cc59557e92e2a96dca8da",
+    "verified_against_previous": true
+  },
+  "sensex_trade_log": {
+    "path": "outputs/sp03_trend_following/sensex_evaluation/sensex_trade_log.csv",
+    "size_bytes": 9767,
+    "sha256": "2494ef613b0fedeaa99e2016323cdfff8ffc59f8f3e0d0b2d02bcce63af284ac",
+    "verified_against_previous": true
+  },
+  "sensex_portfolio_metrics": {
+    "path": "outputs/sp03_trend_following/sensex_evaluation/sensex_portfolio_metrics.csv",
+    "size_bytes": 3923,
+    "sha256": "1261d28448e72844a7ef64964407bb78ad940c4d32172cfafc108b8bf32ea52b",
+    "verified_against_previous": true
+  },
+  "sensex_backtest_results": {
+    "path": "outputs/sp03_trend_following/sensex_evaluation/sensex_backtest_results.csv",
+    "size_bytes": 1776,
+    "sha256": "8086e3785fff3291bffb9f847318dee8b50220b799e22fe16b0259e7f2d4e048",
+    "verified_against_previous": true
+  },
+  "raw_sensex_data": {
+    "path": "data/raw/SENSEX_01012016_18112026.csv",
+    "size_bytes": 249594,
+    "sha256": "5579ac7aa21c69af45ff6bf68519d892164bac807f319a72579754e6a1cc27e6",
+    "verified_against_previous": true
+  }
+}

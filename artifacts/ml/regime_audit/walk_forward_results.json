@@ -1,0 +1,638 @@
+{
+  "folds": [
+    {
+      "fold": 1,
+      "start": "2023-10-01",
+      "end": "2024-03-31",
+      "n_days": 120,
+      "exposed_quant_overlap": false,
+      "regime_sel_LO": {
+        "n_days": 120,
+        "total_ret": 0.00744,
+        "ann_ret": 0.01569,
+        "sharpe": 0.254,
+        "sortino": 0.349,
+        "max_dd": -0.04633,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 120,
+        "total_ret": -0.00117,
+        "ann_ret": -0.00246,
+        "sharpe": -0.373,
+        "sortino": -0.484,
+        "max_dd": -0.00535,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 120,
+        "total_ret": -0.02319,
+        "ann_ret": -0.04808,
+        "sharpe": -0.66,
+        "sortino": -0.906,
+        "max_dd": -0.07238,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 120,
+        "total_ret": -0.01388,
+        "ann_ret": -0.02893,
+        "sharpe": -1.196,
+        "sortino": -1.575,
+        "max_dd": -0.03232,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 120,
+        "total_ret": 0.03335,
+        "ann_ret": 0.07133,
+        "sharpe": 1.812,
+        "sortino": 2.779,
+        "max_dd": -0.01724,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 120,
+        "total_ret": 0.01339,
+        "ann_ret": 0.02833,
+        "sharpe": 0.875,
+        "sortino": 1.331,
+        "max_dd": -0.01585,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 120,
+        "total_ret": 0.13691,
+        "ann_ret": 0.30925,
+        "sharpe": 2.408,
+        "sortino": 3.636,
+        "max_dd": -0.04817,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    },
+    {
+      "fold": 2,
+      "start": "2024-04-01",
+      "end": "2024-09-30",
+      "n_days": 124,
+      "exposed_quant_overlap": false,
+      "regime_sel_LO": {
+        "n_days": 124,
+        "total_ret": 0.03074,
+        "ann_ret": 0.06346,
+        "sharpe": 1.848,
+        "sortino": 3.266,
+        "max_dd": -0.00925,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 124,
+        "total_ret": 0.03074,
+        "ann_ret": 0.06346,
+        "sharpe": 1.848,
+        "sortino": 3.266,
+        "max_dd": -0.00925,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 124,
+        "total_ret": 0.04091,
+        "ann_ret": 0.08489,
+        "sharpe": 1.874,
+        "sortino": 2.754,
+        "max_dd": -0.02158,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 124,
+        "total_ret": 0.04091,
+        "ann_ret": 0.08489,
+        "sharpe": 1.874,
+        "sortino": 2.754,
+        "max_dd": -0.02158,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 124,
+        "total_ret": 0.02107,
+        "ann_ret": 0.04329,
+        "sharpe": 1.228,
+        "sortino": 1.572,
+        "max_dd": -0.02102,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 124,
+        "total_ret": 0.0076,
+        "ann_ret": 0.0155,
+        "sharpe": 0.56,
+        "sortino": 0.727,
+        "max_dd": -0.01928,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 124,
+        "total_ret": 0.15604,
+        "ann_ret": 0.3427,
+        "sharpe": 2.007,
+        "sortino": 2.799,
+        "max_dd": -0.05929,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    },
+    {
+      "fold": 3,
+      "start": "2024-10-01",
+      "end": "2025-03-31",
+      "n_days": 124,
+      "exposed_quant_overlap": false,
+      "regime_sel_LO": {
+        "n_days": 124,
+        "total_ret": -0.03027,
+        "ann_ret": -0.06055,
+        "sharpe": -1.357,
+        "sortino": -1.65,
+        "max_dd": -0.04739,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 124,
+        "total_ret": -0.03767,
+        "ann_ret": -0.07506,
+        "sharpe": -1.985,
+        "sortino": -2.348,
+        "max_dd": -0.04275,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 124,
+        "total_ret": -0.02506,
+        "ann_ret": -0.05026,
+        "sharpe": -0.794,
+        "sortino": -1.182,
+        "max_dd": -0.05949,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 124,
+        "total_ret": -0.0279,
+        "ann_ret": -0.05587,
+        "sharpe": -2.283,
+        "sortino": -2.699,
+        "max_dd": -0.03351,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 124,
+        "total_ret": -0.02268,
+        "ann_ret": -0.04555,
+        "sharpe": -2.343,
+        "sortino": -2.827,
+        "max_dd": -0.02819,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 124,
+        "total_ret": -0.03386,
+        "ann_ret": -0.0676,
+        "sharpe": -3.917,
+        "sortino": -4.484,
+        "max_dd": -0.0366,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 124,
+        "total_ret": -0.08878,
+        "ann_ret": -0.17217,
+        "sharpe": -1.43,
+        "sortino": -1.913,
+        "max_dd": -0.14444,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    },
+    {
+      "fold": 4,
+      "start": "2025-04-01",
+      "end": "2025-10-20",
+      "n_days": 138,
+      "exposed_quant_overlap": false,
+      "regime_sel_LO": {
+        "n_days": 138,
+        "total_ret": 0.03337,
+        "ann_ret": 0.06177,
+        "sharpe": 2.166,
+        "sortino": 3.582,
+        "max_dd": -0.0124,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 138,
+        "total_ret": 0.03337,
+        "ann_ret": 0.06177,
+        "sharpe": 2.166,
+        "sortino": 3.582,
+        "max_dd": -0.0124,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 138,
+        "total_ret": 0.02569,
+        "ann_ret": 0.04741,
+        "sharpe": 1.344,
+        "sortino": 2.272,
+        "max_dd": -0.01593,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 138,
+        "total_ret": 0.02569,
+        "ann_ret": 0.04741,
+        "sharpe": 1.344,
+        "sortino": 2.272,
+        "max_dd": -0.01593,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 138,
+        "total_ret": 0.00276,
+        "ann_ret": 0.00504,
+        "sharpe": 0.233,
+        "sortino": 0.328,
+        "max_dd": -0.02117,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 138,
+        "total_ret": -0.01461,
+        "ann_ret": -0.02652,
+        "sharpe": -1.321,
+        "sortino": -1.702,
+        "max_dd": -0.02327,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 138,
+        "total_ret": 0.0988,
+        "ann_ret": 0.18775,
+        "sharpe": 1.407,
+        "sortino": 2.245,
+        "max_dd": -0.05773,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    },
+    {
+      "fold": 5,
+      "start": "2025-10-21",
+      "end": "2026-04-30",
+      "n_days": 128,
+      "exposed_quant_overlap": true,
+      "regime_sel_LO": {
+        "n_days": 128,
+        "total_ret": -0.01795,
+        "ann_ret": -0.03503,
+        "sharpe": -1.118,
+        "sortino": -1.43,
+        "max_dd": -0.0348,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 128,
+        "total_ret": -0.01795,
+        "ann_ret": -0.03503,
+        "sharpe": -1.118,
+        "sortino": -1.43,
+        "max_dd": -0.0348,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 128,
+        "total_ret": -0.03533,
+        "ann_ret": -0.06836,
+        "sharpe": -2.204,
+        "sortino": -2.738,
+        "max_dd": -0.05063,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 128,
+        "total_ret": -0.03533,
+        "ann_ret": -0.06836,
+        "sharpe": -2.204,
+        "sortino": -2.738,
+        "max_dd": -0.05063,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 128,
+        "total_ret": -0.00857,
+        "ann_ret": -0.01681,
+        "sharpe": -0.683,
+        "sortino": -0.91,
+        "max_dd": -0.0249,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 128,
+        "total_ret": -0.01857,
+        "ann_ret": -0.03623,
+        "sharpe": -1.271,
+        "sortino": -1.609,
+        "max_dd": -0.02981,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 128,
+        "total_ret": -0.07142,
+        "ann_ret": -0.13573,
+        "sharpe": -0.88,
+        "sortino": -1.186,
+        "max_dd": -0.15182,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    },
+    {
+      "fold": 6,
+      "start": "2026-05-01",
+      "end": "2026-10-23",
+      "n_days": 85,
+      "exposed_quant_overlap": true,
+      "regime_sel_LO": {
+        "n_days": 85,
+        "total_ret": 0.01361,
+        "ann_ret": 0.04089,
+        "sharpe": 1.091,
+        "sortino": 1.694,
+        "max_dd": -0.01345,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LO_notrade": {
+        "n_days": 85,
+        "total_ret": 0.01361,
+        "ann_ret": 0.04089,
+        "sharpe": 1.091,
+        "sortino": 1.694,
+        "max_dd": -0.01345,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS": {
+        "n_days": 85,
+        "total_ret": 0.01605,
+        "ann_ret": 0.04833,
+        "sharpe": 1.346,
+        "sortino": 2.494,
+        "max_dd": -0.01321,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "regime_sel_LS_notrade": {
+        "n_days": 85,
+        "total_ret": 0.01605,
+        "ann_ret": 0.04833,
+        "sharpe": 1.346,
+        "sortino": 2.494,
+        "max_dd": -0.01321,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LO": {
+        "n_days": 85,
+        "total_ret": -0.00095,
+        "ann_ret": -0.00281,
+        "sharpe": -0.123,
+        "sortino": -0.16,
+        "max_dd": -0.01004,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "equal_weight_5ML_LS": {
+        "n_days": 85,
+        "total_ret": -0.00214,
+        "ann_ret": -0.00633,
+        "sharpe": -0.366,
+        "sortino": -0.52,
+        "max_dd": -0.01164,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      },
+      "NIFTY50_BH": {
+        "n_days": 85,
+        "total_ret": -0.05824,
+        "ann_ret": -0.16296,
+        "sharpe": -1.204,
+        "sortino": -1.644,
+        "max_dd": -0.09732,
+        "avg_turn": 0.0,
+        "avg_exp": 1.0
+      }
+    }
+  ],
+  "aggregate": {
+    "Regime_Sel_LO": {
+      "n_days": 719,
+      "total_ret": 0.0358,
+      "ann_ret": 0.01241,
+      "sharpe": 0.306,
+      "sortino": 0.424,
+      "max_dd": -0.0509,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "Regime_Sel_LO_NoTrade": {
+      "n_days": 719,
+      "total_ret": 0.01912,
+      "ann_ret": 0.00666,
+      "sharpe": 0.23,
+      "sortino": 0.323,
+      "max_dd": -0.04851,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "Regime_Sel_LS": {
+      "n_days": 719,
+      "total_ret": -0.00342,
+      "ann_ret": -0.0012,
+      "sharpe": 0.0,
+      "sortino": 0.0,
+      "max_dd": -0.08349,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "Regime_Sel_LS_NoTrade": {
+      "n_days": 719,
+      "total_ret": 0.00314,
+      "ann_ret": 0.0011,
+      "sharpe": 0.05,
+      "sortino": 0.072,
+      "max_dd": -0.05452,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "EqualWeight_5ML_LO": {
+      "n_days": 719,
+      "total_ret": 0.02421,
+      "ann_ret": 0.00842,
+      "sharpe": 0.313,
+      "sortino": 0.428,
+      "max_dd": -0.03402,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "EqualWeight_5ML_LS": {
+      "n_days": 719,
+      "total_ret": -0.04798,
+      "ann_ret": -0.01709,
+      "sharpe": -0.675,
+      "sortino": -0.898,
+      "max_dd": -0.07676,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "NIFTY50_BH": {
+      "n_days": 719,
+      "total_ret": 0.15081,
+      "ann_ret": 0.05046,
+      "sharpe": 0.429,
+      "sortino": 0.606,
+      "max_dd": -0.15767,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-01_LO": {
+      "n_days": 719,
+      "total_ret": 0.1107,
+      "ann_ret": 0.03748,
+      "sharpe": 0.587,
+      "sortino": 0.801,
+      "max_dd": -0.06531,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-02_LO": {
+      "n_days": 719,
+      "total_ret": 0.03349,
+      "ann_ret": 0.01161,
+      "sharpe": 0.309,
+      "sortino": 0.44,
+      "max_dd": -0.06004,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-03_LO": {
+      "n_days": 719,
+      "total_ret": -0.00916,
+      "ann_ret": -0.00322,
+      "sharpe": -0.104,
+      "sortino": -0.146,
+      "max_dd": -0.0646,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-04_LO": {
+      "n_days": 719,
+      "total_ret": -0.00669,
+      "ann_ret": -0.00235,
+      "sharpe": -0.076,
+      "sortino": -0.115,
+      "max_dd": -0.05621,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-05_neural_LO": {
+      "n_days": 719,
+      "total_ret": -0.00857,
+      "ann_ret": -0.00301,
+      "sharpe": -0.094,
+      "sortino": -0.13,
+      "max_dd": -0.0626,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-01_LS": {
+      "n_days": 719,
+      "total_ret": -0.11399,
+      "ann_ret": -0.04153,
+      "sharpe": -0.499,
+      "sortino": -0.658,
+      "max_dd": -0.19445,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-02_LS": {
+      "n_days": 719,
+      "total_ret": 0.00703,
+      "ann_ret": 0.00246,
+      "sharpe": 0.076,
+      "sortino": 0.112,
+      "max_dd": -0.06557,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-03_LS": {
+      "n_days": 719,
+      "total_ret": -0.04875,
+      "ann_ret": -0.01736,
+      "sharpe": -0.509,
+      "sortino": -0.697,
+      "max_dd": -0.10087,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-04_LS": {
+      "n_days": 719,
+      "total_ret": -0.08267,
+      "ann_ret": -0.02979,
+      "sharpe": -0.934,
+      "sortino": -1.317,
+      "max_dd": -0.11973,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    },
+    "SP-05_neural_LS": {
+      "n_days": 719,
+      "total_ret": -0.00717,
+      "ann_ret": -0.00252,
+      "sharpe": -0.076,
+      "sortino": -0.105,
+      "max_dd": -0.06279,
+      "avg_turn": 0.0,
+      "avg_exp": 1.0
+    }
+  }
+}

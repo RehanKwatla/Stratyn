@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Large raw dataset (>100MB exceeds GitHub standard limit)
+# Note: Clean per-symbol dataset (5MB) is included in data_prepared/
+indian-market-historical-ohlcv.csv
+

@@ -1,0 +1,42 @@
+{
+  "all_match": true,
+  "details": [
+    {
+      "id": "SP-01",
+      "max_prob_diff": 0.0,
+      "match": true,
+      "v1_warnings": []
+    },
+    {
+      "id": "SP-02",
+      "max_prob_diff": 0.0,
+      "match": true,
+      "v1_warnings": [
+        "V1_UNADJUSTED_TRAINING_DATA_NOT_ECONOMICALLY_VALIDATED"
+      ]
+    },
+    {
+      "id": "SP-03",
+      "max_prob_diff": 0.0,
+      "match": true,
+      "v1_warnings": [
+        "V1_UNADJUSTED_TRAINING_DATA_NOT_ECONOMICALLY_VALIDATED",
+        "V1_29BAR_SEQUENCE_BOUNDARY_OVERLAP"
+      ]
+    },
+    {
+      "id": "SP-04",
+      "max_prob_diff": 0.0,
+      "match": true,
+      "v1_warnings": [
+        "V1_UNADJUSTED_TRAINING_DATA_NOT_ECONOMICALLY_VALIDATED"
+      ]
+    },
+    {
+      "id": "SP-05",
+      "max_prob_diff": 0.0,
+      "match": true,
+      "v1_warnings": []
+    }
+  ]
+}

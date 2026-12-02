@@ -1,0 +1,36 @@
+{
+  "SP-01_exception": {
+    "passed": true,
+    "ml_available": 4
+  },
+  "SP-02_exception": {
+    "passed": true,
+    "ml_available": 4
+  },
+  "SP-03_exception": {
+    "passed": true,
+    "ml_available": 4
+  },
+  "SP-04_exception": {
+    "passed": true,
+    "ml_available": 4
+  },
+  "SP-05_exception": {
+    "passed": true,
+    "ml_available": 4
+  },
+  "QP01_exception": {
+    "passed": true,
+    "quant_available": 3
+  },
+  "multiple_exceptions": {
+    "passed": true
+  },
+  "risk_controller_exception": {
+    "passed": true
+  },
+  "execution_simulator_exception": {
+    "passed": true,
+    "status": "NOT_EXECUTED"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "SP-01": {
+      "temperature": 1.6686,
+      "test_ece_cal": 0.0124,
+      "test_ece_uncal": 0.0283,
+      "mean_conf_hold": 0.9664,
+      "mean_conf_buy": 0.8919
+    },
+    "SP-02": {
+      "temperature": 1.6779,
+      "test_ece_cal": 0.0058,
+      "test_ece_uncal": 0.0107,
+      "mean_conf_hold": 0.9864,
+      "mean_conf_buy": 0.7638
+    },
+    "SP-03": {
+      "temperature": 1.3202,
+      "test_ece_cal": 0.0015,
+      "test_ece_uncal": null,
+      "mean_conf_hold": 0.9948,
+      "mean_conf_buy": 0.9849
+    },
+    "SP-04": {
+      "temperature": 1.1918,
+      "test_ece_cal": 0.0029,
+      "test_ece_uncal": 0.0035,
+      "mean_conf_hold": 0.9977,
+      "mean_conf_buy": 0.8808
+    },
+    "SP-05": {
+      "temperature": 1.2499,
+      "test_ece_cal": 0.0009,
+      "test_ece_uncal": 0.0036,
+      "unseen_cohort_ece": 0.1201,
+      "mean_conf_hold": 0.9907,
+      "mean_conf_buy": 0.9555
+    }
+  },
+  "findings": [
+    {
+      "model": "SP-01",
+      "finding": "Probabilities are temperature-calibrated against rule-derived proxy labels, NOT against realized trading profitability or return direction. High confidence (85-99%) does NOT correspond to high win rate.",
+      "evidence": "evaluation_metrics.json ECE vs forward_5d hit rates (~48-54%).",
+      "source_file": "artifacts/ml/audit/confidence_calibration_report.json",
+      "reference": "SP-01",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Recalibrate confidence against realized return outcomes before Meta-RL weighting."
+    },
+    {
+      "model": "SP-02",
+      "finding": "Probabilities are temperature-calibrated against rule-derived proxy labels, NOT against realized trading profitability or return direction. High confidence (85-99%) does NOT correspond to high win rate.",
+      "evidence": "evaluation_metrics.json ECE vs forward_5d hit rates (~48-54%).",
+      "source_file": "artifacts/ml/audit/confidence_calibration_report.json",
+      "reference": "SP-02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Recalibrate confidence against realized return outcomes before Meta-RL weighting."
+    },
+    {
+      "model": "SP-03",
+      "finding": "Probabilities are temperature-calibrated against rule-derived proxy labels, NOT against realized trading profitability or return direction. High confidence (85-99%) does NOT correspond to high win rate.",
+      "evidence": "evaluation_metrics.json ECE vs forward_5d hit rates (~48-54%).",
+      "source_file": "artifacts/ml/audit/confidence_calibration_report.json",
+      "reference": "SP-03",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Recalibrate confidence against realized return outcomes before Meta-RL weighting."
+    },
+    {
+      "model": "SP-04",
+      "finding": "Probabilities are temperature-calibrated against rule-derived proxy labels, NOT against realized trading profitability or return direction. High confidence (85-99%) does NOT correspond to high win rate.",
+      "evidence": "evaluation_metrics.json ECE vs forward_5d hit rates (~48-54%).",
+      "source_file": "artifacts/ml/audit/confidence_calibration_report.json",
+      "reference": "SP-04",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Recalibrate confidence against realized return outcomes before Meta-RL weighting."
+    },
+    {
+      "model": "SP-05",
+      "finding": "Probabilities are temperature-calibrated against rule-derived proxy labels, NOT against realized trading profitability or return direction. High confidence (85-99%) does NOT correspond to high win rate.",
+      "evidence": "evaluation_metrics.json ECE vs forward_5d hit rates (~48-54%).",
+      "source_file": "artifacts/ml/audit/confidence_calibration_report.json",
+      "reference": "SP-05",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Recalibrate confidence against realized return outcomes before Meta-RL weighting."
+    }
+  ]
+}

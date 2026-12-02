@@ -1,0 +1,5 @@
+{
+  "finding": "HybridIntelligenceOrchestrator does NOT invoke quant_layer ExecutionSimulator or BacktestPortfolio directly; Phase 3 backtests used a custom loop in run_phase3_validation.py with Phase 2.7 delivery costs (~10 bps one-way).",
+  "severity": "MEDIUM",
+  "status": "FAIL (orchestrator-level execution disconnected from ExecutionSimulator)"
+}

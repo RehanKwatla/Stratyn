@@ -1,0 +1,3 @@
+[submodule "quant_layer"]
+	path = quant_layer
+	url = https://github.com/RehanKwatla/Quant-Layer-Stratyn.git

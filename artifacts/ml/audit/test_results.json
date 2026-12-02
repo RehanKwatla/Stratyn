@@ -1,0 +1,1204 @@
+{
+  "inference_and_reliability_tests": {
+    "SP-01": {
+      "model_name": "Momentum ML",
+      "load_success": true,
+      "load_time_ms": 58.59,
+      "peak_load_mem_kb": 240.57,
+      "n_params": 48948,
+      "n_trainable_params": 48948,
+      "n_features": 30,
+      "n_static": 6,
+      "seq_len": 30,
+      "warmup_bars": 200,
+      "temperature": 1.6685593128204346,
+      "allow_short": true,
+      "single_inference_ms": 92.09,
+      "batch64_inference_ms": 14.47,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "SELL",
+          "confidence": 0.8258,
+          "probs": [
+            0.174,
+            0.0002,
+            0.8258,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 0.9988,
+          "probs": [
+            0.0012,
+            0.0,
+            0.0,
+            0.9988
+          ]
+        },
+        "-1": {
+          "action": "HOLD",
+          "confidence": 0.9973,
+          "probs": [
+            0.9973,
+            0.0,
+            0.0,
+            0.0027
+          ]
+        }
+      }
+    },
+    "SP-02": {
+      "model_name": "Mean Reversion ML",
+      "load_success": true,
+      "load_time_ms": 13.69,
+      "peak_load_mem_kb": 176.26,
+      "n_params": 50900,
+      "n_trainable_params": 50900,
+      "n_features": 40,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 200,
+      "temperature": 1.6778839826583862,
+      "allow_short": true,
+      "single_inference_ms": 24.6,
+      "batch64_inference_ms": 7.61,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 0.9979,
+          "probs": [
+            0.0021,
+            0.0,
+            0.0,
+            0.9979
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.9991,
+          "probs": [
+            0.0009,
+            0.0,
+            0.0,
+            0.9991
+          ]
+        }
+      }
+    },
+    "SP-03": {
+      "model_name": "Trend Following ML",
+      "load_success": true,
+      "load_time_ms": 23.43,
+      "peak_load_mem_kb": 195.11,
+      "n_params": 51284,
+      "n_trainable_params": 51284,
+      "n_features": 42,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 260,
+      "temperature": 1.3201931715011597,
+      "allow_short": true,
+      "single_inference_ms": 39.03,
+      "batch64_inference_ms": 9.99,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 0.7998,
+          "probs": [
+            0.7998,
+            0.0,
+            0.2002,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-1": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "SP-04": {
+      "model_name": "Breakout ML",
+      "load_success": true,
+      "load_time_ms": 26.27,
+      "peak_load_mem_kb": 197.17,
+      "n_params": 53396,
+      "n_trainable_params": 53396,
+      "n_features": 53,
+      "n_static": 8,
+      "seq_len": 30,
+      "warmup_bars": 210,
+      "temperature": 1.1917880773544312,
+      "allow_short": true,
+      "single_inference_ms": 54.92,
+      "batch64_inference_ms": 7.48,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "HOLD",
+          "confidence": 0.9987,
+          "probs": [
+            0.9987,
+            0.0,
+            0.0,
+            0.0013
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.9277,
+          "probs": [
+            0.0723,
+            0.0,
+            0.0,
+            0.9277
+          ]
+        }
+      }
+    },
+    "SP-05": {
+      "model_name": "Conservative ML",
+      "load_success": true,
+      "load_time_ms": 26.19,
+      "peak_load_mem_kb": 195.7,
+      "n_params": 51540,
+      "n_trainable_params": 51540,
+      "n_features": 43,
+      "n_static": 12,
+      "seq_len": 30,
+      "warmup_bars": 290,
+      "temperature": 1.2498507499694824,
+      "allow_short": true,
+      "single_inference_ms": 48.06,
+      "batch64_inference_ms": 6.9,
+      "deterministic": true,
+      "prob_sum": 1.0,
+      "invalid_prob_max": 0.0,
+      "no_nan_inf": true,
+      "nan_input_handled": true,
+      "inf_input_handled": true,
+      "wrong_shape_rejected": true,
+      "insufficient_history_rejected": true,
+      "stale_data_handled": true,
+      "extreme_shock_handled": true,
+      "sample_reliance_latest_outputs": {
+        "0": {
+          "action": "HOLD",
+          "confidence": 1.0,
+          "probs": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "action": "EXIT",
+          "confidence": 1.0,
+          "probs": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "-1": {
+          "action": "EXIT",
+          "confidence": 0.999,
+          "probs": [
+            0.001,
+            0.0,
+            0.0,
+            0.999
+          ]
+        }
+      }
+    }
+  },
+  "weights_and_preprocessing_consistency": {
+    "SP-01": {
+      "pt_keys": [
+        "format_version",
+        "state_dict",
+        "config",
+        "preprocessing",
+        "feature_schema"
+      ],
+      "format_version": 1,
+      "state_dict_tensors": {
+        "rnn.weight_ih_l0": [
+          192,
+          30
+        ],
+        "rnn.weight_hh_l0": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l0": [
+          192
+        ],
+        "rnn.bias_hh_l0": [
+          192
+        ],
+        "rnn.weight_ih_l1": [
+          192,
+          64
+        ],
+        "rnn.weight_hh_l1": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l1": [
+          192
+        ],
+        "rnn.bias_hh_l1": [
+          192
+        ],
+        "static.0.weight": [
+          16,
+          6
+        ],
+        "static.0.bias": [
+          16
+        ],
+        "head.0.weight": [
+          64,
+          80
+        ],
+        "head.0.bias": [
+          64
+        ],
+        "head.3.weight": [
+          4,
+          64
+        ],
+        "head.3.bias": [
+          4
+        ]
+      },
+      "preprocessing_matches_pkl": true,
+      "matches_best_checkpoint": true,
+      "preprocessing_fit_end": null,
+      "preprocessing_n_fit_rows": null
+    },
+    "SP-02": {
+      "pt_keys": [
+        "format_version",
+        "state_dict",
+        "config",
+        "preprocessing",
+        "feature_schema"
+      ],
+      "format_version": 1,
+      "state_dict_tensors": {
+        "rnn.weight_ih_l0": [
+          192,
+          40
+        ],
+        "rnn.weight_hh_l0": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l0": [
+          192
+        ],
+        "rnn.bias_hh_l0": [
+          192
+        ],
+        "rnn.weight_ih_l1": [
+          192,
+          64
+        ],
+        "rnn.weight_hh_l1": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l1": [
+          192
+        ],
+        "rnn.bias_hh_l1": [
+          192
+        ],
+        "static.0.weight": [
+          16,
+          8
+        ],
+        "static.0.bias": [
+          16
+        ],
+        "head.0.weight": [
+          64,
+          80
+        ],
+        "head.0.bias": [
+          64
+        ],
+        "head.3.weight": [
+          4,
+          64
+        ],
+        "head.3.bias": [
+          4
+        ]
+      },
+      "preprocessing_matches_pkl": true,
+      "matches_best_checkpoint": null,
+      "preprocessing_fit_end": null,
+      "preprocessing_n_fit_rows": null
+    },
+    "SP-03": {
+      "pt_keys": [
+        "format_version",
+        "state_dict",
+        "config",
+        "preprocessing",
+        "feature_schema"
+      ],
+      "format_version": 1,
+      "state_dict_tensors": {
+        "rnn.weight_ih_l0": [
+          192,
+          42
+        ],
+        "rnn.weight_hh_l0": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l0": [
+          192
+        ],
+        "rnn.bias_hh_l0": [
+          192
+        ],
+        "rnn.weight_ih_l1": [
+          192,
+          64
+        ],
+        "rnn.weight_hh_l1": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l1": [
+          192
+        ],
+        "rnn.bias_hh_l1": [
+          192
+        ],
+        "static.0.weight": [
+          16,
+          8
+        ],
+        "static.0.bias": [
+          16
+        ],
+        "head.0.weight": [
+          64,
+          80
+        ],
+        "head.0.bias": [
+          64
+        ],
+        "head.3.weight": [
+          4,
+          64
+        ],
+        "head.3.bias": [
+          4
+        ]
+      },
+      "preprocessing_matches_pkl": true,
+      "matches_best_checkpoint": false,
+      "preprocessing_fit_end": null,
+      "preprocessing_n_fit_rows": null
+    },
+    "SP-04": {
+      "pt_keys": [
+        "format_version",
+        "state_dict",
+        "config",
+        "preprocessing",
+        "feature_schema"
+      ],
+      "format_version": 1,
+      "state_dict_tensors": {
+        "rnn.weight_ih_l0": [
+          192,
+          53
+        ],
+        "rnn.weight_hh_l0": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l0": [
+          192
+        ],
+        "rnn.bias_hh_l0": [
+          192
+        ],
+        "rnn.weight_ih_l1": [
+          192,
+          64
+        ],
+        "rnn.weight_hh_l1": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l1": [
+          192
+        ],
+        "rnn.bias_hh_l1": [
+          192
+        ],
+        "static.0.weight": [
+          16,
+          8
+        ],
+        "static.0.bias": [
+          16
+        ],
+        "head.0.weight": [
+          64,
+          80
+        ],
+        "head.0.bias": [
+          64
+        ],
+        "head.3.weight": [
+          4,
+          64
+        ],
+        "head.3.bias": [
+          4
+        ]
+      },
+      "preprocessing_matches_pkl": true,
+      "matches_best_checkpoint": true,
+      "preprocessing_fit_end": null,
+      "preprocessing_n_fit_rows": null
+    },
+    "SP-05": {
+      "pt_keys": [
+        "format_version",
+        "state_dict",
+        "config",
+        "preprocessing",
+        "feature_schema"
+      ],
+      "format_version": 1,
+      "state_dict_tensors": {
+        "rnn.weight_ih_l0": [
+          192,
+          43
+        ],
+        "rnn.weight_hh_l0": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l0": [
+          192
+        ],
+        "rnn.bias_hh_l0": [
+          192
+        ],
+        "rnn.weight_ih_l1": [
+          192,
+          64
+        ],
+        "rnn.weight_hh_l1": [
+          192,
+          64
+        ],
+        "rnn.bias_ih_l1": [
+          192
+        ],
+        "rnn.bias_hh_l1": [
+          192
+        ],
+        "static.0.weight": [
+          16,
+          12
+        ],
+        "static.0.bias": [
+          16
+        ],
+        "head.0.weight": [
+          64,
+          80
+        ],
+        "head.0.bias": [
+          64
+        ],
+        "head.3.weight": [
+          4,
+          64
+        ],
+        "head.3.bias": [
+          4
+        ]
+      },
+      "preprocessing_matches_pkl": true,
+      "matches_best_checkpoint": true,
+      "preprocessing_fit_end": null,
+      "preprocessing_n_fit_rows": null
+    }
+  },
+  "empirical_12_bluechip_evaluation": {
+    "n_obs_full": 10595,
+    "date_range": [
+      "2023-04-03",
+      "2026-10-23"
+    ],
+    "models": {
+      "SP-01": {
+        "full_2023_2026": {
+          "HOLD": {
+            "count": 7891,
+            "pct": 74.48,
+            "mean_fwd_5d": 0.00172,
+            "hit_rate_5d_pos": 0.517,
+            "mean_fwd_10d": 0.003317,
+            "mean_conf": 0.9664
+          },
+          "BUY": {
+            "count": 1471,
+            "pct": 13.88,
+            "mean_fwd_5d": 0.001542,
+            "hit_rate_5d_pos": 0.5293,
+            "mean_fwd_10d": 0.003814,
+            "mean_conf": 0.8919
+          },
+          "SELL": {
+            "count": 1233,
+            "pct": 11.64,
+            "mean_fwd_5d": 0.003814,
+            "hit_rate_5d_pos": 0.5416,
+            "mean_fwd_10d": 0.006064,
+            "mean_conf": 0.8605
+          }
+        },
+        "quant_window_2025_2026": {
+          "HOLD": {
+            "count": 2152,
+            "pct": 70.63,
+            "mean_fwd_5d": -0.003651,
+            "hit_rate_5d_pos": 0.4298,
+            "mean_fwd_10d": -0.007995,
+            "mean_conf": 0.9527
+          },
+          "BUY": {
+            "count": 330,
+            "pct": 10.83,
+            "mean_fwd_5d": -0.002579,
+            "hit_rate_5d_pos": 0.4954,
+            "mean_fwd_10d": -0.006433,
+            "mean_conf": 0.8836
+          },
+          "SELL": {
+            "count": 565,
+            "pct": 18.54,
+            "mean_fwd_5d": 0.003224,
+            "hit_rate_5d_pos": 0.4972,
+            "mean_fwd_10d": 0.006248,
+            "mean_conf": 0.8399
+          }
+        },
+        "by_regime": {
+          "bull": {
+            "n_obs": 2460,
+            "buy_n": 527,
+            "buy_mean_5d": 0.00045,
+            "sell_n": 100,
+            "sell_mean_5d": -0.004568
+          },
+          "bear": {
+            "n_obs": 1355,
+            "buy_n": 46,
+            "buy_mean_5d": -0.000435,
+            "sell_n": 449,
+            "sell_mean_5d": 0.005763
+          },
+          "sideways": {
+            "n_obs": 6684,
+            "buy_n": 892,
+            "buy_mean_5d": 0.00237,
+            "sell_n": 643,
+            "sell_mean_5d": 0.003877
+          }
+        },
+        "by_vol_regime": {
+          "high_vol": {
+            "n_obs": 1668,
+            "buy_n": 178,
+            "buy_mean_5d": 0.00838,
+            "sell_n": 210,
+            "sell_mean_5d": 0.004336
+          },
+          "low_vol": {
+            "n_obs": 8831,
+            "buy_n": 1287,
+            "buy_mean_5d": 0.000652,
+            "sell_n": 982,
+            "sell_mean_5d": 0.003781
+          }
+        }
+      },
+      "SP-02": {
+        "full_2023_2026": {
+          "HOLD": {
+            "count": 9788,
+            "pct": 92.38,
+            "mean_fwd_5d": 0.002078,
+            "hit_rate_5d_pos": 0.5228,
+            "mean_fwd_10d": 0.003981,
+            "mean_conf": 0.9864
+          },
+          "BUY": {
+            "count": 312,
+            "pct": 2.94,
+            "mean_fwd_5d": -0.000521,
+            "hit_rate_5d_pos": 0.4712,
+            "mean_fwd_10d": -0.003291,
+            "mean_conf": 0.7638
+          },
+          "SELL": {
+            "count": 495,
+            "pct": 4.67,
+            "mean_fwd_5d": 0.000697,
+            "hit_rate_5d_pos": 0.5286,
+            "mean_fwd_10d": 0.002519,
+            "mean_conf": 0.8048
+          }
+        },
+        "quant_window_2025_2026": {
+          "HOLD": {
+            "count": 2830,
+            "pct": 92.88,
+            "mean_fwd_5d": -0.002057,
+            "hit_rate_5d_pos": 0.4513,
+            "mean_fwd_10d": -0.00498,
+            "mean_conf": 0.987
+          },
+          "BUY": {
+            "count": 119,
+            "pct": 3.91,
+            "mean_fwd_5d": -0.006047,
+            "hit_rate_5d_pos": 0.395,
+            "mean_fwd_10d": -0.011032,
+            "mean_conf": 0.7805
+          },
+          "SELL": {
+            "count": 98,
+            "pct": 3.22,
+            "mean_fwd_5d": -0.003868,
+            "hit_rate_5d_pos": 0.4624,
+            "mean_fwd_10d": -0.006894,
+            "mean_conf": 0.7929
+          }
+        },
+        "by_regime": {
+          "bull": {
+            "n_obs": 2460,
+            "buy_n": 23,
+            "buy_mean_5d": -0.003212,
+            "sell_n": 201,
+            "sell_mean_5d": 0.004619
+          },
+          "bear": {
+            "n_obs": 1355,
+            "buy_n": 78,
+            "buy_mean_5d": 0.002195,
+            "sell_n": 12,
+            "sell_mean_5d": -0.006306
+          },
+          "sideways": {
+            "n_obs": 6684,
+            "buy_n": 197,
+            "buy_mean_5d": -0.000395,
+            "sell_n": 267,
+            "sell_mean_5d": -0.001456
+          }
+        },
+        "by_vol_regime": {
+          "high_vol": {
+            "n_obs": 1668,
+            "buy_n": 22,
+            "buy_mean_5d": 0.006295,
+            "sell_n": 81,
+            "sell_mean_5d": 0.004353
+          },
+          "low_vol": {
+            "n_obs": 8831,
+            "buy_n": 276,
+            "buy_mean_5d": -0.000431,
+            "sell_n": 399,
+            "sell_mean_5d": 0.000279
+          }
+        }
+      },
+      "SP-03": {
+        "full_2023_2026": {
+          "HOLD": {
+            "count": 7953,
+            "pct": 75.06,
+            "mean_fwd_5d": 0.00158,
+            "hit_rate_5d_pos": 0.5168,
+            "mean_fwd_10d": 0.003154,
+            "mean_conf": 0.9948
+          },
+          "BUY": {
+            "count": 1799,
+            "pct": 16.98,
+            "mean_fwd_5d": 0.002828,
+            "hit_rate_5d_pos": 0.5375,
+            "mean_fwd_10d": 0.005469,
+            "mean_conf": 0.9849
+          },
+          "SELL": {
+            "count": 843,
+            "pct": 7.96,
+            "mean_fwd_5d": 0.003388,
+            "hit_rate_5d_pos": 0.5318,
+            "mean_fwd_10d": 0.005039,
+            "mean_conf": 0.974
+          }
+        },
+        "quant_window_2025_2026": {
+          "HOLD": {
+            "count": 2348,
+            "pct": 77.06,
+            "mean_fwd_5d": -0.003854,
+            "hit_rate_5d_pos": 0.4278,
+            "mean_fwd_10d": -0.007088,
+            "mean_conf": 0.995
+          },
+          "BUY": {
+            "count": 295,
+            "pct": 9.68,
+            "mean_fwd_5d": 0.000727,
+            "hit_rate_5d_pos": 0.5322,
+            "mean_fwd_10d": -0.00374,
+            "mean_conf": 0.9838
+          },
+          "SELL": {
+            "count": 404,
+            "pct": 13.26,
+            "mean_fwd_5d": 0.004652,
+            "hit_rate_5d_pos": 0.5127,
+            "mean_fwd_10d": 0.004321,
+            "mean_conf": 0.9705
+          }
+        },
+        "by_regime": {
+          "bull": {
+            "n_obs": 2460,
+            "buy_n": 598,
+            "buy_mean_5d": 0.002321,
+            "sell_n": 121,
+            "sell_mean_5d": -0.000927
+          },
+          "bear": {
+            "n_obs": 1355,
+            "buy_n": 24,
+            "buy_mean_5d": -0.000913,
+            "sell_n": 310,
+            "sell_mean_5d": 0.005911
+          },
+          "sideways": {
+            "n_obs": 6684,
+            "buy_n": 1175,
+            "buy_mean_5d": 0.003141,
+            "sell_n": 390,
+            "sell_mean_5d": 0.002621
+          }
+        },
+        "by_vol_regime": {
+          "high_vol": {
+            "n_obs": 1668,
+            "buy_n": 243,
+            "buy_mean_5d": 0.011114,
+            "sell_n": 217,
+            "sell_mean_5d": 0.006848
+          },
+          "low_vol": {
+            "n_obs": 8831,
+            "buy_n": 1554,
+            "buy_mean_5d": 0.001516,
+            "sell_n": 604,
+            "sell_mean_5d": 0.00208
+          }
+        }
+      },
+      "SP-04": {
+        "full_2023_2026": {
+          "HOLD": {
+            "count": 10199,
+            "pct": 96.26,
+            "mean_fwd_5d": 0.001975,
+            "hit_rate_5d_pos": 0.5222,
+            "mean_fwd_10d": 0.003769,
+            "mean_conf": 0.9977
+          },
+          "BUY": {
+            "count": 270,
+            "pct": 2.55,
+            "mean_fwd_5d": -0.001351,
+            "hit_rate_5d_pos": 0.4889,
+            "mean_fwd_10d": -0.000662,
+            "mean_conf": 0.8808
+          },
+          "SELL": {
+            "count": 126,
+            "pct": 1.19,
+            "mean_fwd_5d": 0.005924,
+            "hit_rate_5d_pos": 0.5397,
+            "mean_fwd_10d": 0.007451,
+            "mean_conf": 0.8284
+          }
+        },
+        "quant_window_2025_2026": {
+          "HOLD": {
+            "count": 2969,
+            "pct": 97.44,
+            "mean_fwd_5d": -0.002222,
+            "hit_rate_5d_pos": 0.4501,
+            "mean_fwd_10d": -0.005086,
+            "mean_conf": 0.9983
+          },
+          "BUY": {
+            "count": 43,
+            "pct": 1.41,
+            "mean_fwd_5d": -0.005639,
+            "hit_rate_5d_pos": 0.3953,
+            "mean_fwd_10d": -0.01593,
+            "mean_conf": 0.8671
+          },
+          "SELL": {
+            "count": 35,
+            "pct": 1.15,
+            "mean_fwd_5d": -0.00238,
+            "hit_rate_5d_pos": 0.4571,
+            "mean_fwd_10d": -0.007692,
+            "mean_conf": 0.8221
+          }
+        },
+        "by_regime": {
+          "bull": {
+            "n_obs": 2460,
+            "buy_n": 138,
+            "buy_mean_5d": -0.002334,
+            "sell_n": 5,
+            "sell_mean_5d": 0.019394
+          },
+          "bear": {
+            "n_obs": 1355,
+            "buy_n": 9,
+            "buy_mean_5d": 0.002163,
+            "sell_n": 45,
+            "sell_mean_5d": 0.015733
+          },
+          "sideways": {
+            "n_obs": 6684,
+            "buy_n": 123,
+            "buy_mean_5d": -0.000506,
+            "sell_n": 76,
+            "sell_mean_5d": -0.00077
+          }
+        },
+        "by_vol_regime": {
+          "high_vol": {
+            "n_obs": 1668,
+            "buy_n": 52,
+            "buy_mean_5d": 0.003664,
+            "sell_n": 14,
+            "sell_mean_5d": 0.007096
+          },
+          "low_vol": {
+            "n_obs": 8831,
+            "buy_n": 218,
+            "buy_mean_5d": -0.002547,
+            "sell_n": 112,
+            "sell_mean_5d": 0.005777
+          }
+        }
+      },
+      "SP-05": {
+        "full_2023_2026": {
+          "HOLD": {
+            "count": 8598,
+            "pct": 81.15,
+            "mean_fwd_5d": 0.001733,
+            "hit_rate_5d_pos": 0.5164,
+            "mean_fwd_10d": 0.00327,
+            "mean_conf": 0.9907
+          },
+          "BUY": {
+            "count": 1978,
+            "pct": 18.67,
+            "mean_fwd_5d": 0.00274,
+            "hit_rate_5d_pos": 0.5425,
+            "mean_fwd_10d": 0.005365,
+            "mean_conf": 0.9555
+          },
+          "SELL": {
+            "count": 19,
+            "pct": 0.18,
+            "mean_fwd_5d": 0.00976,
+            "hit_rate_5d_pos": 0.6316,
+            "mean_fwd_10d": 0.021281,
+            "mean_conf": 0.8306
+          }
+        },
+        "quant_window_2025_2026": {
+          "HOLD": {
+            "count": 2672,
+            "pct": 87.69,
+            "mean_fwd_5d": -0.002487,
+            "hit_rate_5d_pos": 0.4377,
+            "mean_fwd_10d": -0.005422,
+            "mean_conf": 0.9944
+          },
+          "BUY": {
+            "count": 375,
+            "pct": 12.31,
+            "mean_fwd_5d": -0.000791,
+            "hit_rate_5d_pos": 0.5307,
+            "mean_fwd_10d": -0.004302,
+            "mean_conf": 0.9566
+          },
+          "SELL": {
+            "count": 0,
+            "pct": 0.0,
+            "mean_fwd_5d": null,
+            "hit_rate_5d_pos": null,
+            "mean_fwd_10d": null,
+            "mean_conf": null
+          }
+        },
+        "by_regime": {
+          "bull": {
+            "n_obs": 2460,
+            "buy_n": 641,
+            "buy_mean_5d": 0.005893,
+            "sell_n": 0,
+            "sell_mean_5d": null
+          },
+          "bear": {
+            "n_obs": 1355,
+            "buy_n": 34,
+            "buy_mean_5d": -0.011083,
+            "sell_n": 1,
+            "sell_mean_5d": -0.008299
+          },
+          "sideways": {
+            "n_obs": 6684,
+            "buy_n": 1300,
+            "buy_mean_5d": 0.001573,
+            "sell_n": 18,
+            "sell_mean_5d": 0.010764
+          }
+        },
+        "by_vol_regime": {
+          "high_vol": {
+            "n_obs": 1668,
+            "buy_n": 118,
+            "buy_mean_5d": 0.001981,
+            "sell_n": 0,
+            "sell_mean_5d": null
+          },
+          "low_vol": {
+            "n_obs": 8831,
+            "buy_n": 1857,
+            "buy_mean_5d": 0.002807,
+            "sell_n": 19,
+            "sell_mean_5d": 0.00976
+          }
+        }
+      }
+    },
+    "n_obs_quant_hist": 3047,
+    "score_correlation": {
+      "SP-01_score": {
+        "SP-01_score": 1.0,
+        "SP-02_score": -0.1784,
+        "SP-03_score": 0.5271,
+        "SP-04_score": 0.2283,
+        "SP-05_score": 0.3934
+      },
+      "SP-02_score": {
+        "SP-01_score": -0.1784,
+        "SP-02_score": 1.0,
+        "SP-03_score": -0.0953,
+        "SP-04_score": 0.0037,
+        "SP-05_score": -0.1148
+      },
+      "SP-03_score": {
+        "SP-01_score": 0.5271,
+        "SP-02_score": -0.0953,
+        "SP-03_score": 1.0,
+        "SP-04_score": 0.0982,
+        "SP-05_score": 0.524
+      },
+      "SP-04_score": {
+        "SP-01_score": 0.2283,
+        "SP-02_score": 0.0037,
+        "SP-03_score": 0.0982,
+        "SP-04_score": 1.0,
+        "SP-05_score": 0.1029
+      },
+      "SP-05_score": {
+        "SP-01_score": 0.3934,
+        "SP-02_score": -0.1148,
+        "SP-03_score": 0.524,
+        "SP-04_score": 0.1029,
+        "SP-05_score": 1.0
+      }
+    },
+    "action_agreement": {
+      "SP-01": {
+        "SP-01": 1.0,
+        "SP-02": 0.6889,
+        "SP-03": 0.7438,
+        "SP-04": 0.7489,
+        "SP-05": 0.7058
+      },
+      "SP-02": {
+        "SP-01": 0.6889,
+        "SP-02": 1.0,
+        "SP-03": 0.687,
+        "SP-04": 0.8865,
+        "SP-05": 0.7496
+      },
+      "SP-03": {
+        "SP-01": 0.7438,
+        "SP-02": 0.687,
+        "SP-03": 1.0,
+        "SP-04": 0.7338,
+        "SP-05": 0.7885
+      },
+      "SP-04": {
+        "SP-01": 0.7489,
+        "SP-02": 0.8865,
+        "SP-03": 0.7338,
+        "SP-04": 1.0,
+        "SP-05": 0.7941
+      },
+      "SP-05": {
+        "SP-01": 0.7058,
+        "SP-02": 0.7496,
+        "SP-03": 0.7885,
+        "SP-04": 0.7941,
+        "SP-05": 1.0
+      }
+    },
+    "sp05_filtering_diagnostic": {
+      "SP-01": {
+        "total_buys": 1471,
+        "mean_5d_all_buys": 0.001542,
+        "buys_when_sp05_also_buy": 785,
+        "mean_5d_when_sp05_also_buy": 0.003164,
+        "buys_when_sp05_hold": 686,
+        "mean_5d_when_sp05_hold": -0.000316
+      },
+      "SP-02": {
+        "total_buys": 312,
+        "mean_5d_all_buys": -0.000521,
+        "buys_when_sp05_also_buy": 1,
+        "mean_5d_when_sp05_also_buy": 0.056516,
+        "buys_when_sp05_hold": 309,
+        "mean_5d_when_sp05_hold": -0.000939
+      },
+      "SP-03": {
+        "total_buys": 1799,
+        "mean_5d_all_buys": 0.002828,
+        "buys_when_sp05_also_buy": 1189,
+        "mean_5d_when_sp05_also_buy": 0.002307,
+        "buys_when_sp05_hold": 610,
+        "mean_5d_when_sp05_hold": 0.003843
+      },
+      "SP-04": {
+        "total_buys": 270,
+        "mean_5d_all_buys": -0.001351,
+        "buys_when_sp05_also_buy": 106,
+        "mean_5d_when_sp05_also_buy": 0.001851,
+        "buys_when_sp05_hold": 164,
+        "mean_5d_when_sp05_hold": -0.003421
+      }
+    }
+  }
+}

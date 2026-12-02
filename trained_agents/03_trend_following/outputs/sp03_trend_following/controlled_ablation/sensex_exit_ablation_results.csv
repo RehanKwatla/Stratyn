@@ -1,0 +1,8 @@
+Configuration,Total Return,CAGR,Ann. Volatility,Sharpe (rf=6%),Sortino (rf=6%),Max Drawdown,Trade Count,Win Rate,Profit Factor
+Config A (Original Exit),-1.67%,-0.16%,5.31%,-1.133,-1.448,-14.15%,38,26.32%,1.007
+Config B (Break-Even Stop: +1.5% act -> +0.2% stop),-0.31%,-0.03%,4.27%,-1.390,-1.820,-9.72%,38,39.47%,1.036
+Config C (Trailing Stop: +1.5% act -> 1.0% trail),-12.14%,-1.22%,2.94%,-2.439,-2.953,-12.42%,38,39.47%,0.583
+Config D (Control: Original Exit),-1.67%,-0.16%,5.31%,-1.133,-1.448,-14.15%,38,26.32%,1.007
+Config A + 6% Cash Sweeping,60.70%,4.59%,5.31%,-0.258,-0.332,-10.23%,38,26.32%,1.007
+Config B + 6% Cash Sweeping,68.04%,5.03%,4.27%,-0.234,-0.309,-6.90%,38,39.47%,1.036
+Config C + 6% Cash Sweeping,57.46%,4.39%,2.95%,-0.564,-0.695,-6.38%,38,39.47%,0.583

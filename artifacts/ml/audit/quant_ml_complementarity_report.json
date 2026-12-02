@@ -1,0 +1,123 @@
+{
+  "quant_engine_presence": "NOT_PRESENT_IN_WORKSPACE (d:/06_MetaRL contains only Data/ and trained_agents/)",
+  "cross_ml_score_correlation": {
+    "SP-01_score": {
+      "SP-01_score": 1.0,
+      "SP-02_score": -0.1784,
+      "SP-03_score": 0.5271,
+      "SP-04_score": 0.2283,
+      "SP-05_score": 0.3934
+    },
+    "SP-02_score": {
+      "SP-01_score": -0.1784,
+      "SP-02_score": 1.0,
+      "SP-03_score": -0.0953,
+      "SP-04_score": 0.0037,
+      "SP-05_score": -0.1148
+    },
+    "SP-03_score": {
+      "SP-01_score": 0.5271,
+      "SP-02_score": -0.0953,
+      "SP-03_score": 1.0,
+      "SP-04_score": 0.0982,
+      "SP-05_score": 0.524
+    },
+    "SP-04_score": {
+      "SP-01_score": 0.2283,
+      "SP-02_score": 0.0037,
+      "SP-03_score": 0.0982,
+      "SP-04_score": 1.0,
+      "SP-05_score": 0.1029
+    },
+    "SP-05_score": {
+      "SP-01_score": 0.3934,
+      "SP-02_score": -0.1148,
+      "SP-03_score": 0.524,
+      "SP-04_score": 0.1029,
+      "SP-05_score": 1.0
+    }
+  },
+  "cross_ml_action_agreement": {
+    "SP-01": {
+      "SP-01": 1.0,
+      "SP-02": 0.6889,
+      "SP-03": 0.7438,
+      "SP-04": 0.7489,
+      "SP-05": 0.7058
+    },
+    "SP-02": {
+      "SP-01": 0.6889,
+      "SP-02": 1.0,
+      "SP-03": 0.687,
+      "SP-04": 0.8865,
+      "SP-05": 0.7496
+    },
+    "SP-03": {
+      "SP-01": 0.7438,
+      "SP-02": 0.687,
+      "SP-03": 1.0,
+      "SP-04": 0.7338,
+      "SP-05": 0.7885
+    },
+    "SP-04": {
+      "SP-01": 0.7489,
+      "SP-02": 0.8865,
+      "SP-03": 0.7338,
+      "SP-04": 1.0,
+      "SP-05": 0.7941
+    },
+    "SP-05": {
+      "SP-01": 0.7058,
+      "SP-02": 0.7496,
+      "SP-03": 0.7885,
+      "SP-04": 0.7941,
+      "SP-05": 1.0
+    }
+  },
+  "sp05_filtering_diagnostic": {
+    "SP-01": {
+      "total_buys": 1471,
+      "mean_5d_all_buys": 0.001542,
+      "buys_when_sp05_also_buy": 785,
+      "mean_5d_when_sp05_also_buy": 0.003164,
+      "buys_when_sp05_hold": 686,
+      "mean_5d_when_sp05_hold": -0.000316
+    },
+    "SP-02": {
+      "total_buys": 312,
+      "mean_5d_all_buys": -0.000521,
+      "buys_when_sp05_also_buy": 1,
+      "mean_5d_when_sp05_also_buy": 0.056516,
+      "buys_when_sp05_hold": 309,
+      "mean_5d_when_sp05_hold": -0.000939
+    },
+    "SP-03": {
+      "total_buys": 1799,
+      "mean_5d_all_buys": 0.002828,
+      "buys_when_sp05_also_buy": 1189,
+      "mean_5d_when_sp05_also_buy": 0.002307,
+      "buys_when_sp05_hold": 610,
+      "mean_5d_when_sp05_hold": 0.003843
+    },
+    "SP-04": {
+      "total_buys": 270,
+      "mean_5d_all_buys": -0.001351,
+      "buys_when_sp05_also_buy": 106,
+      "mean_5d_when_sp05_also_buy": 0.001851,
+      "buys_when_sp05_hold": 164,
+      "mean_5d_when_sp05_hold": -0.003421
+    }
+  },
+  "findings": [
+    {
+      "model": "ALL",
+      "finding": "Quant Engine source code is absent from d:/06_MetaRL, preventing direct empirical comparison against the 4 Quant strategies. Cross-ML analysis shows SP-01, SP-03, and SP-05 are moderately correlated (r=0.39 to 0.53) and act as heuristic rule clones.",
+      "evidence": "Workspace listing & cross_model_empirical.json",
+      "source_file": "artifacts/ml/audit/quant_ml_complementarity_report.json",
+      "reference": "cross_ml_score_correlation",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "recommended_action": "Provide Quant Engine signal outputs to run direct incremental-value tests."
+    }
+  ]
+}

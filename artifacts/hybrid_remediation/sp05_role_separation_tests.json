@@ -1,0 +1,25 @@
+{
+  "all_invariant": true,
+  "modes": {
+    "ml_only": {
+      "sp05_buy_vote_result": "HOLD",
+      "sp05_sell_vote_result": "HOLD",
+      "invariant_to_sp05_direction": true
+    },
+    "equal_weight_hybrid": {
+      "sp05_buy_vote_result": "HOLD",
+      "sp05_sell_vote_result": "HOLD",
+      "invariant_to_sp05_direction": true
+    },
+    "conflict_aware": {
+      "sp05_buy_vote_result": "HOLD",
+      "sp05_sell_vote_result": "HOLD",
+      "invariant_to_sp05_direction": true
+    },
+    "regime_conditional": {
+      "sp05_buy_vote_result": "HOLD",
+      "sp05_sell_vote_result": "HOLD",
+      "invariant_to_sp05_direction": true
+    }
+  }
+}

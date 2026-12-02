@@ -1,0 +1,5 @@
+{
+  "market_context_causal": true,
+  "fusion_weights_split": "Fitted on 2023-04-03..2024-09-30; evaluated OOS on 2024-10-01..2026-10-23 (note: 2025-10-21..2026-10-23 is previously exposed Quant window).",
+  "underlying_ml_data_defect": "SP-02, SP-03, SP-04 V1 checkpoints were trained on unadjusted prices; SP-03 has 29-bar boundary overlap."
+}

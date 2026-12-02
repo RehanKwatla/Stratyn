@@ -1,0 +1,65 @@
+{
+  "model_name": "SP-03 Trend-Following Policy (Indian Market)",
+  "policy_id": "SP-03",
+  "version": "1.0.0",
+  "artifact": "trend_following_policy.pt",
+  "seq_len": 30,
+  "allow_short": true,
+  "temperature": 1.3201931715011597,
+  "model": {
+    "n_features": 42,
+    "n_static": 8,
+    "n_actions": 4,
+    "encoder": "gru",
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.25,
+    "static_hidden": 16,
+    "head_hidden": 64
+  },
+  "action_space": {
+    "0": "HOLD",
+    "1": "BUY",
+    "2": "SELL",
+    "3": "EXIT"
+  },
+  "label_source": "strategy_derived_proxy (trend rule, decision-time)",
+  "execution_convention": "decision at close t, fill at open t+1",
+  "regime_names": {
+    "0": "sideways",
+    "1": "uptrend",
+    "2": "up_weakening",
+    "3": "downtrend",
+    "4": "down_weakening"
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size": 2048,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 7,
+    "grad_clip": 1.0,
+    "input_noise_std": 0.02,
+    "max_class_weight": 20.0,
+    "scaler_clip": 5.0,
+    "seed": 42,
+    "best_epoch": 38,
+    "class_weights": [
+      0.5092667937278748,
+      19.230392456054688,
+      22.773984909057617,
+      0.6781244277954102
+    ],
+    "n_train_samples": 9975897,
+    "total_train_sec": 255326.43539953232
+  },
+  "data": {
+    "dataset": "data/raw/indian-market-historical-ohlcv.txt",
+    "benchmark": "NIFTY 50",
+    "n_main_stocks": 1795,
+    "n_unseen_stocks": 100,
+    "train_end": "2021-07-12",
+    "val_end": "2022-07-26",
+    "end_date": "2026-10-23"
+  }
+}

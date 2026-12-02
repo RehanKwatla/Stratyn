@@ -1,0 +1,14 @@
+{
+  "timestamp_before": "2026-12-03T00:36:10.394931",
+  "timestamp_after": "2026-12-03T00:41:58.717176",
+  "files_verified": 103,
+  "mismatches": [],
+  "byte_for_byte_identical": true,
+  "checkpoint_sha256": {
+    "SP-01": "44d385772935637b04d216f8fe797d85ab6f31a128b4857bc3e784767546981d",
+    "SP-02": "9ffd209c3c490b1ad4dd097ae6523c79317f576a8d8113db2846598cc363eb0d",
+    "SP-03": "2f2c4f717427329ccee4eba2f064c73d032ece816981978e8cffdce2bd6deb8e",
+    "SP-04": "bf891e149d409d7fd4c36eed249e199f14b7dd77450ef9b9e448d953b4934181",
+    "SP-05": "6726f12fcb8f85ce0f636c54f5f9296e1bcabdb5b535815736d524e9b0b04041"
+  }
+}

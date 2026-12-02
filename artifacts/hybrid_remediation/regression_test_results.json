@@ -1,0 +1,9 @@
+{
+  "quant_pytest_returncode": 0,
+  "quant_pytest_passed": true,
+  "quant_pytest_summary": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "71 passed, 1 skipped, 5 warnings in 76.34s (0:01:16)"
+  ]
+}

@@ -1,0 +1,6 @@
+Confidence_Bucket,Signal_Count,Pct_of_Total,Mean_5d_Return,WinRate_5d,Mean_20d_Return,WinRate_20d,Reliability_Status
+0.50–0.60,4,10.5%,0.92%,100.0%,-0.07%,50.0%,Unreliable (N < 5)
+0.60–0.70,1,2.6%,0.15%,100.0%,-3.48%,0.0%,Unreliable (N < 5)
+0.70–0.80,7,18.4%,-0.65%,42.9%,1.36%,85.7%,Statistically Reliable
+0.80–0.90,2,5.3%,-0.51%,50.0%,3.59%,100.0%,Unreliable (N < 5)
+0.90–1.00,24,63.2%,0.05%,45.8%,-0.05%,54.2%,Statistically Reliable

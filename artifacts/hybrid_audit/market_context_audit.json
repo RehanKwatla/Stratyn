@@ -1,0 +1,15 @@
+{
+  "causality_perturbation_invariant": true,
+  "stock_specific_regime_independent_of_nifty": {
+    "hdfc_trend_behaviour": [
+      "Weak trend",
+      "Mean-reverting"
+    ],
+    "sail_trend_behaviour": [
+      "Strong trend",
+      "Unstable / transition"
+    ],
+    "differs_across_stocks": true
+  },
+  "fusion_consumption_finding": "MarketContext is consumed ONLY by FusionMode.REGIME_CONDITIONAL (for is_transition and composite_regime). Other 5 fusion modes ignore MarketContext."
+}
