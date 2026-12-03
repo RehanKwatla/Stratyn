@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-12-02T20:51:23.870384+00:00",
+  "split_spec": {
+    "version": "2.0.0",
+    "max_horizon_bars": 20,
+    "execution_entry_lag": 1,
+    "purge_bars": 21,
+    "embargo_bars": 10,
+    "seq_len": 30,
+    "boundaries": {
+      "train_raw_start": "2008-01-01",
+      "train_end": "2022-12-30",
+      "val_raw_start": "2023-01-16",
+      "val_end": "2024-09-30",
+      "test_raw_start": "2024-10-15",
+      "test_end": "2025-10-06",
+      "holdout_raw_start": "2025-10-21",
+      "holdout_end": "2026-10-23"
+    },
+    "walk_forward_folds": [
+      {
+        "fold": 1,
+        "train_end": "2020-12-31",
+        "test_raw_start": "2021-01-18",
+        "test_end": "2021-12-31"
+      },
+      {
+        "fold": 2,
+        "train_end": "2021-12-31",
+        "test_raw_start": "2022-01-17",
+        "test_end": "2022-12-30"
+      },
+      {
+        "fold": 3,
+        "train_end": "2022-12-30",
+        "test_raw_start": "2023-01-16",
+        "test_end": "2023-12-29"
+      },
+      {
+        "fold": 4,
+        "train_end": "2023-12-29",
+        "test_raw_start": "2024-01-15",
+        "test_end": "2024-12-31"
+      },
+      {
+        "fold": 5,
+        "train_end": "2024-09-30",
+        "test_raw_start": "2024-10-15",
+        "test_end": "2025-10-06"
+      }
+    ]
+  },
+  "embargo_trading_days": {
+    "train_to_val_trading_days": 10,
+    "val_to_test_trading_days": 9,
+    "test_to_holdout_trading_days": 10
+  },
+  "split_statistics_liquid_universe": {
+    "train": {
+      "rows": 2155521,
+      "symbols": 900,
+      "min_seq_start": "2008-01-01",
+      "min_decision_date": "2008-02-11",
+      "max_decision_date": "2022-12-01",
+      "max_outcome_end": "2022-12-30"
+    },
+    "val": {
+      "rows": 331619,
+      "symbols": 900,
+      "min_seq_start": "2023-01-16",
+      "min_decision_date": "2023-02-27",
+      "max_decision_date": "2024-08-30",
+      "max_outcome_end": "2024-09-30"
+    },
+    "test": {
+      "rows": 173302,
+      "symbols": 898,
+      "min_seq_start": "2024-10-15",
+      "min_decision_date": "2024-11-27",
+      "max_decision_date": "2025-09-04",
+      "max_outcome_end": "2025-10-06"
+    },
+    "final_holdout": {
+      "rows": 171218,
+      "symbols": 900,
+      "min_seq_start": "2025-10-21",
+      "min_decision_date": "2025-12-03",
+      "max_decision_date": "2026-09-23",
+      "max_outcome_end": "2026-10-23"
+    },
+    "excluded_boundary": {
+      "rows": 748800,
+      "symbols": 900,
+      "min_seq_start": "1996-01-01",
+      "min_decision_date": "1996-01-01",
+      "max_decision_date": "2026-10-23",
+      "max_outcome_end": "2026-06-23"
+    }
+  },
+  "universe_counts": {
+    "liquid_training_universe": 900,
+    "unseen_cohort_100": 100,
+    "stratified_eval_30": 30
+  },
+  "exposed_window_disclosure": {
+    "window": "2025-10-21 to 2026-10-23",
+    "status": "final_holdout_previously_exposed_quant_window",
+    "honest_labeling": "Previously inspected during Quant/Hybrid V1 audits; kept untouched during all V2 training, tuning, and calibration, and evaluated once at the end alongside strictly unexposed Test (2024-10-15..2025-10-06) and Unseen 100-stock cohort."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "project": "STRATYN Hybrid Quant + ML Meta-RL Selector",
+  "action_space": {
+    "type": "Discrete(9)",
+    "mapping": {
+      "0": "QP-01 (Momentum Quant)",
+      "1": "QP-02 (Mean Reversion Quant)",
+      "2": "QP-03 (Trend Following Quant)",
+      "3": "QP-04 (Breakout Quant)",
+      "4": "SP-01 (Momentum ML V2)",
+      "5": "SP-02 (Mean Reversion ML V2)",
+      "6": "SP-03 (Trend Following ML V2)",
+      "7": "SP-04 (Breakout ML V2)",
+      "8": "NO_TRADE"
+    },
+    "sp05_role": "non_directional_risk_context_only",
+    "no_trade_behavior": "hold_existing_position_no_new_order_with_mandatory_risk_monitoring"
+  },
+  "quant_authenticity_gates": {
+    "submodule_url": "https://github.com/RehanKwatla/Quant-Layer-Stratyn.git",
+    "submodule_commit_sha": "7a8dc671fe5b9c53157371fd2fd861ab346c0678",
+    "expected_file_count": 167,
+    "frozen_configs_json_sha256": "a796922e66d51f24ee0bd07b5029bcfc2f20215195688cf92fba6832bec17bdb",
+    "expected_strategy_hashes": {
+      "QP-01": "7E957749BFE998F53F7A0BA73EFDDA5ECEA4E0E673F21A6AEBFE7A9762BB42F9",
+      "QP-02": "C7839CEFD123940E24AF226D567A8EF761492A06FF39C8120D588FFE7CAAB8C8",
+      "QP-03": "17060403C602F3B84F6027EB1CCAC2E7DF84B091CD7B801C87F9575A8C6C2FE1",
+      "QP-04": "8FBF1806197831F6FD105C2D989A66DFE467CEFCDCD6AD3E414D4F98770DEE99"
+    },
+    "expected_phase_2_6_policy_hash": "8B88D653A3F294398F88B21AE9F04DC76F9D5B15D847C8E60C38577FFF0C426D"
+  },
+  "universe": "eval_30 (30 stratified NSE symbols)",
+  "chronological_splits": {
+    "train": ["2018-02-15", "2022-12-30"],
+    "val": ["2023-01-16", "2024-09-30"],
+    "test": ["2024-10-15", "2025-10-06"],
+    "final_holdout_previously_exposed": ["2025-10-21", "2026-10-23"]
+  },
+  "execution_and_risk": {
+    "execution_fill": "next_open",
+    "oneway_cost_bps": 15.0,
+    "cost_sensitivity_bps": [15.0, 25.0, 35.0],
+    "max_position_weight": 0.80,
+    "position_stop_loss": 0.05,
+    "halt_drawdown": 0.10
+  },
+  "reward_config": {
+    "w_return": 100.0,
+    "w_dd": 50.0,
+    "w_turnover": 0.0,
+    "w_risk_reject": 0.05,
+    "clip_reward": 15.0
+  },
+  "ppo_training": {
+    "algorithm": "MaskablePPO (sb3_contrib)",
+    "selection_rule": "val_sharpe - 0.5 * |val_max_drawdown| (Validation only)",
+    "hp_candidates_val_only": [
+      {"name": "hp_base_ent03", "lr": 0.0003, "ent_coef": 0.03, "net_arch": [128, 64]},
+      {"name": "hp_reg_ent06", "lr": 0.00015, "ent_coef": 0.06, "net_arch": [64, 64]}
+    ],
+    "seeds": [42, 123, 777],
+    "hp_search_timesteps": 80000,
+    "multiseed_timesteps": 120000,
+    "ablation_timesteps": 60000,
+    "eval_freq": 20000
+  }
+}

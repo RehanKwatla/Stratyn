@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-02T20:52:34.328621+00:00",
+  "test_symbol": "RELIANCE",
+  "perturbation_cut_date": "2011-02-23",
+  "total_unique_features": 84,
+  "max_abs_diff_before_cut": 0.0,
+  "nan_mask_mismatches_before_cut": 0,
+  "passes_strict_causality": true,
+  "gate_5_4_causality": "PASS"
+}

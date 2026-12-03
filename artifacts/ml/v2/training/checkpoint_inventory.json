@@ -1,0 +1,27 @@
+{
+  "SP-01": {
+    "directory": "trained_agents_v2\\01_momentum",
+    "arch_name": "linear_baseline",
+    "n_parameters": 200
+  },
+  "SP-02": {
+    "directory": "trained_agents_v2\\02_mean_reversion",
+    "arch_name": "gru_multitask",
+    "n_parameters": 50309
+  },
+  "SP-03": {
+    "directory": "trained_agents_v2\\03_trend_following",
+    "arch_name": "linear_baseline",
+    "n_parameters": 215
+  },
+  "SP-04": {
+    "directory": "trained_agents_v2\\04_breakout",
+    "arch_name": "linear_baseline",
+    "n_parameters": 322
+  },
+  "SP-05": {
+    "directory": "trained_agents_v2\\05_conservative",
+    "arch_name": "gru_multitask",
+    "n_parameters": 50885
+  }
+}

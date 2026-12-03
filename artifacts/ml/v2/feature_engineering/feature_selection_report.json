@@ -1,0 +1,330 @@
+{
+  "timestamp_utc": "2026-12-02T21:13:04.550295+00:00",
+  "specialists": {
+    "SP-01": {
+      "total_base_features": 40,
+      "top_15_val_features_by_abs_ic": [
+        {
+          "feature": "macd_hist_pct",
+          "val_spearman_ic": -0.05597
+        },
+        {
+          "feature": "ret_5",
+          "val_spearman_ic": -0.04973
+        },
+        {
+          "feature": "sma50_sma200",
+          "val_spearman_ic": 0.04963
+        },
+        {
+          "feature": "adx_14",
+          "val_spearman_ic": 0.04638
+        },
+        {
+          "feature": "mom_accel_5_20",
+          "val_spearman_ic": -0.04366
+        },
+        {
+          "feature": "ret_3",
+          "val_spearman_ic": -0.04222
+        },
+        {
+          "feature": "rel_strength_5",
+          "val_spearman_ic": -0.04127
+        },
+        {
+          "feature": "vol_confirmed_mom",
+          "val_spearman_ic": -0.04008
+        },
+        {
+          "feature": "bench_ret_60",
+          "val_spearman_ic": -0.03954
+        },
+        {
+          "feature": "close_sma200",
+          "val_spearman_ic": 0.03867
+        },
+        {
+          "feature": "ret_10",
+          "val_spearman_ic": -0.03864
+        },
+        {
+          "feature": "di_diff",
+          "val_spearman_ic": -0.03267
+        },
+        {
+          "feature": "close_ema20",
+          "val_spearman_ic": -0.03264
+        },
+        {
+          "feature": "ema20_ema50",
+          "val_spearman_ic": 0.0321
+        },
+        {
+          "feature": "log_turnover_20",
+          "val_spearman_ic": 0.03139
+        }
+      ]
+    },
+    "SP-02": {
+      "total_base_features": 42,
+      "top_15_val_features_by_abs_ic": [
+        {
+          "feature": "ret_10",
+          "val_spearman_ic": -0.06858
+        },
+        {
+          "feature": "ret_5",
+          "val_spearman_ic": -0.06617
+        },
+        {
+          "feature": "macd_hist_pct",
+          "val_spearman_ic": -0.06556
+        },
+        {
+          "feature": "di_diff",
+          "val_spearman_ic": -0.06522
+        },
+        {
+          "feature": "zscore_10",
+          "val_spearman_ic": -0.06254
+        },
+        {
+          "feature": "close_ema20",
+          "val_spearman_ic": -0.06223
+        },
+        {
+          "feature": "rsi_5",
+          "val_spearman_ic": -0.06035
+        },
+        {
+          "feature": "atr_dislocation_20",
+          "val_spearman_ic": -0.05628
+        },
+        {
+          "feature": "bb_pos_20",
+          "val_spearman_ic": -0.05546
+        },
+        {
+          "feature": "zscore_20",
+          "val_spearman_ic": -0.05546
+        },
+        {
+          "feature": "rsi_14",
+          "val_spearman_ic": -0.0498
+        },
+        {
+          "feature": "bench_rv_20",
+          "val_spearman_ic": 0.04628
+        },
+        {
+          "feature": "ret_3",
+          "val_spearman_ic": -0.04477
+        },
+        {
+          "feature": "cum_ret_3_rev",
+          "val_spearman_ic": 0.04477
+        },
+        {
+          "feature": "close_ema50",
+          "val_spearman_ic": -0.04421
+        }
+      ]
+    },
+    "SP-03": {
+      "total_base_features": 43,
+      "top_15_val_features_by_abs_ic": [
+        {
+          "feature": "sma200_slope_20",
+          "val_spearman_ic": 0.06267
+        },
+        {
+          "feature": "bench_rv_20",
+          "val_spearman_ic": -0.05157
+        },
+        {
+          "feature": "zero_vol_frac_20",
+          "val_spearman_ic": -0.04839
+        },
+        {
+          "feature": "trend_r2_60",
+          "val_spearman_ic": 0.04676
+        },
+        {
+          "feature": "sma50_sma200",
+          "val_spearman_ic": 0.04631
+        },
+        {
+          "feature": "adx_14",
+          "val_spearman_ic": 0.04584
+        },
+        {
+          "feature": "macd_hist_pct",
+          "val_spearman_ic": -0.04509
+        },
+        {
+          "feature": "close_sma200",
+          "val_spearman_ic": 0.04337
+        },
+        {
+          "feature": "drawdown_252",
+          "val_spearman_ic": 0.0425
+        },
+        {
+          "feature": "bench_ret_20",
+          "val_spearman_ic": 0.04057
+        },
+        {
+          "feature": "ema20_ema50",
+          "val_spearman_ic": 0.03353
+        },
+        {
+          "feature": "rel_strength_60",
+          "val_spearman_ic": 0.03302
+        },
+        {
+          "feature": "trend_slope_60",
+          "val_spearman_ic": 0.03106
+        },
+        {
+          "feature": "ret_5",
+          "val_spearman_ic": -0.03023
+        },
+        {
+          "feature": "ret_10",
+          "val_spearman_ic": -0.0297
+        }
+      ]
+    },
+    "SP-04": {
+      "total_base_features": 46,
+      "top_15_val_features_by_abs_ic": [
+        {
+          "feature": "ret_5",
+          "val_spearman_ic": -0.06597
+        },
+        {
+          "feature": "macd_hist_pct",
+          "val_spearman_ic": -0.05455
+        },
+        {
+          "feature": "ret_3",
+          "val_spearman_ic": -0.05263
+        },
+        {
+          "feature": "ret_10",
+          "val_spearman_ic": -0.05262
+        },
+        {
+          "feature": "bench_rv_20",
+          "val_spearman_ic": 0.05218
+        },
+        {
+          "feature": "close_ema20",
+          "val_spearman_ic": -0.05123
+        },
+        {
+          "feature": "di_diff",
+          "val_spearman_ic": -0.04886
+        },
+        {
+          "feature": "rel_strength_5",
+          "val_spearman_ic": -0.04767
+        },
+        {
+          "feature": "rsi_14",
+          "val_spearman_ic": -0.03841
+        },
+        {
+          "feature": "rel_strength_20",
+          "val_spearman_ic": -0.03663
+        },
+        {
+          "feature": "close_ema50",
+          "val_spearman_ic": -0.03557
+        },
+        {
+          "feature": "brk_dist_high_20_prev",
+          "val_spearman_ic": -0.035
+        },
+        {
+          "feature": "brk_down_flag_20",
+          "val_spearman_ic": 0.03403
+        },
+        {
+          "feature": "ret_20",
+          "val_spearman_ic": -0.03207
+        },
+        {
+          "feature": "brk_atr_ratio_5_20",
+          "val_spearman_ic": 0.0303
+        }
+      ]
+    },
+    "SP-05": {
+      "total_base_features": 45,
+      "top_15_val_features_by_abs_ic": [
+        {
+          "feature": "atr_pct",
+          "val_spearman_ic": 0.2796
+        },
+        {
+          "feature": "rv_60",
+          "val_spearman_ic": 0.27396
+        },
+        {
+          "feature": "rv_20",
+          "val_spearman_ic": 0.22927
+        },
+        {
+          "feature": "hl_range",
+          "val_spearman_ic": 0.20906
+        },
+        {
+          "feature": "down_vol_20",
+          "val_spearman_ic": 0.16226
+        },
+        {
+          "feature": "maxdd_60",
+          "val_spearman_ic": -0.14912
+        },
+        {
+          "feature": "close_sma200",
+          "val_spearman_ic": 0.14458
+        },
+        {
+          "feature": "close_ema50",
+          "val_spearman_ic": 0.12413
+        },
+        {
+          "feature": "atr_pct_pctile_252",
+          "val_spearman_ic": 0.11728
+        },
+        {
+          "feature": "sma50_sma200",
+          "val_spearman_ic": 0.11603
+        },
+        {
+          "feature": "ema20_ema50",
+          "val_spearman_ic": 0.11295
+        },
+        {
+          "feature": "log_turnover_20",
+          "val_spearman_ic": -0.10915
+        },
+        {
+          "feature": "macd_pct",
+          "val_spearman_ic": 0.10341
+        },
+        {
+          "feature": "close_ema20",
+          "val_spearman_ic": 0.1021
+        },
+        {
+          "feature": "ret_60",
+          "val_spearman_ic": 0.10017
+        }
+      ]
+    }
+  }
+}

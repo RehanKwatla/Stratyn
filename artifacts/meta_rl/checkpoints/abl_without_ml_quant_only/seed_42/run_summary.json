@@ -1,0 +1,215 @@
+{
+  "run_name": "abl_without_ml_quant_only",
+  "seed": 42,
+  "total_timesteps": 60000,
+  "hyperparameters": {
+    "lr": 0.00015,
+    "ent_coef": 0.06,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 8,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "ablation_flags": {
+    "include_quant": true,
+    "include_ml": false,
+    "include_sp05": true,
+    "include_regime": true,
+    "include_portfolio": true,
+    "include_confidence": true,
+    "include_uncertainty": true
+  },
+  "disable_no_trade": false,
+  "reward_config": {
+    "w_return": 100.0,
+    "w_dd": 50.0,
+    "w_turnover": 0.0,
+    "w_risk_reject": 0.05,
+    "clip_reward": 15.0
+  },
+  "best_val_score": 1.178925,
+  "val_metrics_best_ckpt": {
+    "n_days": 417,
+    "net_return": 0.01133,
+    "cagr": 0.00683,
+    "sharpe": 1.181,
+    "sortino": 1.241,
+    "max_drawdown": -0.00415,
+    "calmar": 1.648,
+    "daily_win_rate": 0.1655,
+    "profit_factor": 1.495,
+    "avg_daily_turnover": 0.00662,
+    "avg_exposure": 0.0079,
+    "total_trades": 148,
+    "total_cost_paid": 12689.07,
+    "action_distribution": {
+      "0": 0.3137,
+      "1": 0.492,
+      "2": 0.1314,
+      "3": 0.0038,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.059
+    },
+    "no_trade_rate": 0.059,
+    "risk_actions": {
+      "REJECTED": 8971,
+      "HOLD_CASH": 3290,
+      "APPROVED": 248,
+      "FORCED_EXIT": 1
+    },
+    "bootstrap": {
+      "n_days": 417,
+      "sharpe_ci_95_low": -0.124,
+      "sharpe_ci_95_high": 2.396,
+      "p_sharpe_gt_0": 0.958
+    },
+    "by_regime": {
+      "mkt:Bearish": {
+        "n_days": 26,
+        "net_return": 0.0,
+        "cagr": 0.0,
+        "sharpe": 0.0,
+        "sortino": 0.0,
+        "max_drawdown": 0.0,
+        "calmar": 0.0,
+        "daily_win_rate": 0.0,
+        "profit_factor": 1.0
+      },
+      "mkt:Bullish": {
+        "n_days": 181,
+        "net_return": 0.00721,
+        "cagr": 0.01005,
+        "sharpe": 1.345,
+        "sortino": 1.978,
+        "max_drawdown": -0.00444,
+        "calmar": 2.262,
+        "daily_win_rate": 0.1768,
+        "profit_factor": 1.543
+      },
+      "mkt:Sideways": {
+        "n_days": 88,
+        "net_return": -0.00125,
+        "cagr": -0.00356,
+        "sharpe": -0.91,
+        "sortino": -0.508,
+        "max_drawdown": -0.00309,
+        "calmar": -1.154,
+        "daily_win_rate": 0.1818,
+        "profit_factor": 0.759
+      },
+      "mkt:Transition": {
+        "n_days": 122,
+        "net_return": 0.00534,
+        "cagr": 0.01106,
+        "sharpe": 2.433,
+        "sortino": 2.072,
+        "max_drawdown": -0.00185,
+        "calmar": 5.977,
+        "daily_win_rate": 0.1721,
+        "profit_factor": 2.22
+      },
+      "vol:High": {
+        "n_days": 127,
+        "net_return": 0.00443,
+        "cagr": 0.0088,
+        "sharpe": 1.915,
+        "sortino": 1.599,
+        "max_drawdown": -0.00244,
+        "calmar": 3.603,
+        "daily_win_rate": 0.1732,
+        "profit_factor": 1.884
+      },
+      "vol:Low": {
+        "n_days": 187,
+        "net_return": 0.00774,
+        "cagr": 0.01045,
+        "sharpe": 1.624,
+        "sortino": 2.505,
+        "max_drawdown": -0.0031,
+        "calmar": 3.375,
+        "daily_win_rate": 0.1497,
+        "profit_factor": 1.874
+      },
+      "vol:Medium": {
+        "n_days": 103,
+        "net_return": -0.00087,
+        "cagr": -0.00212,
+        "sharpe": -0.357,
+        "sortino": -0.291,
+        "max_drawdown": -0.00431,
+        "calmar": -0.492,
+        "daily_win_rate": 0.1845,
+        "profit_factor": 0.904
+      }
+    }
+  },
+  "eval_history": [
+    {
+      "timesteps": 20000,
+      "val_sharpe": 1.181,
+      "val_net_return": 0.01133,
+      "val_max_drawdown": -0.00415,
+      "val_no_trade_rate": 0.059,
+      "val_action_dist": {
+        "0": 0.3137,
+        "1": 0.492,
+        "2": 0.1314,
+        "3": 0.0038,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.059
+      },
+      "val_score": 1.1789
+    },
+    {
+      "timesteps": 40000,
+      "val_sharpe": 0.208,
+      "val_net_return": 0.00091,
+      "val_max_drawdown": -0.00361,
+      "val_no_trade_rate": 0.1568,
+      "val_action_dist": {
+        "0": 0.3039,
+        "1": 0.5187,
+        "2": 0.003,
+        "3": 0.0177,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.1568
+      },
+      "val_score": 0.2062
+    },
+    {
+      "timesteps": 60000,
+      "val_sharpe": -0.251,
+      "val_net_return": -0.00157,
+      "val_max_drawdown": -0.00386,
+      "val_no_trade_rate": 0.0026,
+      "val_action_dist": {
+        "0": 0.2836,
+        "1": 0.3666,
+        "2": 0.0098,
+        "3": 0.3374,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0026
+      },
+      "val_score": -0.2529
+    }
+  ],
+  "elapsed_sec": 426.69,
+  "best_checkpoint_path": "artifacts\\meta_rl\\checkpoints\\abl_without_ml_quant_only\\seed_42\\best_val_model.zip"
+}

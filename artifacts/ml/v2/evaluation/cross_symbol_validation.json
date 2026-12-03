@@ -1,0 +1,379 @@
+{
+  "SP-01": {
+    "train_pool_test": {
+      "n": 57896,
+      "mae": 0.79142,
+      "rmse": 1.03705,
+      "pearson_ic": 0.0432,
+      "spearman_ic": 0.0316,
+      "directional_accuracy": 0.5411
+    },
+    "unseen_100_test": {
+      "n": 19298,
+      "mae": 0.80943,
+      "rmse": 1.1052,
+      "pearson_ic": 0.0461,
+      "spearman_ic": 0.0585,
+      "directional_accuracy": 0.5795
+    },
+    "eval_30_test": {
+      "n": 5790,
+      "mae": 0.76801,
+      "rmse": 1.02496,
+      "pearson_ic": 0.0465,
+      "spearman_ic": 0.0296,
+      "directional_accuracy": 0.5297
+    },
+    "unseen_100_clf": {
+      "n": 19298,
+      "pos_rate": 0.2313,
+      "roc_auc": 0.5368,
+      "pr_auc": 0.2503,
+      "brier_score": 0.18794,
+      "log_loss": 0.56432,
+      "ece": 0.10226,
+      "balanced_accuracy_05": 0.5004,
+      "macro_f1_05": 0.4355,
+      "reliability_bins": [
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 162,
+          "mean_pred": 0.1781,
+          "empirical_freq": 0.1049
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 3821,
+          "mean_pred": 0.2722,
+          "empirical_freq": 0.1942
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 14355,
+          "mean_pred": 0.3461,
+          "empirical_freq": 0.241
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 954,
+          "mean_pred": 0.4139,
+          "empirical_freq": 0.2537
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 6,
+          "mean_pred": 0.5067,
+          "empirical_freq": 0.6667
+        }
+      ]
+    }
+  },
+  "SP-02": {
+    "train_pool_test": {
+      "n": 57896,
+      "mae": 0.04481,
+      "rmse": 0.06351,
+      "pearson_ic": 0.036,
+      "spearman_ic": 0.0466,
+      "directional_accuracy": 0.51
+    },
+    "unseen_100_test": {
+      "n": 19298,
+      "mae": 0.05041,
+      "rmse": 0.07029,
+      "pearson_ic": 0.0432,
+      "spearman_ic": 0.0353,
+      "directional_accuracy": 0.5173
+    },
+    "eval_30_test": {
+      "n": 5790,
+      "mae": 0.03714,
+      "rmse": 0.05236,
+      "pearson_ic": 0.0412,
+      "spearman_ic": 0.0418,
+      "directional_accuracy": 0.5044
+    },
+    "unseen_100_clf": {
+      "n": 19298,
+      "pos_rate": 0.2553,
+      "roc_auc": 0.5439,
+      "pr_auc": 0.2889,
+      "brier_score": 0.19249,
+      "log_loss": 0.57313,
+      "ece": 0.05393,
+      "balanced_accuracy_05": 0.5,
+      "macro_f1_05": 0.4268,
+      "reliability_bins": [
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 674,
+          "mean_pred": 0.175,
+          "empirical_freq": 0.1558
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 7043,
+          "mean_pred": 0.2641,
+          "empirical_freq": 0.2319
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 11283,
+          "mean_pred": 0.3428,
+          "empirical_freq": 0.2728
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 298,
+          "mean_pred": 0.4084,
+          "empirical_freq": 0.3725
+        }
+      ]
+    }
+  },
+  "SP-03": {
+    "train_pool_test": {
+      "n": 57896,
+      "mae": 0.74998,
+      "rmse": 0.97063,
+      "pearson_ic": 0.06,
+      "spearman_ic": 0.0571,
+      "directional_accuracy": 0.5474
+    },
+    "unseen_100_test": {
+      "n": 19298,
+      "mae": 0.75039,
+      "rmse": 1.0047,
+      "pearson_ic": 0.0715,
+      "spearman_ic": 0.1031,
+      "directional_accuracy": 0.5861
+    },
+    "eval_30_test": {
+      "n": 5790,
+      "mae": 0.69876,
+      "rmse": 0.89762,
+      "pearson_ic": 0.061,
+      "spearman_ic": 0.053,
+      "directional_accuracy": 0.5311
+    },
+    "unseen_100_clf": {
+      "n": 19298,
+      "pos_rate": 0.22,
+      "roc_auc": 0.5162,
+      "pr_auc": 0.2296,
+      "brier_score": 0.19456,
+      "log_loss": 0.57965,
+      "ece": 0.1504,
+      "balanced_accuracy_05": 0.5,
+      "macro_f1_05": 0.4382,
+      "reliability_bins": [
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 4,
+          "mean_pred": 0.196,
+          "empirical_freq": 0.0
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 593,
+          "mean_pred": 0.2774,
+          "empirical_freq": 0.1518
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 15086,
+          "mean_pred": 0.3631,
+          "empirical_freq": 0.2178
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 3615,
+          "mean_pred": 0.4166,
+          "empirical_freq": 0.2409
+        }
+      ]
+    }
+  },
+  "SP-04": {
+    "train_pool_test": {
+      "n": 57896,
+      "mae": 0.06134,
+      "rmse": 0.08564,
+      "pearson_ic": 0.0368,
+      "spearman_ic": 0.0194,
+      "directional_accuracy": 0.5025
+    },
+    "unseen_100_test": {
+      "n": 19298,
+      "mae": 0.0691,
+      "rmse": 0.09597,
+      "pearson_ic": 0.0434,
+      "spearman_ic": 0.0415,
+      "directional_accuracy": 0.496
+    },
+    "eval_30_test": {
+      "n": 5790,
+      "mae": 0.05036,
+      "rmse": 0.06998,
+      "pearson_ic": 0.0062,
+      "spearman_ic": -0.0045,
+      "directional_accuracy": 0.4924
+    },
+    "unseen_100_clf": {
+      "n": 19298,
+      "pos_rate": 0.1647,
+      "roc_auc": 0.5506,
+      "pr_auc": 0.1856,
+      "brier_score": 0.14364,
+      "log_loss": 0.46373,
+      "ece": 0.07802,
+      "balanced_accuracy_05": 0.5,
+      "macro_f1_05": 0.4551,
+      "reliability_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 81,
+          "mean_pred": 0.0847,
+          "empirical_freq": 0.0247
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 3499,
+          "mean_pred": 0.1727,
+          "empirical_freq": 0.1237
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 13367,
+          "mean_pred": 0.2482,
+          "empirical_freq": 0.1699
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 2346,
+          "mean_pred": 0.3207,
+          "empirical_freq": 0.2003
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 5,
+          "mean_pred": 0.4099,
+          "empirical_freq": 0.6
+        }
+      ]
+    }
+  },
+  "SP-05": {
+    "train_pool_test": {
+      "n": 57896,
+      "mae": 0.03884,
+      "rmse": 0.05311,
+      "pearson_ic": 0.2216,
+      "spearman_ic": 0.2336,
+      "directional_accuracy": 1.0
+    },
+    "unseen_100_test": {
+      "n": 19298,
+      "mae": 0.04323,
+      "rmse": 0.05886,
+      "pearson_ic": 0.1932,
+      "spearman_ic": 0.1641,
+      "directional_accuracy": 1.0
+    },
+    "eval_30_test": {
+      "n": 5790,
+      "mae": 0.03217,
+      "rmse": 0.04352,
+      "pearson_ic": 0.3316,
+      "spearman_ic": 0.3108,
+      "directional_accuracy": 1.0
+    },
+    "unseen_100_clf": {
+      "n": 19298,
+      "pos_rate": 0.6323,
+      "roc_auc": 0.565,
+      "pr_auc": 0.6793,
+      "brier_score": 0.23688,
+      "log_loss": 0.66669,
+      "ece": 0.07457,
+      "balanced_accuracy_05": 0.5509,
+      "macro_f1_05": 0.5489,
+      "reliability_bins": [
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 2,
+          "mean_pred": 0.1974,
+          "empirical_freq": 1.0
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 349,
+          "mean_pred": 0.2699,
+          "empirical_freq": 0.404
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 1698,
+          "mean_pred": 0.3565,
+          "empirical_freq": 0.5065
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 3122,
+          "mean_pred": 0.4543,
+          "empirical_freq": 0.5798
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 5393,
+          "mean_pred": 0.5527,
+          "empirical_freq": 0.654
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 6060,
+          "mean_pred": 0.6483,
+          "empirical_freq": 0.6607
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 2521,
+          "mean_pred": 0.7358,
+          "empirical_freq": 0.6874
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 153,
+          "mean_pred": 0.8196,
+          "empirical_freq": 0.8235
+        }
+      ]
+    }
+  }
+}

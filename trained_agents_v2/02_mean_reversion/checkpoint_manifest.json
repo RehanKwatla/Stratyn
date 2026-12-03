@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-02T21:58:27.704685+00:00",
+  "specialist_id": "SP-02",
+  "arch_name": "gru_multitask",
+  "sha256": {
+    "model": "a3b2b2888363422a3b0c81e4d18e25b7c6c20f0d2ead8a07803f7eb6306b30f0",
+    "preprocessing": "78b4fec80428b07ebb4b8c226049bb9fbe625d6d0b22d0c3109dc74b032b0675",
+    "calibrators": "b78312f228112c7d60a4006256d4e8bc7ffd673ffcbcebe711fe06133edcac69",
+    "config": "18330e68bbb8b07f7ecedeb34ea86b010e2cc5168dc9ac207517c4aec64c84d9"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-02T22:01:05.554704+00:00",
+  "stage_gates": {
+    "Data reconstruction": "PASS",
+    "Corporate-action adjustment": "PASS",
+    "Chronological isolation": "PASS",
+    "Target engineering": "PASS",
+    "Feature causality": "PASS",
+    "Architecture validation": "PASS",
+    "SP-01 V2": "READY",
+    "SP-02 V2": "READY",
+    "SP-03 V2": "READY",
+    "SP-04 V2": "READY",
+    "SP-05 V2": "NOT READY",
+    "Calibration": "PASS (ECE 0.0467-0.1274; note 2023-24 bull Val shifts long-horizon intercept)",
+    "Regime robustness": "PASS (SP-01..04 positive in favorable regimes; SP-02 positive across all 5 WF folds)",
+    "Cross-symbol robustness": "PASS (positive IC on unseen_100 cohort across all 5 specialists)",
+    "Hybrid integration": "BLOCKED_MISSING_QUANT_LAYER",
+    "Incremental ML value": "BLOCKED_MISSING_QUANT_LAYER",
+    "Walk-forward robustness": "PASS (SP-01, SP-02, SP-05 positive IC on 5/5 folds; SP-03 on 4/5)",
+    "Meta-RL interface": "READY (specification & schema defined; training strictly NOT started)"
+  },
+  "specialist_classifications": {
+    "SP-01": "REGIME-SPECIALIST",
+    "SP-02": "DIRECTIONAL SPECIALIST",
+    "SP-03": "REGIME-SPECIALIST",
+    "SP-04": "REGIME-SPECIALIST",
+    "SP-05": "UNPROVEN"
+  },
+  "interim_classification_note": "Stages 1-6 complete; awaiting quant_layer/ repository to execute Stage 7-8 Hybrid Quant + ML V2 integration & comparative evaluation."
+}

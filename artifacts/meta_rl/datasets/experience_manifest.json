@@ -1,0 +1,288 @@
+{
+  "timestamp_utc": "2026-12-03T06:49:36.470709+00:00",
+  "dataset_path": "data\\meta_rl\\hybrid_experience_eval30.parquet",
+  "sha256": "11e980c890f027ada0490a3139e1ce1b008a087d015fd8d67871053e25fce7a1",
+  "rows": 65120,
+  "symbols": 30,
+  "quant_experts_status": "FULL_HYBRID_AUTHENTIC (QP-01..QP-04 authentic quant_layer causal)",
+  "ml_v2_hashes": {
+    "SP-01": "5e8efdf2e46d1a234968509d5186fc2a1dd95f97f6fe83d684c7edff90007b23",
+    "SP-02": "a3b2b2888363422a3b0c81e4d18e25b7c6c20f0d2ead8a07803f7eb6306b30f0",
+    "SP-03": "5e064a1598e1422590357de33fd44e849c76924a16a177212ed1f94bc5e084ac",
+    "SP-04": "5d281a0cea8203694a454b04c83aeac8cf0864ec040597c7416e789d26bc6adb"
+  },
+  "sp05_hash": "ae5670a16c0e0acaf2f806a01f9d04f21a8178135b5d24da81510331858a4b41",
+  "meta_splits": {
+    "train": [
+      "2018-02-15",
+      "2022-12-30"
+    ],
+    "val": [
+      "2023-01-16",
+      "2024-09-30"
+    ],
+    "test": [
+      "2024-10-15",
+      "2025-10-06"
+    ],
+    "final_holdout": [
+      "2025-10-21",
+      "2026-10-23"
+    ]
+  },
+  "split_counts": {
+    "train": 36150,
+    "val": 12570,
+    "final_holdout": 7310,
+    "test": 7290,
+    "excluded_embargo": 1800
+  },
+  "oof_provenance": {
+    "SP-01": [
+      {
+        "fold": "oof_2018",
+        "train_end": "2017-12-15",
+        "pred_window": "2018-01-01..2018-12-31",
+        "rows": 7380
+      },
+      {
+        "fold": "oof_2019",
+        "train_end": "2018-12-14",
+        "pred_window": "2019-01-01..2019-12-31",
+        "rows": 7290
+      },
+      {
+        "fold": "oof_2020",
+        "train_end": "2019-12-16",
+        "pred_window": "2020-01-01..2020-12-31",
+        "rows": 7530
+      },
+      {
+        "fold": "oof_2021",
+        "train_end": "2020-12-15",
+        "pred_window": "2021-01-01..2021-12-31",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2022",
+        "train_end": "2021-12-15",
+        "pred_window": "2022-01-01..2022-12-30",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2023",
+        "train_end": "2022-12-15",
+        "pred_window": "2023-01-02..2023-12-29",
+        "rows": 7350
+      },
+      {
+        "fold": "oof_2024",
+        "train_end": "2023-12-15",
+        "pred_window": "2024-01-01..2024-09-30",
+        "rows": 5520
+      },
+      {
+        "fold": "frozen_v2_post_cal",
+        "pred_window": "2024-10-15..2026-10-23",
+        "rows": 14900
+      }
+    ],
+    "SP-02": [
+      {
+        "fold": "oof_2018",
+        "train_end": "2017-12-15",
+        "pred_window": "2018-01-01..2018-12-31",
+        "rows": 7380
+      },
+      {
+        "fold": "oof_2019",
+        "train_end": "2018-12-14",
+        "pred_window": "2019-01-01..2019-12-31",
+        "rows": 7290
+      },
+      {
+        "fold": "oof_2020",
+        "train_end": "2019-12-16",
+        "pred_window": "2020-01-01..2020-12-31",
+        "rows": 7530
+      },
+      {
+        "fold": "oof_2021",
+        "train_end": "2020-12-15",
+        "pred_window": "2021-01-01..2021-12-31",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2022",
+        "train_end": "2021-12-15",
+        "pred_window": "2022-01-01..2022-12-30",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2023",
+        "train_end": "2022-12-15",
+        "pred_window": "2023-01-02..2023-12-29",
+        "rows": 7350
+      },
+      {
+        "fold": "oof_2024",
+        "train_end": "2023-12-15",
+        "pred_window": "2024-01-01..2024-09-30",
+        "rows": 5520
+      },
+      {
+        "fold": "frozen_v2_post_cal",
+        "pred_window": "2024-10-15..2026-10-23",
+        "rows": 14900
+      }
+    ],
+    "SP-03": [
+      {
+        "fold": "oof_2018",
+        "train_end": "2017-12-15",
+        "pred_window": "2018-01-01..2018-12-31",
+        "rows": 7380
+      },
+      {
+        "fold": "oof_2019",
+        "train_end": "2018-12-14",
+        "pred_window": "2019-01-01..2019-12-31",
+        "rows": 7290
+      },
+      {
+        "fold": "oof_2020",
+        "train_end": "2019-12-16",
+        "pred_window": "2020-01-01..2020-12-31",
+        "rows": 7530
+      },
+      {
+        "fold": "oof_2021",
+        "train_end": "2020-12-15",
+        "pred_window": "2021-01-01..2021-12-31",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2022",
+        "train_end": "2021-12-15",
+        "pred_window": "2022-01-01..2022-12-30",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2023",
+        "train_end": "2022-12-15",
+        "pred_window": "2023-01-02..2023-12-29",
+        "rows": 7350
+      },
+      {
+        "fold": "oof_2024",
+        "train_end": "2023-12-15",
+        "pred_window": "2024-01-01..2024-09-30",
+        "rows": 5520
+      },
+      {
+        "fold": "frozen_v2_post_cal",
+        "pred_window": "2024-10-15..2026-10-23",
+        "rows": 14900
+      }
+    ],
+    "SP-04": [
+      {
+        "fold": "oof_2018",
+        "train_end": "2017-12-15",
+        "pred_window": "2018-01-01..2018-12-31",
+        "rows": 7380
+      },
+      {
+        "fold": "oof_2019",
+        "train_end": "2018-12-14",
+        "pred_window": "2019-01-01..2019-12-31",
+        "rows": 7290
+      },
+      {
+        "fold": "oof_2020",
+        "train_end": "2019-12-16",
+        "pred_window": "2020-01-01..2020-12-31",
+        "rows": 7530
+      },
+      {
+        "fold": "oof_2021",
+        "train_end": "2020-12-15",
+        "pred_window": "2021-01-01..2021-12-31",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2022",
+        "train_end": "2021-12-15",
+        "pred_window": "2022-01-01..2022-12-30",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2023",
+        "train_end": "2022-12-15",
+        "pred_window": "2023-01-02..2023-12-29",
+        "rows": 7350
+      },
+      {
+        "fold": "oof_2024",
+        "train_end": "2023-12-15",
+        "pred_window": "2024-01-01..2024-09-30",
+        "rows": 5520
+      },
+      {
+        "fold": "frozen_v2_post_cal",
+        "pred_window": "2024-10-15..2026-10-23",
+        "rows": 14900
+      }
+    ],
+    "SP-05": [
+      {
+        "fold": "oof_2018",
+        "train_end": "2017-12-15",
+        "pred_window": "2018-01-01..2018-12-31",
+        "rows": 7380
+      },
+      {
+        "fold": "oof_2019",
+        "train_end": "2018-12-14",
+        "pred_window": "2019-01-01..2019-12-31",
+        "rows": 7290
+      },
+      {
+        "fold": "oof_2020",
+        "train_end": "2019-12-16",
+        "pred_window": "2020-01-01..2020-12-31",
+        "rows": 7530
+      },
+      {
+        "fold": "oof_2021",
+        "train_end": "2020-12-15",
+        "pred_window": "2021-01-01..2021-12-31",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2022",
+        "train_end": "2021-12-15",
+        "pred_window": "2022-01-01..2022-12-30",
+        "rows": 7440
+      },
+      {
+        "fold": "oof_2023",
+        "train_end": "2022-12-15",
+        "pred_window": "2023-01-02..2023-12-29",
+        "rows": 7350
+      },
+      {
+        "fold": "oof_2024",
+        "train_end": "2023-12-15",
+        "pred_window": "2024-01-01..2024-09-30",
+        "rows": 5520
+      },
+      {
+        "fold": "frozen_v2_post_cal",
+        "pred_window": "2024-10-15..2026-10-23",
+        "rows": 14900
+      }
+    ]
+  },
+  "build_seconds": 535.85
+}

@@ -1,0 +1,64 @@
+{
+  "full_hybrid_ppo_seed42": {
+    "val_sharpe": 2.024,
+    "val_net_return": 0.11715,
+    "val_max_drawdown": -0.02269,
+    "val_no_trade_rate": 0.0005
+  },
+  "abl_without_sp05": {
+    "val_sharpe": 2.318,
+    "val_net_return": 0.12516,
+    "val_max_drawdown": -0.01693,
+    "val_no_trade_rate": 0.3139,
+    "val_score": 2.309535
+  },
+  "abl_without_regime": {
+    "val_sharpe": 1.782,
+    "val_net_return": 0.08806,
+    "val_max_drawdown": -0.01506,
+    "val_no_trade_rate": 0.1478,
+    "val_score": 1.77447
+  },
+  "abl_without_portfolio": {
+    "val_sharpe": 2.006,
+    "val_net_return": 0.10211,
+    "val_max_drawdown": -0.01456,
+    "val_no_trade_rate": 0.0019,
+    "val_score": 1.9987199999999998
+  },
+  "abl_without_confidence_unc": {
+    "val_sharpe": 2.127,
+    "val_net_return": 0.05637,
+    "val_max_drawdown": -0.01003,
+    "val_no_trade_rate": 0.0858,
+    "val_score": 2.1219849999999996
+  },
+  "abl_no_trade_disabled": {
+    "val_sharpe": 1.649,
+    "val_net_return": 0.03052,
+    "val_max_drawdown": -0.00595,
+    "val_no_trade_rate": 0.0,
+    "val_score": 1.646025
+  },
+  "abl_reward_return_only": {
+    "val_sharpe": 2.333,
+    "val_net_return": 0.15321,
+    "val_max_drawdown": -0.01923,
+    "val_no_trade_rate": 0.1762,
+    "val_score": 2.323385
+  },
+  "abl_without_quant_ml_only": {
+    "val_sharpe": 2.608,
+    "val_net_return": 0.19445,
+    "val_max_drawdown": -0.02398,
+    "val_no_trade_rate": 0.3026,
+    "val_score": 2.59601
+  },
+  "abl_without_ml_quant_only": {
+    "val_sharpe": 1.181,
+    "val_net_return": 0.01133,
+    "val_max_drawdown": -0.00415,
+    "val_no_trade_rate": 0.059,
+    "val_score": 1.178925
+  }
+}

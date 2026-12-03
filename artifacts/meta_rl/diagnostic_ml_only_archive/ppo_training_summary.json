@@ -1,0 +1,816 @@
+{
+  "timestamp_utc": "2026-12-02T23:49:46.982974+00:00",
+  "selected_hyperparams": {
+    "name": "hp_reg_ent06",
+    "lr": 0.00015,
+    "ent_coef": 0.06,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "hyperparam_search_val": {
+    "hp_base_ent03": {
+      "best_val_score": 2.2257849999999997,
+      "val_sharpe": 2.235
+    },
+    "hp_reg_ent06": {
+      "best_val_score": 2.59601,
+      "val_sharpe": 2.608
+    }
+  },
+  "multiseed_runs": {
+    "42": {
+      "run_name": "main_ppo",
+      "seed": 42,
+      "total_timesteps": 120000,
+      "hyperparameters": {
+        "lr": 0.00015,
+        "ent_coef": 0.06,
+        "n_steps": 1024,
+        "batch_size": 256,
+        "n_epochs": 8,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "ablation_flags": null,
+      "disable_no_trade": false,
+      "reward_config": {
+        "w_return": 100.0,
+        "w_dd": 50.0,
+        "w_turnover": 0.0,
+        "w_risk_reject": 0.05,
+        "clip_reward": 15.0
+      },
+      "best_val_score": 2.59601,
+      "val_metrics_best_ckpt": {
+        "n_days": 417,
+        "net_return": 0.19445,
+        "cagr": 0.11335,
+        "sharpe": 2.608,
+        "sortino": 2.197,
+        "max_drawdown": -0.02398,
+        "calmar": 4.727,
+        "daily_win_rate": 0.6139,
+        "profit_factor": 1.595,
+        "avg_daily_turnover": 0.03667,
+        "avg_exposure": 0.2476,
+        "total_trades": 1304,
+        "total_cost_paid": 72346.33,
+        "action_distribution": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.2323,
+          "5": 0.0002,
+          "6": 0.1122,
+          "7": 0.3527,
+          "8": 0.3026
+        },
+        "no_trade_rate": 0.3026,
+        "risk_actions": {
+          "APPROVED": 8968,
+          "FORCED_EXIT": 109,
+          "REJECTED": 2287,
+          "HOLD_CASH": 1146
+        },
+        "bootstrap": {
+          "n_days": 417,
+          "sharpe_ci_95_low": 1.27,
+          "sharpe_ci_95_high": 4.162,
+          "p_sharpe_gt_0": 1.0
+        },
+        "by_regime": {
+          "mkt:Bearish": {
+            "n_days": 26,
+            "net_return": -0.00207,
+            "cagr": -0.01993,
+            "sharpe": -1.584,
+            "sortino": -0.896,
+            "max_drawdown": -0.00526,
+            "calmar": -3.789,
+            "daily_win_rate": 0.3846,
+            "profit_factor": 0.667
+          },
+          "mkt:Bullish": {
+            "n_days": 181,
+            "net_return": 0.07434,
+            "cagr": 0.10498,
+            "sharpe": 2.077,
+            "sortino": 1.534,
+            "max_drawdown": -0.04219,
+            "calmar": 2.488,
+            "daily_win_rate": 0.6796,
+            "profit_factor": 1.466
+          },
+          "mkt:Sideways": {
+            "n_days": 88,
+            "net_return": 0.03167,
+            "cagr": 0.09339,
+            "sharpe": 2.635,
+            "sortino": 2.97,
+            "max_drawdown": -0.01074,
+            "calmar": 8.692,
+            "daily_win_rate": 0.5455,
+            "profit_factor": 1.534
+          },
+          "mkt:Transition": {
+            "n_days": 122,
+            "net_return": 0.07991,
+            "cagr": 0.1721,
+            "sharpe": 4.105,
+            "sortino": 3.957,
+            "max_drawdown": -0.01455,
+            "calmar": 11.825,
+            "daily_win_rate": 0.6148,
+            "profit_factor": 1.96
+          },
+          "vol:High": {
+            "n_days": 127,
+            "net_return": 0.10728,
+            "cagr": 0.2241,
+            "sharpe": 4.858,
+            "sortino": 4.32,
+            "max_drawdown": -0.01685,
+            "calmar": 13.298,
+            "daily_win_rate": 0.6772,
+            "profit_factor": 2.42
+          },
+          "vol:Low": {
+            "n_days": 187,
+            "net_return": 0.09739,
+            "cagr": 0.13342,
+            "sharpe": 3.443,
+            "sortino": 3.141,
+            "max_drawdown": -0.01765,
+            "calmar": 7.56,
+            "daily_win_rate": 0.6364,
+            "profit_factor": 1.793
+          },
+          "vol:Medium": {
+            "n_days": 103,
+            "net_return": -0.01701,
+            "cagr": -0.0411,
+            "sharpe": -0.853,
+            "sortino": -0.648,
+            "max_drawdown": -0.03927,
+            "calmar": -1.047,
+            "daily_win_rate": 0.4951,
+            "profit_factor": 0.85
+          }
+        }
+      },
+      "eval_history": [
+        {
+          "timesteps": 20000,
+          "val_sharpe": 2.608,
+          "val_net_return": 0.19445,
+          "val_max_drawdown": -0.02398,
+          "val_no_trade_rate": 0.3026,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.2323,
+            "5": 0.0002,
+            "6": 0.1122,
+            "7": 0.3527,
+            "8": 0.3026
+          },
+          "val_score": 2.596
+        },
+        {
+          "timesteps": 40000,
+          "val_sharpe": 1.569,
+          "val_net_return": 0.08385,
+          "val_max_drawdown": -0.02226,
+          "val_no_trade_rate": 0.1743,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0297,
+            "5": 0.3731,
+            "6": 0.0433,
+            "7": 0.3795,
+            "8": 0.1743
+          },
+          "val_score": 1.5579
+        },
+        {
+          "timesteps": 60000,
+          "val_sharpe": 2.418,
+          "val_net_return": 0.13418,
+          "val_max_drawdown": -0.01928,
+          "val_no_trade_rate": 0.0699,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.8304,
+            "6": 0.0,
+            "7": 0.0998,
+            "8": 0.0699
+          },
+          "val_score": 2.4084
+        },
+        {
+          "timesteps": 80000,
+          "val_sharpe": 1.675,
+          "val_net_return": 0.08143,
+          "val_max_drawdown": -0.01735,
+          "val_no_trade_rate": 0.2941,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.6593,
+            "5": 0.0351,
+            "6": 0.0032,
+            "7": 0.0083,
+            "8": 0.2941
+          },
+          "val_score": 1.6663
+        },
+        {
+          "timesteps": 100000,
+          "val_sharpe": 1.537,
+          "val_net_return": 0.07748,
+          "val_max_drawdown": -0.02066,
+          "val_no_trade_rate": 0.062,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.8236,
+            "5": 0.0205,
+            "6": 0.0876,
+            "7": 0.0063,
+            "8": 0.062
+          },
+          "val_score": 1.5267
+        },
+        {
+          "timesteps": 120000,
+          "val_sharpe": 0.251,
+          "val_net_return": 0.00204,
+          "val_max_drawdown": -0.00733,
+          "val_no_trade_rate": 0.9882,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0012,
+            "6": 0.0008,
+            "7": 0.0098,
+            "8": 0.9882
+          },
+          "val_score": 0.2473
+        }
+      ],
+      "elapsed_sec": 533.6,
+      "best_checkpoint_path": "artifacts\\meta_rl\\checkpoints\\main_ppo\\seed_42\\best_val_model.zip"
+    },
+    "123": {
+      "run_name": "main_ppo",
+      "seed": 123,
+      "total_timesteps": 120000,
+      "hyperparameters": {
+        "lr": 0.00015,
+        "ent_coef": 0.06,
+        "n_steps": 1024,
+        "batch_size": 256,
+        "n_epochs": 8,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "ablation_flags": null,
+      "disable_no_trade": false,
+      "reward_config": {
+        "w_return": 100.0,
+        "w_dd": 50.0,
+        "w_turnover": 0.0,
+        "w_risk_reject": 0.05,
+        "clip_reward": 15.0
+      },
+      "best_val_score": 2.6538,
+      "val_metrics_best_ckpt": {
+        "n_days": 417,
+        "net_return": 0.10679,
+        "cagr": 0.06323,
+        "sharpe": 2.661,
+        "sortino": 2.577,
+        "max_drawdown": -0.0144,
+        "calmar": 4.39,
+        "daily_win_rate": 0.5779,
+        "profit_factor": 1.706,
+        "avg_daily_turnover": 0.01584,
+        "avg_exposure": 0.1142,
+        "total_trades": 574,
+        "total_cost_paid": 30716.2,
+        "action_distribution": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0573,
+          "5": 0.0004,
+          "6": 0.1874,
+          "7": 0.0197,
+          "8": 0.7352
+        },
+        "no_trade_rate": 0.7352,
+        "risk_actions": {
+          "REJECTED": 1658,
+          "HOLD_CASH": 6628,
+          "APPROVED": 4178,
+          "FORCED_EXIT": 46
+        },
+        "bootstrap": {
+          "n_days": 417,
+          "sharpe_ci_95_low": 1.097,
+          "sharpe_ci_95_high": 4.435,
+          "p_sharpe_gt_0": 1.0
+        },
+        "by_regime": {
+          "mkt:Bearish": {
+            "n_days": 26,
+            "net_return": -0.00096,
+            "cagr": -0.00922,
+            "sharpe": -1.469,
+            "sortino": -0.83,
+            "max_drawdown": -0.0022,
+            "calmar": -4.195,
+            "daily_win_rate": 0.2308,
+            "profit_factor": 0.63
+          },
+          "mkt:Bullish": {
+            "n_days": 181,
+            "net_return": 0.03016,
+            "cagr": 0.04223,
+            "sharpe": 1.65,
+            "sortino": 1.396,
+            "max_drawdown": -0.01996,
+            "calmar": 2.116,
+            "daily_win_rate": 0.6077,
+            "profit_factor": 1.396
+          },
+          "mkt:Sideways": {
+            "n_days": 88,
+            "net_return": 0.04093,
+            "cagr": 0.12174,
+            "sharpe": 5.238,
+            "sortino": 7.71,
+            "max_drawdown": -0.00555,
+            "calmar": 21.929,
+            "daily_win_rate": 0.6023,
+            "profit_factor": 2.661
+          },
+          "mkt:Transition": {
+            "n_days": 122,
+            "net_return": 0.03313,
+            "cagr": 0.06963,
+            "sharpe": 2.96,
+            "sortino": 3.357,
+            "max_drawdown": -0.00714,
+            "calmar": 9.752,
+            "daily_win_rate": 0.5902,
+            "profit_factor": 1.779
+          },
+          "vol:High": {
+            "n_days": 127,
+            "net_return": 0.09712,
+            "cagr": 0.20191,
+            "sharpe": 5.954,
+            "sortino": 6.191,
+            "max_drawdown": -0.00941,
+            "calmar": 21.453,
+            "daily_win_rate": 0.6457,
+            "profit_factor": 2.84
+          },
+          "vol:Low": {
+            "n_days": 187,
+            "net_return": 0.01474,
+            "cagr": 0.01992,
+            "sharpe": 1.464,
+            "sortino": 1.341,
+            "max_drawdown": -0.00777,
+            "calmar": 2.562,
+            "daily_win_rate": 0.5936,
+            "profit_factor": 1.34
+          },
+          "vol:Medium": {
+            "n_days": 103,
+            "net_return": -0.00584,
+            "cagr": -0.01424,
+            "sharpe": -0.597,
+            "sortino": -0.471,
+            "max_drawdown": -0.02109,
+            "calmar": -0.675,
+            "daily_win_rate": 0.466,
+            "profit_factor": 0.886
+          }
+        }
+      },
+      "eval_history": [
+        {
+          "timesteps": 20000,
+          "val_sharpe": 2.415,
+          "val_net_return": 0.07719,
+          "val_max_drawdown": -0.01359,
+          "val_no_trade_rate": 0.9302,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0002,
+            "5": 0.0242,
+            "6": 0.0357,
+            "7": 0.0097,
+            "8": 0.9302
+          },
+          "val_score": 2.4082
+        },
+        {
+          "timesteps": 40000,
+          "val_sharpe": 2.359,
+          "val_net_return": 0.12177,
+          "val_max_drawdown": -0.01823,
+          "val_no_trade_rate": 0.2846,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.7154,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.2846
+          },
+          "val_score": 2.3499
+        },
+        {
+          "timesteps": 60000,
+          "val_sharpe": 2.378,
+          "val_net_return": 0.12796,
+          "val_max_drawdown": -0.01877,
+          "val_no_trade_rate": 0.0488,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0102,
+            "5": 0.9067,
+            "6": 0.0231,
+            "7": 0.0111,
+            "8": 0.0488
+          },
+          "val_score": 2.3686
+        },
+        {
+          "timesteps": 80000,
+          "val_sharpe": 1.27,
+          "val_net_return": 0.02536,
+          "val_max_drawdown": -0.01215,
+          "val_no_trade_rate": 0.9659,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0189,
+            "5": 0.0058,
+            "6": 0.0,
+            "7": 0.0094,
+            "8": 0.9659
+          },
+          "val_score": 1.2639
+        },
+        {
+          "timesteps": 100000,
+          "val_sharpe": 2.153,
+          "val_net_return": 0.09054,
+          "val_max_drawdown": -0.0126,
+          "val_no_trade_rate": 0.2959,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.2839,
+            "5": 0.0189,
+            "6": 0.4012,
+            "7": 0.0001,
+            "8": 0.2959
+          },
+          "val_score": 2.1467
+        },
+        {
+          "timesteps": 120000,
+          "val_sharpe": 2.661,
+          "val_net_return": 0.10679,
+          "val_max_drawdown": -0.0144,
+          "val_no_trade_rate": 0.7352,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0573,
+            "5": 0.0004,
+            "6": 0.1874,
+            "7": 0.0197,
+            "8": 0.7352
+          },
+          "val_score": 2.6538
+        }
+      ],
+      "elapsed_sec": 551.89,
+      "best_checkpoint_path": "artifacts\\meta_rl\\checkpoints\\main_ppo\\seed_123\\best_val_model.zip"
+    },
+    "777": {
+      "run_name": "main_ppo",
+      "seed": 777,
+      "total_timesteps": 120000,
+      "hyperparameters": {
+        "lr": 0.00015,
+        "ent_coef": 0.06,
+        "n_steps": 1024,
+        "batch_size": 256,
+        "n_epochs": 8,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "ablation_flags": null,
+      "disable_no_trade": false,
+      "reward_config": {
+        "w_return": 100.0,
+        "w_dd": 50.0,
+        "w_turnover": 0.0,
+        "w_risk_reject": 0.05,
+        "clip_reward": 15.0
+      },
+      "best_val_score": 2.496865,
+      "val_metrics_best_ckpt": {
+        "n_days": 417,
+        "net_return": 0.15716,
+        "cagr": 0.09222,
+        "sharpe": 2.507,
+        "sortino": 2.276,
+        "max_drawdown": -0.02027,
+        "calmar": 4.55,
+        "daily_win_rate": 0.5995,
+        "profit_factor": 1.577,
+        "avg_daily_turnover": 0.01983,
+        "avg_exposure": 0.2149,
+        "total_trades": 725,
+        "total_cost_paid": 40399.66,
+        "action_distribution": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.6159,
+          "6": 0.1431,
+          "7": 0.2397,
+          "8": 0.0013
+        },
+        "no_trade_rate": 0.0013,
+        "risk_actions": {
+          "HOLD_CASH": 2729,
+          "REJECTED": 1847,
+          "APPROVED": 7775,
+          "FORCED_EXIT": 159
+        },
+        "bootstrap": {
+          "n_days": 417,
+          "sharpe_ci_95_low": 1.234,
+          "sharpe_ci_95_high": 3.995,
+          "p_sharpe_gt_0": 1.0
+        },
+        "by_regime": {
+          "mkt:Bearish": {
+            "n_days": 26,
+            "net_return": 0.00133,
+            "cagr": 0.01292,
+            "sharpe": 0.981,
+            "sortino": 0.695,
+            "max_drawdown": -0.00434,
+            "calmar": 2.977,
+            "daily_win_rate": 0.6923,
+            "profit_factor": 1.175
+          },
+          "mkt:Bullish": {
+            "n_days": 181,
+            "net_return": 0.05243,
+            "cagr": 0.07374,
+            "sharpe": 1.782,
+            "sortino": 1.521,
+            "max_drawdown": -0.03784,
+            "calmar": 1.949,
+            "daily_win_rate": 0.5912,
+            "profit_factor": 1.393
+          },
+          "mkt:Sideways": {
+            "n_days": 88,
+            "net_return": 0.0324,
+            "cagr": 0.09561,
+            "sharpe": 3.321,
+            "sortino": 3.797,
+            "max_drawdown": -0.00995,
+            "calmar": 9.606,
+            "daily_win_rate": 0.5568,
+            "profit_factor": 1.753
+          },
+          "mkt:Transition": {
+            "n_days": 122,
+            "net_return": 0.06359,
+            "cagr": 0.13581,
+            "sharpe": 3.556,
+            "sortino": 3.451,
+            "max_drawdown": -0.01341,
+            "calmar": 10.127,
+            "daily_win_rate": 0.623,
+            "profit_factor": 1.845
+          },
+          "vol:High": {
+            "n_days": 127,
+            "net_return": 0.12221,
+            "cagr": 0.25706,
+            "sharpe": 5.861,
+            "sortino": 5.79,
+            "max_drawdown": -0.01185,
+            "calmar": 21.69,
+            "daily_win_rate": 0.685,
+            "profit_factor": 2.863
+          },
+          "vol:Low": {
+            "n_days": 187,
+            "net_return": 0.05773,
+            "cagr": 0.07857,
+            "sharpe": 2.761,
+            "sortino": 2.804,
+            "max_drawdown": -0.01333,
+            "calmar": 5.895,
+            "daily_win_rate": 0.5668,
+            "profit_factor": 1.615
+          },
+          "vol:Medium": {
+            "n_days": 103,
+            "net_return": -0.02513,
+            "cagr": -0.06038,
+            "sharpe": -1.51,
+            "sortino": -1.147,
+            "max_drawdown": -0.04035,
+            "calmar": -1.496,
+            "daily_win_rate": 0.5534,
+            "profit_factor": 0.751
+          }
+        }
+      },
+      "eval_history": [
+        {
+          "timesteps": 20000,
+          "val_sharpe": 2.507,
+          "val_net_return": 0.15716,
+          "val_max_drawdown": -0.02027,
+          "val_no_trade_rate": 0.0013,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.6159,
+            "6": 0.1431,
+            "7": 0.2397,
+            "8": 0.0013
+          },
+          "val_score": 2.4969
+        },
+        {
+          "timesteps": 40000,
+          "val_sharpe": 2.393,
+          "val_net_return": 0.127,
+          "val_max_drawdown": -0.01768,
+          "val_no_trade_rate": 0.4755,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0011,
+            "5": 0.4225,
+            "6": 0.0062,
+            "7": 0.0947,
+            "8": 0.4755
+          },
+          "val_score": 2.3842
+        },
+        {
+          "timesteps": 60000,
+          "val_sharpe": 1.948,
+          "val_net_return": 0.08743,
+          "val_max_drawdown": -0.01804,
+          "val_no_trade_rate": 0.6514,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0161,
+            "5": 0.2737,
+            "6": 0.001,
+            "7": 0.0578,
+            "8": 0.6514
+          },
+          "val_score": 1.939
+        },
+        {
+          "timesteps": 80000,
+          "val_sharpe": 1.734,
+          "val_net_return": 0.08986,
+          "val_max_drawdown": -0.01903,
+          "val_no_trade_rate": 0.1376,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.356,
+            "5": 0.1198,
+            "6": 0.0,
+            "7": 0.3867,
+            "8": 0.1376
+          },
+          "val_score": 1.7245
+        },
+        {
+          "timesteps": 100000,
+          "val_sharpe": 2.165,
+          "val_net_return": 0.10518,
+          "val_max_drawdown": -0.01537,
+          "val_no_trade_rate": 0.3629,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.444,
+            "5": 0.0762,
+            "6": 0.0166,
+            "7": 0.1002,
+            "8": 0.3629
+          },
+          "val_score": 2.1573
+        },
+        {
+          "timesteps": 120000,
+          "val_sharpe": 1.593,
+          "val_net_return": 0.07948,
+          "val_max_drawdown": -0.02059,
+          "val_no_trade_rate": 0.0057,
+          "val_action_dist": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.7784,
+            "5": 0.0651,
+            "6": 0.001,
+            "7": 0.1498,
+            "8": 0.0057
+          },
+          "val_score": 1.5827
+        }
+      ],
+      "elapsed_sec": 558.84,
+      "best_checkpoint_path": "artifacts\\meta_rl\\checkpoints\\main_ppo\\seed_777\\best_val_model.zip"
+    }
+  }
+}

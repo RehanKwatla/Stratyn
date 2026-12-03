@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-02T21:58:51.109353+00:00",
+  "specialist_id": "SP-03",
+  "arch_name": "linear_baseline",
+  "sha256": {
+    "model": "5e064a1598e1422590357de33fd44e849c76924a16a177212ed1f94bc5e084ac",
+    "preprocessing": "76c9896d089172529e168c19928009be4e26b9692a2c8000f0a877c453a133e0",
+    "calibrators": "0754a17637a5277f20f2b9663ddeb88eec63a5f0540c8d32a294734990f368a8",
+    "config": "fbab772d04b1644407672fc8c309cf7ee6d6db4243dac4059b5a009cd41576f5"
+  }
+}

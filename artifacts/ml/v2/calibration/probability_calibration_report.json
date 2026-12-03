@@ -1,0 +1,4828 @@
+{
+  "SP-01": {
+    "val": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.23072,
+        "sp01_target_cont_short": 0.19445,
+        "sp01_target_exhaustion": 0.20083
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.22908,
+        "sp01_target_cont_short": 0.19135,
+        "sp01_target_exhaustion": 0.20083
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.04356,
+        "sp01_target_cont_short": 0.05758,
+        "sp01_target_exhaustion": 0.0156
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.00928,
+        "sp01_target_cont_short": 0.00874,
+        "sp01_target_exhaustion": 0.01302
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 10,
+            "mean_pred": 0.0832,
+            "empirical_freq": 0.1
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 558,
+            "mean_pred": 0.1717,
+            "empirical_freq": 0.1595
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 8545,
+            "mean_pred": 0.2705,
+            "empirical_freq": 0.247
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 80455,
+            "mean_pred": 0.3581,
+            "empirical_freq": 0.3608
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 21043,
+            "mean_pred": 0.4212,
+            "empirical_freq": 0.4497
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 25,
+            "mean_pred": 0.5266,
+            "empirical_freq": 0.36
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 3,
+            "mean_pred": 0.6326,
+            "empirical_freq": 0.0
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 117,
+            "mean_pred": 0.0848,
+            "empirical_freq": 0.188
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 9139,
+            "mean_pred": 0.1758,
+            "empirical_freq": 0.2022
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 78820,
+            "mean_pred": 0.2561,
+            "empirical_freq": 0.2541
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 22459,
+            "mean_pred": 0.3217,
+            "empirical_freq": 0.2977
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 101,
+            "mean_pred": 0.4222,
+            "empirical_freq": 0.2475
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 3,
+            "mean_pred": 0.5237,
+            "empirical_freq": 0.0
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 107,
+            "mean_pred": 0.0975,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4153,
+            "mean_pred": 0.1863,
+            "empirical_freq": 0.1124
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 67638,
+            "mean_pred": 0.2527,
+            "empirical_freq": 0.2547
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 30939,
+            "mean_pred": 0.3379,
+            "empirical_freq": 0.3615
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 5921,
+            "mean_pred": 0.4356,
+            "empirical_freq": 0.4298
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1398,
+            "mean_pred": 0.5413,
+            "empirical_freq": 0.4242
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 371,
+            "mean_pred": 0.6372,
+            "empirical_freq": 0.5121
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 103,
+            "mean_pred": 0.7287,
+            "empirical_freq": 0.5534
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 9,
+            "mean_pred": 0.83,
+            "empirical_freq": 0.7778
+          }
+        ]
+      }
+    },
+    "test": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.20207,
+        "sp01_target_cont_short": 0.22219,
+        "sp01_target_exhaustion": 0.20646
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.20646,
+        "sp01_target_cont_short": 0.22707,
+        "sp01_target_exhaustion": 0.20645
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.04464,
+        "sp01_target_cont_short": 0.01837,
+        "sp01_target_exhaustion": 0.00991
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.08165,
+        "sp01_target_cont_short": 0.07047,
+        "sp01_target_exhaustion": 0.01164
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3,
+            "mean_pred": 0.0748,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 172,
+            "mean_pred": 0.175,
+            "empirical_freq": 0.2035
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4765,
+            "mean_pred": 0.275,
+            "empirical_freq": 0.2567
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 44851,
+            "mean_pred": 0.3554,
+            "empirical_freq": 0.2725
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 8088,
+            "mean_pred": 0.4182,
+            "empirical_freq": 0.3055
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 17,
+            "mean_pred": 0.5206,
+            "empirical_freq": 0.2941
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 135,
+            "mean_pred": 0.0772,
+            "empirical_freq": 0.0519
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4584,
+            "mean_pred": 0.1762,
+            "empirical_freq": 0.2504
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 39575,
+            "mean_pred": 0.2557,
+            "empirical_freq": 0.34
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 13568,
+            "mean_pred": 0.3228,
+            "empirical_freq": 0.3519
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 34,
+            "mean_pred": 0.4203,
+            "empirical_freq": 0.5
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1592,
+            "mean_pred": 0.1875,
+            "empirical_freq": 0.1457
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 31065,
+            "mean_pred": 0.2549,
+            "empirical_freq": 0.264
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 19325,
+            "mean_pred": 0.3406,
+            "empirical_freq": 0.3367
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 4919,
+            "mean_pred": 0.4376,
+            "empirical_freq": 0.3978
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 882,
+            "mean_pred": 0.5359,
+            "empirical_freq": 0.4853
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 102,
+            "mean_pred": 0.6352,
+            "empirical_freq": 0.5392
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 11,
+            "mean_pred": 0.7268,
+            "empirical_freq": 0.7273
+          }
+        ]
+      }
+    },
+    "test_eval30": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.21151,
+        "sp01_target_cont_short": 0.22359,
+        "sp01_target_exhaustion": 0.19846
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.21557,
+        "sp01_target_cont_short": 0.22729,
+        "sp01_target_exhaustion": 0.19851
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.05457,
+        "sp01_target_cont_short": 0.00958,
+        "sp01_target_exhaustion": 0.01637
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.08808,
+        "sp01_target_cont_short": 0.05812,
+        "sp01_target_exhaustion": 0.0197
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 5,
+            "mean_pred": 0.185,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 269,
+            "mean_pred": 0.2825,
+            "empirical_freq": 0.2416
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3239,
+            "mean_pred": 0.3606,
+            "empirical_freq": 0.2881
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2277,
+            "mean_pred": 0.4239,
+            "empirical_freq": 0.3083
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 323,
+            "mean_pred": 0.1761,
+            "empirical_freq": 0.2817
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3383,
+            "mean_pred": 0.2603,
+            "empirical_freq": 0.3308
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2083,
+            "mean_pred": 0.3272,
+            "empirical_freq": 0.3577
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1,
+            "mean_pred": 0.4148,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 356,
+            "mean_pred": 0.1883,
+            "empirical_freq": 0.1152
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3689,
+            "mean_pred": 0.2483,
+            "empirical_freq": 0.2559
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1471,
+            "mean_pred": 0.3389,
+            "empirical_freq": 0.3746
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 258,
+            "mean_pred": 0.4353,
+            "empirical_freq": 0.4612
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 15,
+            "mean_pred": 0.5154,
+            "empirical_freq": 0.5333
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 1,
+            "mean_pred": 0.6322,
+            "empirical_freq": 0.0
+          }
+        ]
+      }
+    },
+    "test_unseen100": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.18127,
+        "sp01_target_cont_short": 0.22381,
+        "sp01_target_exhaustion": 0.21164
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.18794,
+        "sp01_target_cont_short": 0.23111,
+        "sp01_target_exhaustion": 0.21166
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.05791,
+        "sp01_target_cont_short": 0.03677,
+        "sp01_target_exhaustion": 0.0049
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.10226,
+        "sp01_target_cont_short": 0.09189,
+        "sp01_target_exhaustion": 0.00747
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 162,
+            "mean_pred": 0.1781,
+            "empirical_freq": 0.1049
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3821,
+            "mean_pred": 0.2722,
+            "empirical_freq": 0.1942
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 14355,
+            "mean_pred": 0.3461,
+            "empirical_freq": 0.241
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 954,
+            "mean_pred": 0.4139,
+            "empirical_freq": 0.2537
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 6,
+            "mean_pred": 0.5067,
+            "empirical_freq": 0.6667
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 36,
+            "mean_pred": 0.0896,
+            "empirical_freq": 0.1944
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 3637,
+            "mean_pred": 0.1703,
+            "empirical_freq": 0.2923
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 12832,
+            "mean_pred": 0.2508,
+            "empirical_freq": 0.3423
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2744,
+            "mean_pred": 0.3218,
+            "empirical_freq": 0.3757
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 42,
+            "mean_pred": 0.434,
+            "empirical_freq": 0.4286
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 7,
+            "mean_pred": 0.5228,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 180,
+            "mean_pred": 0.191,
+            "empirical_freq": 0.0833
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 9195,
+            "mean_pred": 0.2588,
+            "empirical_freq": 0.2649
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 7601,
+            "mean_pred": 0.3407,
+            "empirical_freq": 0.3443
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1855,
+            "mean_pred": 0.4355,
+            "empirical_freq": 0.4534
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 389,
+            "mean_pred": 0.5374,
+            "empirical_freq": 0.545
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 68,
+            "mean_pred": 0.641,
+            "empirical_freq": 0.5882
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 10,
+            "mean_pred": 0.7215,
+            "empirical_freq": 0.6
+          }
+        ]
+      }
+    },
+    "final_holdout_exposed_quant": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.20126,
+        "sp01_target_cont_short": 0.22586,
+        "sp01_target_exhaustion": 0.21218
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.20587,
+        "sp01_target_cont_short": 0.23206,
+        "sp01_target_exhaustion": 0.21239
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.04583,
+        "sp01_target_cont_short": 0.03497,
+        "sp01_target_exhaustion": 0.02396
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.08395,
+        "sp01_target_cont_short": 0.08828,
+        "sp01_target_exhaustion": 0.02905
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1,
+            "mean_pred": 0.0911,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 214,
+            "mean_pred": 0.1729,
+            "empirical_freq": 0.1729
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4885,
+            "mean_pred": 0.2738,
+            "empirical_freq": 0.2205
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 43309,
+            "mean_pred": 0.3566,
+            "empirical_freq": 0.2759
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 8824,
+            "mean_pred": 0.4185,
+            "empirical_freq": 0.2996
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 115,
+            "mean_pred": 0.0612,
+            "empirical_freq": 0.1391
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4227,
+            "mean_pred": 0.1783,
+            "empirical_freq": 0.2645
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 41057,
+            "mean_pred": 0.255,
+            "empirical_freq": 0.3308
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 11770,
+            "mean_pred": 0.3246,
+            "empirical_freq": 0.4572
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 64,
+            "mean_pred": 0.4164,
+            "empirical_freq": 0.5312
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 833,
+            "mean_pred": 0.1922,
+            "empirical_freq": 0.1261
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 32824,
+            "mean_pred": 0.2559,
+            "empirical_freq": 0.2649
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 19243,
+            "mean_pred": 0.3392,
+            "empirical_freq": 0.3946
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3536,
+            "mean_pred": 0.436,
+            "empirical_freq": 0.4901
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 648,
+            "mean_pred": 0.5391,
+            "empirical_freq": 0.4877
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 133,
+            "mean_pred": 0.6389,
+            "empirical_freq": 0.4662
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 16,
+            "mean_pred": 0.744,
+            "empirical_freq": 0.6875
+          }
+        ]
+      }
+    },
+    "final_holdout_eval30": {
+      "temperatures": {
+        "sp01_target_cont_long": 1.308,
+        "sp01_target_cont_short": 0.7434,
+        "sp01_target_exhaustion": 0.9676
+      },
+      "raw_brier": {
+        "sp01_target_cont_long": 0.20767,
+        "sp01_target_cont_short": 0.23182,
+        "sp01_target_exhaustion": 0.20195
+      },
+      "cal_brier": {
+        "sp01_target_cont_long": 0.21232,
+        "sp01_target_cont_short": 0.23881,
+        "sp01_target_exhaustion": 0.20203
+      },
+      "raw_ece": {
+        "sp01_target_cont_long": 0.06925,
+        "sp01_target_cont_short": 0.04791,
+        "sp01_target_exhaustion": 0.02279
+      },
+      "cal_ece": {
+        "sp01_target_cont_long": 0.10127,
+        "sp01_target_cont_short": 0.09874,
+        "sp01_target_exhaustion": 0.0232
+      },
+      "cal_reliability_bins": {
+        "sp01_target_cont_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 10,
+            "mean_pred": 0.1698,
+            "empirical_freq": 0.4
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 436,
+            "mean_pred": 0.2723,
+            "empirical_freq": 0.2064
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3238,
+            "mean_pred": 0.3636,
+            "empirical_freq": 0.2989
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2126,
+            "mean_pred": 0.4238,
+            "empirical_freq": 0.2601
+          }
+        ],
+        "sp01_target_cont_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 5,
+            "mean_pred": 0.0903,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 297,
+            "mean_pred": 0.1794,
+            "empirical_freq": 0.2391
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3785,
+            "mean_pred": 0.257,
+            "empirical_freq": 0.3424
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1711,
+            "mean_pred": 0.3277,
+            "empirical_freq": 0.46
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 12,
+            "mean_pred": 0.4082,
+            "empirical_freq": 0.9167
+          }
+        ],
+        "sp01_target_exhaustion": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 169,
+            "mean_pred": 0.1913,
+            "empirical_freq": 0.1302
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3870,
+            "mean_pred": 0.2514,
+            "empirical_freq": 0.2587
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1406,
+            "mean_pred": 0.3382,
+            "empirical_freq": 0.3834
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 287,
+            "mean_pred": 0.4385,
+            "empirical_freq": 0.5052
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 62,
+            "mean_pred": 0.5386,
+            "empirical_freq": 0.4516
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 14,
+            "mean_pred": 0.6304,
+            "empirical_freq": 0.0714
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 2,
+            "mean_pred": 0.7445,
+            "empirical_freq": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "SP-02": {
+    "val": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.2238,
+        "sp02_target_rev_short": 0.2027
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.22312,
+        "sp02_target_rev_short": 0.20123
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.02603,
+        "sp02_target_rev_short": 0.03943
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.00314,
+        "sp02_target_rev_short": 0.00799
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1090,
+            "mean_pred": 0.1788,
+            "empirical_freq": 0.1688
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 16444,
+            "mean_pred": 0.2688,
+            "empirical_freq": 0.2756
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 87319,
+            "mean_pred": 0.354,
+            "empirical_freq": 0.3524
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 5786,
+            "mean_pred": 0.4071,
+            "empirical_freq": 0.4217
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 5,
+            "mean_pred": 0.0897,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2435,
+            "mean_pred": 0.1791,
+            "empirical_freq": 0.1688
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 72662,
+            "mean_pred": 0.2646,
+            "empirical_freq": 0.2694
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 35051,
+            "mean_pred": 0.3268,
+            "empirical_freq": 0.3134
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 486,
+            "mean_pred": 0.4166,
+            "empirical_freq": 0.3354
+          }
+        ]
+      }
+    },
+    "test": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.20729,
+        "sp02_target_rev_short": 0.22269
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.20873,
+        "sp02_target_rev_short": 0.22572
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.02979,
+        "sp02_target_rev_short": 0.02118
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.04671,
+        "sp02_target_rev_short": 0.05831
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 609,
+            "mean_pred": 0.1784,
+            "empirical_freq": 0.2118
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 10610,
+            "mean_pred": 0.2682,
+            "empirical_freq": 0.2617
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 43218,
+            "mean_pred": 0.3512,
+            "empirical_freq": 0.2969
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3459,
+            "mean_pred": 0.4096,
+            "empirical_freq": 0.3316
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 12,
+            "mean_pred": 0.0918,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 3036,
+            "mean_pred": 0.1768,
+            "empirical_freq": 0.2052
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 35150,
+            "mean_pred": 0.2621,
+            "empirical_freq": 0.3303
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 19390,
+            "mean_pred": 0.3293,
+            "empirical_freq": 0.3746
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 308,
+            "mean_pred": 0.4137,
+            "empirical_freq": 0.461
+          }
+        ]
+      }
+    },
+    "test_eval30": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.21247,
+        "sp02_target_rev_short": 0.22555
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.21426,
+        "sp02_target_rev_short": 0.22908
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.04384,
+        "sp02_target_rev_short": 0.02875
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.05844,
+        "sp02_target_rev_short": 0.06435
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 25,
+            "mean_pred": 0.1807,
+            "empirical_freq": 0.24
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 723,
+            "mean_pred": 0.267,
+            "empirical_freq": 0.2669
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3763,
+            "mean_pred": 0.3609,
+            "empirical_freq": 0.3016
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1279,
+            "mean_pred": 0.411,
+            "empirical_freq": 0.3221
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 158,
+            "mean_pred": 0.1805,
+            "empirical_freq": 0.2342
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3939,
+            "mean_pred": 0.2642,
+            "empirical_freq": 0.33
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1683,
+            "mean_pred": 0.3263,
+            "empirical_freq": 0.3886
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 10,
+            "mean_pred": 0.4122,
+            "empirical_freq": 0.4
+          }
+        ]
+      }
+    },
+    "test_unseen100": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.19044,
+        "sp02_target_rev_short": 0.22261
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.19249,
+        "sp02_target_rev_short": 0.22623
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.03017,
+        "sp02_target_rev_short": 0.02634
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.05393,
+        "sp02_target_rev_short": 0.0644
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 674,
+            "mean_pred": 0.175,
+            "empirical_freq": 0.1558
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 7043,
+            "mean_pred": 0.2641,
+            "empirical_freq": 0.2319
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 11283,
+            "mean_pred": 0.3428,
+            "empirical_freq": 0.2728
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 298,
+            "mean_pred": 0.4084,
+            "empirical_freq": 0.3725
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 10,
+            "mean_pred": 0.0941,
+            "empirical_freq": 0.3
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1827,
+            "mean_pred": 0.1743,
+            "empirical_freq": 0.266
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 11568,
+            "mean_pred": 0.2574,
+            "empirical_freq": 0.324
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 5772,
+            "mean_pred": 0.3313,
+            "empirical_freq": 0.3832
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 121,
+            "mean_pred": 0.4144,
+            "empirical_freq": 0.3884
+          }
+        ]
+      }
+    },
+    "final_holdout_exposed_quant": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.2014,
+        "sp02_target_rev_short": 0.22602
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.20418,
+        "sp02_target_rev_short": 0.23037
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.05258,
+        "sp02_target_rev_short": 0.03438
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.07456,
+        "sp02_target_rev_short": 0.07338
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 701,
+            "mean_pred": 0.1744,
+            "empirical_freq": 0.2011
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 7853,
+            "mean_pred": 0.2682,
+            "empirical_freq": 0.2433
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 42475,
+            "mean_pred": 0.3559,
+            "empirical_freq": 0.2739
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 6204,
+            "mean_pred": 0.4116,
+            "empirical_freq": 0.3191
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 2,
+            "mean_pred": 0.0989,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2678,
+            "mean_pred": 0.1813,
+            "empirical_freq": 0.2633
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 40037,
+            "mean_pred": 0.2553,
+            "empirical_freq": 0.335
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 14297,
+            "mean_pred": 0.3288,
+            "empirical_freq": 0.3839
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 219,
+            "mean_pred": 0.4137,
+            "empirical_freq": 0.4064
+          }
+        ]
+      }
+    },
+    "final_holdout_eval30": {
+      "temperatures": {
+        "sp02_target_rev_long": 1.1825,
+        "sp02_target_rev_short": 0.8048
+      },
+      "raw_brier": {
+        "sp02_target_rev_long": 0.20497,
+        "sp02_target_rev_short": 0.2293
+      },
+      "cal_brier": {
+        "sp02_target_rev_long": 0.20822,
+        "sp02_target_rev_short": 0.23467
+      },
+      "raw_ece": {
+        "sp02_target_rev_long": 0.07732,
+        "sp02_target_rev_short": 0.0464
+      },
+      "cal_ece": {
+        "sp02_target_rev_long": 0.09646,
+        "sp02_target_rev_short": 0.08497
+      },
+      "cal_reliability_bins": {
+        "sp02_target_rev_long": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 60,
+            "mean_pred": 0.1699,
+            "empirical_freq": 0.2333
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 587,
+            "mean_pred": 0.2667,
+            "empirical_freq": 0.23
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3242,
+            "mean_pred": 0.3632,
+            "empirical_freq": 0.2748
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1921,
+            "mean_pred": 0.4157,
+            "empirical_freq": 0.2863
+          }
+        ],
+        "sp02_target_rev_short": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 218,
+            "mean_pred": 0.1848,
+            "empirical_freq": 0.2523
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4457,
+            "mean_pred": 0.2541,
+            "empirical_freq": 0.346
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1118,
+            "mean_pred": 0.325,
+            "empirical_freq": 0.3873
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 17,
+            "mean_pred": 0.415,
+            "empirical_freq": 0.4118
+          }
+        ]
+      }
+    }
+  },
+  "SP-03": {
+    "val": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.24167,
+        "sp03_target_downtrend_persist": 0.17628,
+        "sp03_target_deterioration": 0.21887
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.23762,
+        "sp03_target_downtrend_persist": 0.16985,
+        "sp03_target_deterioration": 0.2188
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.06799,
+        "sp03_target_downtrend_persist": 0.08424,
+        "sp03_target_deterioration": 0.01597
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.01997,
+        "sp03_target_downtrend_persist": 0.02835,
+        "sp03_target_deterioration": 0.01686
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 24,
+            "mean_pred": 0.1798,
+            "empirical_freq": 0.25
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1696,
+            "mean_pred": 0.2726,
+            "empirical_freq": 0.2081
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 58419,
+            "mean_pred": 0.3727,
+            "empirical_freq": 0.3635
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 50471,
+            "mean_pred": 0.4233,
+            "empirical_freq": 0.454
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 29,
+            "mean_pred": 0.5072,
+            "empirical_freq": 0.7931
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 576,
+            "mean_pred": 0.0795,
+            "empirical_freq": 0.1441
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 37220,
+            "mean_pred": 0.1698,
+            "empirical_freq": 0.1975
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 63704,
+            "mean_pred": 0.2419,
+            "empirical_freq": 0.2216
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 8881,
+            "mean_pred": 0.3254,
+            "empirical_freq": 0.2431
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 249,
+            "mean_pred": 0.4309,
+            "empirical_freq": 0.2651
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 9,
+            "mean_pred": 0.5165,
+            "empirical_freq": 0.2222
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 144,
+            "mean_pred": 0.093,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 6577,
+            "mean_pred": 0.1717,
+            "empirical_freq": 0.0981
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 20701,
+            "mean_pred": 0.2525,
+            "empirical_freq": 0.2467
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 22964,
+            "mean_pred": 0.3506,
+            "empirical_freq": 0.3656
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 22966,
+            "mean_pred": 0.4494,
+            "empirical_freq": 0.4615
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 18785,
+            "mean_pred": 0.5465,
+            "empirical_freq": 0.5379
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 11649,
+            "mean_pred": 0.6446,
+            "empirical_freq": 0.642
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4984,
+            "mean_pred": 0.7416,
+            "empirical_freq": 0.6928
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1563,
+            "mean_pred": 0.8386,
+            "empirical_freq": 0.7422
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 306,
+            "mean_pred": 0.9319,
+            "empirical_freq": 0.7974
+          }
+        ]
+      }
+    },
+    "test": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.19766,
+        "sp03_target_downtrend_persist": 0.22444,
+        "sp03_target_deterioration": 0.22589
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.2088,
+        "sp03_target_downtrend_persist": 0.23504,
+        "sp03_target_deterioration": 0.22622
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.06666,
+        "sp03_target_downtrend_persist": 0.03228,
+        "sp03_target_deterioration": 0.03003
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.1274,
+        "sp03_target_downtrend_persist": 0.10382,
+        "sp03_target_deterioration": 0.03409
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 23,
+            "mean_pred": 0.181,
+            "empirical_freq": 0.5652
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 887,
+            "mean_pred": 0.2761,
+            "empirical_freq": 0.2988
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 37012,
+            "mean_pred": 0.3703,
+            "empirical_freq": 0.2469
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 19964,
+            "mean_pred": 0.4209,
+            "empirical_freq": 0.2818
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 10,
+            "mean_pred": 0.5107,
+            "empirical_freq": 0.6
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 441,
+            "mean_pred": 0.0736,
+            "empirical_freq": 0.1587
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 17300,
+            "mean_pred": 0.1693,
+            "empirical_freq": 0.3115
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 32305,
+            "mean_pred": 0.2461,
+            "empirical_freq": 0.3504
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 7724,
+            "mean_pred": 0.3278,
+            "empirical_freq": 0.3444
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 126,
+            "mean_pred": 0.4179,
+            "empirical_freq": 0.5317
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 38,
+            "mean_pred": 0.0953,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1992,
+            "mean_pred": 0.1739,
+            "empirical_freq": 0.127
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 8827,
+            "mean_pred": 0.2553,
+            "empirical_freq": 0.2765
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 11629,
+            "mean_pred": 0.3514,
+            "empirical_freq": 0.4055
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 11818,
+            "mean_pred": 0.4491,
+            "empirical_freq": 0.4825
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 9636,
+            "mean_pred": 0.5473,
+            "empirical_freq": 0.5757
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 7064,
+            "mean_pred": 0.6461,
+            "empirical_freq": 0.654
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4605,
+            "mean_pred": 0.7459,
+            "empirical_freq": 0.7101
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 2078,
+            "mean_pred": 0.8398,
+            "empirical_freq": 0.7791
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 209,
+            "mean_pred": 0.9304,
+            "empirical_freq": 0.7177
+          }
+        ]
+      }
+    },
+    "test_eval30": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.20232,
+        "sp03_target_downtrend_persist": 0.22002,
+        "sp03_target_deterioration": 0.2084
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.21372,
+        "sp03_target_downtrend_persist": 0.2272,
+        "sp03_target_deterioration": 0.20792
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.08492,
+        "sp03_target_downtrend_persist": 0.01588,
+        "sp03_target_deterioration": 0.04481
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.14004,
+        "sp03_target_downtrend_persist": 0.08372,
+        "sp03_target_deterioration": 0.04056
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 18,
+            "mean_pred": 0.2804,
+            "empirical_freq": 0.0556
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2505,
+            "mean_pred": 0.3717,
+            "empirical_freq": 0.2459
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3266,
+            "mean_pred": 0.4287,
+            "empirical_freq": 0.2783
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1,
+            "mean_pred": 0.5042,
+            "empirical_freq": 0.0
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1,
+            "mean_pred": 0.0951,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1380,
+            "mean_pred": 0.1702,
+            "empirical_freq": 0.2877
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3345,
+            "mean_pred": 0.2511,
+            "empirical_freq": 0.3438
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1052,
+            "mean_pred": 0.3272,
+            "empirical_freq": 0.3203
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 12,
+            "mean_pred": 0.4141,
+            "empirical_freq": 0.8333
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 480,
+            "mean_pred": 0.17,
+            "empirical_freq": 0.0958
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1270,
+            "mean_pred": 0.2522,
+            "empirical_freq": 0.2354
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1482,
+            "mean_pred": 0.349,
+            "empirical_freq": 0.3819
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1026,
+            "mean_pred": 0.4494,
+            "empirical_freq": 0.4435
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 777,
+            "mean_pred": 0.544,
+            "empirical_freq": 0.6525
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 378,
+            "mean_pred": 0.6477,
+            "empirical_freq": 0.7354
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 303,
+            "mean_pred": 0.7406,
+            "empirical_freq": 0.7459
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 74,
+            "mean_pred": 0.8231,
+            "empirical_freq": 0.7703
+          }
+        ]
+      }
+    },
+    "test_unseen100": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.17912,
+        "sp03_target_downtrend_persist": 0.23216,
+        "sp03_target_deterioration": 0.22651
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.19456,
+        "sp03_target_downtrend_persist": 0.24796,
+        "sp03_target_deterioration": 0.22671
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.0794,
+        "sp03_target_downtrend_persist": 0.06525,
+        "sp03_target_deterioration": 0.02582
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.1504,
+        "sp03_target_downtrend_persist": 0.14066,
+        "sp03_target_deterioration": 0.029
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4,
+            "mean_pred": 0.196,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 593,
+            "mean_pred": 0.2774,
+            "empirical_freq": 0.1518
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 15086,
+            "mean_pred": 0.3631,
+            "empirical_freq": 0.2178
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3615,
+            "mean_pred": 0.4166,
+            "empirical_freq": 0.2409
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 496,
+            "mean_pred": 0.0825,
+            "empirical_freq": 0.2661
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 7687,
+            "mean_pred": 0.1634,
+            "empirical_freq": 0.3183
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 9191,
+            "mean_pred": 0.2444,
+            "empirical_freq": 0.3795
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1872,
+            "mean_pred": 0.3278,
+            "empirical_freq": 0.4268
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 47,
+            "mean_pred": 0.424,
+            "empirical_freq": 0.3404
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 5,
+            "mean_pred": 0.5445,
+            "empirical_freq": 0.2
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 231,
+            "mean_pred": 0.1815,
+            "empirical_freq": 0.2208
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1965,
+            "mean_pred": 0.2587,
+            "empirical_freq": 0.2789
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3589,
+            "mean_pred": 0.351,
+            "empirical_freq": 0.3853
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3939,
+            "mean_pred": 0.4522,
+            "empirical_freq": 0.4758
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 3641,
+            "mean_pred": 0.5481,
+            "empirical_freq": 0.5735
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 2724,
+            "mean_pred": 0.6486,
+            "empirical_freq": 0.6802
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 2144,
+            "mean_pred": 0.7458,
+            "empirical_freq": 0.7369
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1001,
+            "mean_pred": 0.8391,
+            "empirical_freq": 0.7552
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 64,
+            "mean_pred": 0.916,
+            "empirical_freq": 0.7031
+          }
+        ]
+      }
+    },
+    "final_holdout_exposed_quant": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.19911,
+        "sp03_target_downtrend_persist": 0.22635,
+        "sp03_target_deterioration": 0.22198
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.20972,
+        "sp03_target_downtrend_persist": 0.23798,
+        "sp03_target_deterioration": 0.22199
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.06179,
+        "sp03_target_downtrend_persist": 0.04229,
+        "sp03_target_deterioration": 0.01593
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.12447,
+        "sp03_target_downtrend_persist": 0.11602,
+        "sp03_target_deterioration": 0.01452
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 12,
+            "mean_pred": 0.19,
+            "empirical_freq": 0.0833
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1010,
+            "mean_pred": 0.2751,
+            "empirical_freq": 0.1911
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 35157,
+            "mean_pred": 0.3699,
+            "empirical_freq": 0.2616
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 21053,
+            "mean_pred": 0.4213,
+            "empirical_freq": 0.2678
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1,
+            "mean_pred": 0.5009,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 285,
+            "mean_pred": 0.0678,
+            "empirical_freq": 0.2351
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 15736,
+            "mean_pred": 0.1711,
+            "empirical_freq": 0.293
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 35311,
+            "mean_pred": 0.244,
+            "empirical_freq": 0.357
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 5755,
+            "mean_pred": 0.3272,
+            "empirical_freq": 0.4403
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 143,
+            "mean_pred": 0.4247,
+            "empirical_freq": 0.6643
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 3,
+            "mean_pred": 0.5085,
+            "empirical_freq": 0.6667
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 4,
+            "mean_pred": 0.0975,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2126,
+            "mean_pred": 0.1767,
+            "empirical_freq": 0.104
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 9895,
+            "mean_pred": 0.2535,
+            "empirical_freq": 0.2541
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 11727,
+            "mean_pred": 0.3506,
+            "empirical_freq": 0.383
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 11870,
+            "mean_pred": 0.4491,
+            "empirical_freq": 0.4448
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 9973,
+            "mean_pred": 0.5475,
+            "empirical_freq": 0.5515
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6579,
+            "mean_pred": 0.6469,
+            "empirical_freq": 0.632
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 3811,
+            "mean_pred": 0.7419,
+            "empirical_freq": 0.7308
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1135,
+            "mean_pred": 0.8361,
+            "empirical_freq": 0.8097
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 113,
+            "mean_pred": 0.9216,
+            "empirical_freq": 0.6549
+          }
+        ]
+      }
+    },
+    "final_holdout_eval30": {
+      "temperatures": {
+        "sp03_target_uptrend_persist": 1.6161,
+        "sp03_target_downtrend_persist": 0.6778,
+        "sp03_target_deterioration": 0.9292
+      },
+      "raw_brier": {
+        "sp03_target_uptrend_persist": 0.20566,
+        "sp03_target_downtrend_persist": 0.22758,
+        "sp03_target_deterioration": 0.20873
+      },
+      "cal_brier": {
+        "sp03_target_uptrend_persist": 0.21572,
+        "sp03_target_downtrend_persist": 0.2391,
+        "sp03_target_deterioration": 0.20843
+      },
+      "raw_ece": {
+        "sp03_target_uptrend_persist": 0.08009,
+        "sp03_target_downtrend_persist": 0.05097,
+        "sp03_target_deterioration": 0.03628
+      },
+      "cal_ece": {
+        "sp03_target_uptrend_persist": 0.13399,
+        "sp03_target_downtrend_persist": 0.12179,
+        "sp03_target_deterioration": 0.03191
+      },
+      "cal_reliability_bins": {
+        "sp03_target_uptrend_persist": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 3,
+            "mean_pred": 0.1923,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 71,
+            "mean_pred": 0.2831,
+            "empirical_freq": 0.2817
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2402,
+            "mean_pred": 0.3715,
+            "empirical_freq": 0.2744
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3333,
+            "mean_pred": 0.4266,
+            "empirical_freq": 0.2634
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1,
+            "mean_pred": 0.5009,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp03_target_downtrend_persist": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 18,
+            "mean_pred": 0.0821,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1389,
+            "mean_pred": 0.1723,
+            "empirical_freq": 0.2599
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3579,
+            "mean_pred": 0.2456,
+            "empirical_freq": 0.3657
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 790,
+            "mean_pred": 0.328,
+            "empirical_freq": 0.4987
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 34,
+            "mean_pred": 0.4228,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp03_target_deterioration": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 4,
+            "mean_pred": 0.0975,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 567,
+            "mean_pred": 0.1707,
+            "empirical_freq": 0.06
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1377,
+            "mean_pred": 0.2518,
+            "empirical_freq": 0.236
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1314,
+            "mean_pred": 0.3511,
+            "empirical_freq": 0.3896
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1137,
+            "mean_pred": 0.4461,
+            "empirical_freq": 0.4354
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 774,
+            "mean_pred": 0.5442,
+            "empirical_freq": 0.5439
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 336,
+            "mean_pred": 0.6462,
+            "empirical_freq": 0.6815
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 197,
+            "mean_pred": 0.7455,
+            "empirical_freq": 0.6447
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 99,
+            "mean_pred": 0.8393,
+            "empirical_freq": 0.798
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 5,
+            "mean_pred": 0.9094,
+            "empirical_freq": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "SP-04": {
+    "val": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.19698,
+        "sp04_target_brk_down_success": 0.15952,
+        "sp04_target_false_brk_risk": 0.23604,
+        "sp04_target_vol_expansion": 0.17216
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.19591,
+        "sp04_target_brk_down_success": 0.15759,
+        "sp04_target_false_brk_risk": 0.23575,
+        "sp04_target_vol_expansion": 0.17209
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.03394,
+        "sp04_target_brk_down_success": 0.04459,
+        "sp04_target_false_brk_risk": 0.02649,
+        "sp04_target_vol_expansion": 0.02543
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.00962,
+        "sp04_target_brk_down_success": 0.00872,
+        "sp04_target_false_brk_risk": 0.01953,
+        "sp04_target_vol_expansion": 0.02674
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 278,
+            "mean_pred": 0.0834,
+            "empirical_freq": 0.1187
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 8351,
+            "mean_pred": 0.171,
+            "empirical_freq": 0.1614
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 69561,
+            "mean_pred": 0.2591,
+            "empirical_freq": 0.2548
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 32330,
+            "mean_pred": 0.329,
+            "empirical_freq": 0.3498
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 119,
+            "mean_pred": 0.4069,
+            "empirical_freq": 0.4118
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 695,
+            "mean_pred": 0.0878,
+            "empirical_freq": 0.0863
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 55108,
+            "mean_pred": 0.17,
+            "empirical_freq": 0.1764
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 54449,
+            "mean_pred": 0.2291,
+            "empirical_freq": 0.2187
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 387,
+            "mean_pred": 0.3119,
+            "empirical_freq": 0.1835
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 200,
+            "mean_pred": 0.1917,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 109,
+            "mean_pred": 0.2531,
+            "empirical_freq": 0.1193
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 8922,
+            "mean_pred": 0.3675,
+            "empirical_freq": 0.2929
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 29205,
+            "mean_pred": 0.4559,
+            "empirical_freq": 0.4475
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 38434,
+            "mean_pred": 0.5489,
+            "empirical_freq": 0.5649
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 24287,
+            "mean_pred": 0.6435,
+            "empirical_freq": 0.6459
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 7984,
+            "mean_pred": 0.7375,
+            "empirical_freq": 0.6906
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1405,
+            "mean_pred": 0.8337,
+            "empirical_freq": 0.7374
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 93,
+            "mean_pred": 0.9119,
+            "empirical_freq": 0.7097
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 16872,
+            "mean_pred": 0.0519,
+            "empirical_freq": 0.0615
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 22928,
+            "mean_pred": 0.1522,
+            "empirical_freq": 0.1394
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 26145,
+            "mean_pred": 0.2501,
+            "empirical_freq": 0.234
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 23956,
+            "mean_pred": 0.3483,
+            "empirical_freq": 0.3632
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 14180,
+            "mean_pred": 0.443,
+            "empirical_freq": 0.5176
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 4768,
+            "mean_pred": 0.5391,
+            "empirical_freq": 0.6338
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 1293,
+            "mean_pred": 0.6416,
+            "empirical_freq": 0.7177
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 379,
+            "mean_pred": 0.7285,
+            "empirical_freq": 0.5013
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 102,
+            "mean_pred": 0.8465,
+            "empirical_freq": 0.5294
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 16,
+            "mean_pred": 0.9131,
+            "empirical_freq": 0.8125
+          }
+        ]
+      }
+    },
+    "test": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.16479,
+        "sp04_target_brk_down_success": 0.18889,
+        "sp04_target_false_brk_risk": 0.23569,
+        "sp04_target_vol_expansion": 0.16146
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.16762,
+        "sp04_target_brk_down_success": 0.1918,
+        "sp04_target_false_brk_risk": 0.23531,
+        "sp04_target_vol_expansion": 0.16193
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.03498,
+        "sp04_target_brk_down_success": 0.01562,
+        "sp04_target_false_brk_risk": 0.02224,
+        "sp04_target_vol_expansion": 0.01682
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.06442,
+        "sp04_target_brk_down_success": 0.05515,
+        "sp04_target_false_brk_risk": 0.0183,
+        "sp04_target_vol_expansion": 0.02622
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 125,
+            "mean_pred": 0.0826,
+            "empirical_freq": 0.296
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4497,
+            "mean_pred": 0.1745,
+            "empirical_freq": 0.1777
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 38181,
+            "mean_pred": 0.2573,
+            "empirical_freq": 0.1948
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 15036,
+            "mean_pred": 0.3276,
+            "empirical_freq": 0.2421
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 57,
+            "mean_pred": 0.4161,
+            "empirical_freq": 0.1579
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 445,
+            "mean_pred": 0.0872,
+            "empirical_freq": 0.1079
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 28609,
+            "mean_pred": 0.1698,
+            "empirical_freq": 0.2287
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 28539,
+            "mean_pred": 0.2301,
+            "empirical_freq": 0.2825
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 301,
+            "mean_pred": 0.3148,
+            "empirical_freq": 0.3156
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2,
+            "mean_pred": 0.4144,
+            "empirical_freq": 1.0
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 38,
+            "mean_pred": 0.1875,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 74,
+            "mean_pred": 0.2788,
+            "empirical_freq": 0.0946
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 4217,
+            "mean_pred": 0.3689,
+            "empirical_freq": 0.3263
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 14907,
+            "mean_pred": 0.4568,
+            "empirical_freq": 0.4635
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 20504,
+            "mean_pred": 0.5493,
+            "empirical_freq": 0.5696
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 13089,
+            "mean_pred": 0.6441,
+            "empirical_freq": 0.6588
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4581,
+            "mean_pred": 0.736,
+            "empirical_freq": 0.7175
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 452,
+            "mean_pred": 0.8287,
+            "empirical_freq": 0.7279
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 34,
+            "mean_pred": 0.923,
+            "empirical_freq": 0.3529
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 7810,
+            "mean_pred": 0.0556,
+            "empirical_freq": 0.0474
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 12703,
+            "mean_pred": 0.1528,
+            "empirical_freq": 0.1194
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 14441,
+            "mean_pred": 0.2497,
+            "empirical_freq": 0.2154
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 12293,
+            "mean_pred": 0.3472,
+            "empirical_freq": 0.3155
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 7051,
+            "mean_pred": 0.4436,
+            "empirical_freq": 0.4462
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 2681,
+            "mean_pred": 0.5396,
+            "empirical_freq": 0.5733
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 718,
+            "mean_pred": 0.6396,
+            "empirical_freq": 0.6685
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 152,
+            "mean_pred": 0.7383,
+            "empirical_freq": 0.6842
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 33,
+            "mean_pred": 0.8437,
+            "empirical_freq": 0.7879
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 14,
+            "mean_pred": 0.9554,
+            "empirical_freq": 0.5
+          }
+        ]
+      }
+    },
+    "test_eval30": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.17538,
+        "sp04_target_brk_down_success": 0.19579,
+        "sp04_target_false_brk_risk": 0.23113,
+        "sp04_target_vol_expansion": 0.15954
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.1786,
+        "sp04_target_brk_down_success": 0.19836,
+        "sp04_target_false_brk_risk": 0.23013,
+        "sp04_target_vol_expansion": 0.16082
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.04642,
+        "sp04_target_brk_down_success": 0.02719,
+        "sp04_target_false_brk_risk": 0.03728,
+        "sp04_target_vol_expansion": 0.05116
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.07515,
+        "sp04_target_brk_down_success": 0.05161,
+        "sp04_target_false_brk_risk": 0.0282,
+        "sp04_target_vol_expansion": 0.06182
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3,
+            "mean_pred": 0.0848,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 265,
+            "mean_pred": 0.1803,
+            "empirical_freq": 0.1434
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 2547,
+            "mean_pred": 0.2591,
+            "empirical_freq": 0.1967
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2950,
+            "mean_pred": 0.3417,
+            "empirical_freq": 0.2539
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 25,
+            "mean_pred": 0.4101,
+            "empirical_freq": 0.12
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 32,
+            "mean_pred": 0.0927,
+            "empirical_freq": 0.1562
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1853,
+            "mean_pred": 0.1711,
+            "empirical_freq": 0.2213
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3785,
+            "mean_pred": 0.2385,
+            "empirical_freq": 0.2917
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 120,
+            "mean_pred": 0.3139,
+            "empirical_freq": 0.2917
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 30,
+            "mean_pred": 0.2893,
+            "empirical_freq": 0.2
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1693,
+            "mean_pred": 0.3607,
+            "empirical_freq": 0.2882
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1572,
+            "mean_pred": 0.4498,
+            "empirical_freq": 0.4453
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1399,
+            "mean_pred": 0.548,
+            "empirical_freq": 0.5575
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 819,
+            "mean_pred": 0.644,
+            "empirical_freq": 0.6532
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 265,
+            "mean_pred": 0.7361,
+            "empirical_freq": 0.7094
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 12,
+            "mean_pred": 0.8179,
+            "empirical_freq": 0.5833
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 390,
+            "mean_pred": 0.0565,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1038,
+            "mean_pred": 0.1568,
+            "empirical_freq": 0.0703
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1617,
+            "mean_pred": 0.2511,
+            "empirical_freq": 0.1868
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1542,
+            "mean_pred": 0.3484,
+            "empirical_freq": 0.2665
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 893,
+            "mean_pred": 0.4404,
+            "empirical_freq": 0.4479
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 270,
+            "mean_pred": 0.5338,
+            "empirical_freq": 0.5481
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 39,
+            "mean_pred": 0.6407,
+            "empirical_freq": 0.7692
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 1,
+            "mean_pred": 0.79,
+            "empirical_freq": 1.0
+          }
+        ]
+      }
+    },
+    "test_unseen100": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.13971,
+        "sp04_target_brk_down_success": 0.18743,
+        "sp04_target_false_brk_risk": 0.22836,
+        "sp04_target_vol_expansion": 0.16415
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.14364,
+        "sp04_target_brk_down_success": 0.19171,
+        "sp04_target_false_brk_risk": 0.22825,
+        "sp04_target_vol_expansion": 0.16432
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.04532,
+        "sp04_target_brk_down_success": 0.02869,
+        "sp04_target_false_brk_risk": 0.02313,
+        "sp04_target_vol_expansion": 0.02037
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.07802,
+        "sp04_target_brk_down_success": 0.07144,
+        "sp04_target_false_brk_risk": 0.01913,
+        "sp04_target_vol_expansion": 0.02457
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 81,
+            "mean_pred": 0.0847,
+            "empirical_freq": 0.0247
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 3499,
+            "mean_pred": 0.1727,
+            "empirical_freq": 0.1237
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 13367,
+            "mean_pred": 0.2482,
+            "empirical_freq": 0.1699
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2346,
+            "mean_pred": 0.3207,
+            "empirical_freq": 0.2003
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 5,
+            "mean_pred": 0.4099,
+            "empirical_freq": 0.6
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 349,
+            "mean_pred": 0.0899,
+            "empirical_freq": 0.1719
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 12604,
+            "mean_pred": 0.1588,
+            "empirical_freq": 0.2283
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 6291,
+            "mean_pred": 0.2261,
+            "empirical_freq": 0.3001
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 53,
+            "mean_pred": 0.326,
+            "empirical_freq": 0.4906
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1,
+            "mean_pred": 0.4334,
+            "empirical_freq": 0.0
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 33,
+            "mean_pred": 0.273,
+            "empirical_freq": 0.2424
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 387,
+            "mean_pred": 0.3676,
+            "empirical_freq": 0.416
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2922,
+            "mean_pred": 0.4618,
+            "empirical_freq": 0.4736
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 5510,
+            "mean_pred": 0.5534,
+            "empirical_freq": 0.5699
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6187,
+            "mean_pred": 0.6498,
+            "empirical_freq": 0.6654
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 3548,
+            "mean_pred": 0.7396,
+            "empirical_freq": 0.7201
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 691,
+            "mean_pred": 0.832,
+            "empirical_freq": 0.7511
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 20,
+            "mean_pred": 0.9124,
+            "empirical_freq": 0.8
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3248,
+            "mean_pred": 0.0514,
+            "empirical_freq": 0.052
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4193,
+            "mean_pred": 0.1505,
+            "empirical_freq": 0.1426
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4198,
+            "mean_pred": 0.2492,
+            "empirical_freq": 0.2227
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3406,
+            "mean_pred": 0.3466,
+            "empirical_freq": 0.2995
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2275,
+            "mean_pred": 0.446,
+            "empirical_freq": 0.4255
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1234,
+            "mean_pred": 0.5429,
+            "empirical_freq": 0.5097
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 479,
+            "mean_pred": 0.6387,
+            "empirical_freq": 0.5637
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 187,
+            "mean_pred": 0.7435,
+            "empirical_freq": 0.6096
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 48,
+            "mean_pred": 0.8354,
+            "empirical_freq": 0.7292
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 30,
+            "mean_pred": 0.9338,
+            "empirical_freq": 0.4667
+          }
+        ]
+      }
+    },
+    "final_holdout_exposed_quant": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.15944,
+        "sp04_target_brk_down_success": 0.19343,
+        "sp04_target_false_brk_risk": 0.23626,
+        "sp04_target_vol_expansion": 0.17034
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.16312,
+        "sp04_target_brk_down_success": 0.19723,
+        "sp04_target_false_brk_risk": 0.23581,
+        "sp04_target_vol_expansion": 0.17045
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.0469,
+        "sp04_target_brk_down_success": 0.02738,
+        "sp04_target_false_brk_risk": 0.04284,
+        "sp04_target_vol_expansion": 0.0223
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.07731,
+        "sp04_target_brk_down_success": 0.06749,
+        "sp04_target_false_brk_risk": 0.03913,
+        "sp04_target_vol_expansion": 0.02444
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 148,
+            "mean_pred": 0.0832,
+            "empirical_freq": 0.1419
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 4260,
+            "mean_pred": 0.1721,
+            "empirical_freq": 0.1404
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 35665,
+            "mean_pred": 0.259,
+            "empirical_freq": 0.1872
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 17074,
+            "mean_pred": 0.3278,
+            "empirical_freq": 0.2283
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 86,
+            "mean_pred": 0.4077,
+            "empirical_freq": 0.1395
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 294,
+            "mean_pred": 0.0777,
+            "empirical_freq": 0.1463
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 29353,
+            "mean_pred": 0.1719,
+            "empirical_freq": 0.2195
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 27232,
+            "mean_pred": 0.2298,
+            "empirical_freq": 0.3175
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 350,
+            "mean_pred": 0.3145,
+            "empirical_freq": 0.4714
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 4,
+            "mean_pred": 0.419,
+            "empirical_freq": 0.75
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 117,
+            "mean_pred": 0.289,
+            "empirical_freq": 0.2735
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 5597,
+            "mean_pred": 0.3668,
+            "empirical_freq": 0.3482
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 17121,
+            "mean_pred": 0.4544,
+            "empirical_freq": 0.4949
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 19262,
+            "mean_pred": 0.5474,
+            "empirical_freq": 0.5993
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 11388,
+            "mean_pred": 0.6433,
+            "empirical_freq": 0.6742
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 3261,
+            "mean_pred": 0.737,
+            "empirical_freq": 0.7243
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 472,
+            "mean_pred": 0.8335,
+            "empirical_freq": 0.7394
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 15,
+            "mean_pred": 0.9133,
+            "empirical_freq": 0.7333
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 8828,
+            "mean_pred": 0.0518,
+            "empirical_freq": 0.0389
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 10848,
+            "mean_pred": 0.1521,
+            "empirical_freq": 0.1298
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 12176,
+            "mean_pred": 0.2498,
+            "empirical_freq": 0.2424
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 11965,
+            "mean_pred": 0.3492,
+            "empirical_freq": 0.3606
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 8499,
+            "mean_pred": 0.4456,
+            "empirical_freq": 0.4874
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 3597,
+            "mean_pred": 0.5414,
+            "empirical_freq": 0.6261
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 1048,
+            "mean_pred": 0.6363,
+            "empirical_freq": 0.7719
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 239,
+            "mean_pred": 0.734,
+            "empirical_freq": 0.7866
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 25,
+            "mean_pred": 0.8308,
+            "empirical_freq": 0.88
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 8,
+            "mean_pred": 0.9279,
+            "empirical_freq": 0.875
+          }
+        ]
+      }
+    },
+    "final_holdout_eval30": {
+      "temperatures": {
+        "sp04_target_brk_up_success": 1.1728,
+        "sp04_target_brk_down_success": 0.8198,
+        "sp04_target_false_brk_risk": 0.8699,
+        "sp04_target_vol_expansion": 1.0659
+      },
+      "raw_brier": {
+        "sp04_target_brk_up_success": 0.16821,
+        "sp04_target_brk_down_success": 0.20825,
+        "sp04_target_false_brk_risk": 0.23498,
+        "sp04_target_vol_expansion": 0.17385
+      },
+      "cal_brier": {
+        "sp04_target_brk_up_success": 0.17234,
+        "sp04_target_brk_down_success": 0.21352,
+        "sp04_target_false_brk_risk": 0.23483,
+        "sp04_target_vol_expansion": 0.17446
+      },
+      "raw_ece": {
+        "sp04_target_brk_up_success": 0.06614,
+        "sp04_target_brk_down_success": 0.04824,
+        "sp04_target_false_brk_risk": 0.02386,
+        "sp04_target_vol_expansion": 0.02564
+      },
+      "cal_ece": {
+        "sp04_target_brk_up_success": 0.094,
+        "sp04_target_brk_down_success": 0.08709,
+        "sp04_target_false_brk_risk": 0.01891,
+        "sp04_target_vol_expansion": 0.0348
+      },
+      "cal_reliability_bins": {
+        "sp04_target_brk_up_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 7,
+            "mean_pred": 0.0731,
+            "empirical_freq": 0.1429
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 391,
+            "mean_pred": 0.1706,
+            "empirical_freq": 0.1381
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 2217,
+            "mean_pred": 0.2595,
+            "empirical_freq": 0.2048
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 3146,
+            "mean_pred": 0.3394,
+            "empirical_freq": 0.213
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 49,
+            "mean_pred": 0.4093,
+            "empirical_freq": 0.1224
+          }
+        ],
+        "sp04_target_brk_down_success": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 20,
+            "mean_pred": 0.0827,
+            "empirical_freq": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2278,
+            "mean_pred": 0.1719,
+            "empirical_freq": 0.245
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 3375,
+            "mean_pred": 0.2389,
+            "empirical_freq": 0.3289
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 137,
+            "mean_pred": 0.3142,
+            "empirical_freq": 0.562
+          }
+        ],
+        "sp04_target_false_brk_risk": [
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 74,
+            "mean_pred": 0.2888,
+            "empirical_freq": 0.3243
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1767,
+            "mean_pred": 0.3571,
+            "empirical_freq": 0.3497
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1747,
+            "mean_pred": 0.4455,
+            "empirical_freq": 0.4711
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1074,
+            "mean_pred": 0.5456,
+            "empirical_freq": 0.5726
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 729,
+            "mean_pred": 0.6472,
+            "empirical_freq": 0.6543
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 384,
+            "mean_pred": 0.7367,
+            "empirical_freq": 0.7031
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 35,
+            "mean_pred": 0.8361,
+            "empirical_freq": 0.7714
+          }
+        ],
+        "sp04_target_vol_expansion": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 574,
+            "mean_pred": 0.055,
+            "empirical_freq": 0.0314
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 956,
+            "mean_pred": 0.152,
+            "empirical_freq": 0.1151
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1212,
+            "mean_pred": 0.2501,
+            "empirical_freq": 0.2038
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1474,
+            "mean_pred": 0.3513,
+            "empirical_freq": 0.3236
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1086,
+            "mean_pred": 0.4453,
+            "empirical_freq": 0.4227
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 396,
+            "mean_pred": 0.5374,
+            "empirical_freq": 0.5657
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 86,
+            "mean_pred": 0.6356,
+            "empirical_freq": 0.8256
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 21,
+            "mean_pred": 0.7356,
+            "empirical_freq": 0.9048
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 5,
+            "mean_pred": 0.8367,
+            "empirical_freq": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "SP-05": {
+    "val": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.22996,
+        "sp05_target_high_vol_prob": 0.19055
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.22989,
+        "sp05_target_high_vol_prob": 0.19056
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.05683,
+        "sp05_target_high_vol_prob": 0.023
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.05687,
+        "sp05_target_high_vol_prob": 0.02312
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2282,
+            "mean_pred": 0.1839,
+            "empirical_freq": 0.1034
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 9956,
+            "mean_pred": 0.2538,
+            "empirical_freq": 0.2029
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 16430,
+            "mean_pred": 0.3536,
+            "empirical_freq": 0.315
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 24074,
+            "mean_pred": 0.4525,
+            "empirical_freq": 0.3933
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 29089,
+            "mean_pred": 0.5501,
+            "empirical_freq": 0.486
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 21948,
+            "mean_pred": 0.6448,
+            "empirical_freq": 0.5817
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 6482,
+            "mean_pred": 0.7343,
+            "empirical_freq": 0.6928
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 378,
+            "mean_pred": 0.8203,
+            "empirical_freq": 0.7566
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 11454,
+            "mean_pred": 0.0669,
+            "empirical_freq": 0.0447
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 15531,
+            "mean_pred": 0.1504,
+            "empirical_freq": 0.1545
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 16475,
+            "mean_pred": 0.2509,
+            "empirical_freq": 0.2897
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 17064,
+            "mean_pred": 0.35,
+            "empirical_freq": 0.3649
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 15861,
+            "mean_pred": 0.449,
+            "empirical_freq": 0.4838
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 13772,
+            "mean_pred": 0.5483,
+            "empirical_freq": 0.5823
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 10362,
+            "mean_pred": 0.6476,
+            "empirical_freq": 0.6687
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 6609,
+            "mean_pred": 0.7447,
+            "empirical_freq": 0.7508
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 3003,
+            "mean_pred": 0.843,
+            "empirical_freq": 0.8655
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 508,
+            "mean_pred": 0.9195,
+            "empirical_freq": 0.9213
+          }
+        ]
+      }
+    },
+    "test": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.24132,
+        "sp05_target_high_vol_prob": 0.18895
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.24094,
+        "sp05_target_high_vol_prob": 0.18892
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.06671,
+        "sp05_target_high_vol_prob": 0.02554
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.06357,
+        "sp05_target_high_vol_prob": 0.02507
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 595,
+            "mean_pred": 0.1823,
+            "empirical_freq": 0.1866
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4078,
+            "mean_pred": 0.2563,
+            "empirical_freq": 0.2984
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 8066,
+            "mean_pred": 0.355,
+            "empirical_freq": 0.4147
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 13631,
+            "mean_pred": 0.4532,
+            "empirical_freq": 0.5361
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 16158,
+            "mean_pred": 0.5493,
+            "empirical_freq": 0.6247
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 11545,
+            "mean_pred": 0.6446,
+            "empirical_freq": 0.6268
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 3597,
+            "mean_pred": 0.7333,
+            "empirical_freq": 0.6058
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 226,
+            "mean_pred": 0.8212,
+            "empirical_freq": 0.7655
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3883,
+            "mean_pred": 0.0713,
+            "empirical_freq": 0.0541
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 6183,
+            "mean_pred": 0.1503,
+            "empirical_freq": 0.132
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 7535,
+            "mean_pred": 0.2512,
+            "empirical_freq": 0.2263
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 8835,
+            "mean_pred": 0.3508,
+            "empirical_freq": 0.3375
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 8821,
+            "mean_pred": 0.4498,
+            "empirical_freq": 0.4428
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 8170,
+            "mean_pred": 0.5487,
+            "empirical_freq": 0.5847
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6829,
+            "mean_pred": 0.6479,
+            "empirical_freq": 0.6907
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4998,
+            "mean_pred": 0.7469,
+            "empirical_freq": 0.8001
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 2391,
+            "mean_pred": 0.8402,
+            "empirical_freq": 0.8574
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 251,
+            "mean_pred": 0.9195,
+            "empirical_freq": 0.8765
+          }
+        ]
+      }
+    },
+    "test_eval30": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.23089,
+        "sp05_target_high_vol_prob": 0.13904
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.23038,
+        "sp05_target_high_vol_prob": 0.13899
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.05151,
+        "sp05_target_high_vol_prob": 0.0364
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.04741,
+        "sp05_target_high_vol_prob": 0.03578
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 372,
+            "mean_pred": 0.1811,
+            "empirical_freq": 0.1989
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1289,
+            "mean_pred": 0.2472,
+            "empirical_freq": 0.2948
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1001,
+            "mean_pred": 0.3467,
+            "empirical_freq": 0.3726
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1023,
+            "mean_pred": 0.4499,
+            "empirical_freq": 0.5259
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 1074,
+            "mean_pred": 0.5493,
+            "empirical_freq": 0.5857
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 793,
+            "mean_pred": 0.6444,
+            "empirical_freq": 0.5889
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 226,
+            "mean_pred": 0.7348,
+            "empirical_freq": 0.6504
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 12,
+            "mean_pred": 0.8111,
+            "empirical_freq": 0.75
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1680,
+            "mean_pred": 0.0649,
+            "empirical_freq": 0.0298
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 861,
+            "mean_pred": 0.1431,
+            "empirical_freq": 0.0825
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 624,
+            "mean_pred": 0.2494,
+            "empirical_freq": 0.2308
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 594,
+            "mean_pred": 0.3494,
+            "empirical_freq": 0.3451
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 631,
+            "mean_pred": 0.4521,
+            "empirical_freq": 0.4089
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 585,
+            "mean_pred": 0.5499,
+            "empirical_freq": 0.5761
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 422,
+            "mean_pred": 0.646,
+            "empirical_freq": 0.6896
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 288,
+            "mean_pred": 0.7434,
+            "empirical_freq": 0.7917
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 105,
+            "mean_pred": 0.8388,
+            "empirical_freq": 0.9048
+          }
+        ]
+      }
+    },
+    "test_unseen100": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.23716,
+        "sp05_target_high_vol_prob": 0.208
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.23688,
+        "sp05_target_high_vol_prob": 0.20797
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.07501,
+        "sp05_target_high_vol_prob": 0.03112
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.07457,
+        "sp05_target_high_vol_prob": 0.0308
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 2,
+            "mean_pred": 0.1974,
+            "empirical_freq": 1.0
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 349,
+            "mean_pred": 0.2699,
+            "empirical_freq": 0.404
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1698,
+            "mean_pred": 0.3565,
+            "empirical_freq": 0.5065
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 3122,
+            "mean_pred": 0.4543,
+            "empirical_freq": 0.5798
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 5393,
+            "mean_pred": 0.5527,
+            "empirical_freq": 0.654
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6060,
+            "mean_pred": 0.6483,
+            "empirical_freq": 0.6607
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 2521,
+            "mean_pred": 0.7358,
+            "empirical_freq": 0.6874
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 153,
+            "mean_pred": 0.8196,
+            "empirical_freq": 0.8235
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 144,
+            "mean_pred": 0.0835,
+            "empirical_freq": 0.1528
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1000,
+            "mean_pred": 0.1556,
+            "empirical_freq": 0.198
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1798,
+            "mean_pred": 0.2519,
+            "empirical_freq": 0.2514
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 2225,
+            "mean_pred": 0.3535,
+            "empirical_freq": 0.3178
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 2873,
+            "mean_pred": 0.4521,
+            "empirical_freq": 0.4337
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 3627,
+            "mean_pred": 0.553,
+            "empirical_freq": 0.5961
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 3870,
+            "mean_pred": 0.6487,
+            "empirical_freq": 0.6891
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 2527,
+            "mean_pred": 0.7439,
+            "empirical_freq": 0.776
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1068,
+            "mean_pred": 0.8403,
+            "empirical_freq": 0.8343
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 166,
+            "mean_pred": 0.9225,
+            "empirical_freq": 0.8735
+          }
+        ]
+      }
+    },
+    "final_holdout_exposed_quant": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.23493,
+        "sp05_target_high_vol_prob": 0.19387
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.23481,
+        "sp05_target_high_vol_prob": 0.19386
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.03859,
+        "sp05_target_high_vol_prob": 0.0117
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.03856,
+        "sp05_target_high_vol_prob": 0.01157
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 466,
+            "mean_pred": 0.1854,
+            "empirical_freq": 0.3455
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 4417,
+            "mean_pred": 0.2563,
+            "empirical_freq": 0.3335
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 9216,
+            "mean_pred": 0.3553,
+            "empirical_freq": 0.3994
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 13655,
+            "mean_pred": 0.4522,
+            "empirical_freq": 0.4788
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 15713,
+            "mean_pred": 0.5489,
+            "empirical_freq": 0.583
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 10246,
+            "mean_pred": 0.6447,
+            "empirical_freq": 0.6832
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 3277,
+            "mean_pred": 0.7345,
+            "empirical_freq": 0.758
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 243,
+            "mean_pred": 0.8204,
+            "empirical_freq": 0.8807
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3701,
+            "mean_pred": 0.0707,
+            "empirical_freq": 0.0648
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 7316,
+            "mean_pred": 0.1513,
+            "empirical_freq": 0.1479
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 7913,
+            "mean_pred": 0.2506,
+            "empirical_freq": 0.2668
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 9015,
+            "mean_pred": 0.3506,
+            "empirical_freq": 0.3411
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 8396,
+            "mean_pred": 0.4491,
+            "empirical_freq": 0.4577
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 7509,
+            "mean_pred": 0.5488,
+            "empirical_freq": 0.5547
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6192,
+            "mean_pred": 0.6489,
+            "empirical_freq": 0.6754
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4402,
+            "mean_pred": 0.7461,
+            "empirical_freq": 0.7628
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 2400,
+            "mean_pred": 0.8428,
+            "empirical_freq": 0.8621
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 389,
+            "mean_pred": 0.9195,
+            "empirical_freq": 0.9203
+          }
+        ]
+      }
+    },
+    "final_holdout_eval30": {
+      "temperatures": {
+        "sp05_target_tail_loss_prob": 1.0452,
+        "sp05_target_high_vol_prob": 0.9958
+      },
+      "raw_brier": {
+        "sp05_target_tail_loss_prob": 0.22804,
+        "sp05_target_high_vol_prob": 0.14817
+      },
+      "cal_brier": {
+        "sp05_target_tail_loss_prob": 0.22774,
+        "sp05_target_high_vol_prob": 0.14814
+      },
+      "raw_ece": {
+        "sp05_target_tail_loss_prob": 0.05429,
+        "sp05_target_high_vol_prob": 0.02005
+      },
+      "cal_ece": {
+        "sp05_target_tail_loss_prob": 0.05313,
+        "sp05_target_high_vol_prob": 0.01934
+      },
+      "cal_reliability_bins": {
+        "sp05_target_tail_loss_prob": [
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 273,
+            "mean_pred": 0.1849,
+            "empirical_freq": 0.315
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 1326,
+            "mean_pred": 0.2497,
+            "empirical_freq": 0.2979
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 1164,
+            "mean_pred": 0.351,
+            "empirical_freq": 0.3952
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 1248,
+            "mean_pred": 0.4504,
+            "empirical_freq": 0.4247
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 922,
+            "mean_pred": 0.5427,
+            "empirical_freq": 0.59
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 534,
+            "mean_pred": 0.6523,
+            "empirical_freq": 0.7903
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 326,
+            "mean_pred": 0.738,
+            "empirical_freq": 0.7178
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 17,
+            "mean_pred": 0.8135,
+            "empirical_freq": 0.7059
+          }
+        ],
+        "sp05_target_high_vol_prob": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1366,
+            "mean_pred": 0.0657,
+            "empirical_freq": 0.0527
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 1125,
+            "mean_pred": 0.146,
+            "empirical_freq": 0.1298
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 906,
+            "mean_pred": 0.2495,
+            "empirical_freq": 0.2483
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 735,
+            "mean_pred": 0.3481,
+            "empirical_freq": 0.3116
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 504,
+            "mean_pred": 0.4463,
+            "empirical_freq": 0.4504
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 351,
+            "mean_pred": 0.5496,
+            "empirical_freq": 0.5584
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 308,
+            "mean_pred": 0.6463,
+            "empirical_freq": 0.6883
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 272,
+            "mean_pred": 0.7521,
+            "empirical_freq": 0.8235
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 206,
+            "mean_pred": 0.8449,
+            "empirical_freq": 0.8932
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 37,
+            "mean_pred": 0.9188,
+            "empirical_freq": 0.9459
+          }
+        ]
+      }
+    }
+  }
+}

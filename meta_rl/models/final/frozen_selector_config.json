@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-03T09:03:07.013925+00:00",
+  "mode": "FULL_HYBRID (QP-01..QP-04 authentic + SP-01..SP-04 ML V2 + SP-05 risk context)",
+  "checkpoint_filename": "ppo_selector_hybrid_final.zip",
+  "quant_active": true,
+  "selected_seed": "777",
+  "selection_rule": "Highest Validation composite score (val_sharpe - 0.5 * |val_max_drawdown|)",
+  "best_val_score": 2.054605,
+  "hyperparameters": {
+    "lr": 0.00015,
+    "ent_coef": 0.06,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 8,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "reward_config": {
+    "w_return": 100.0,
+    "w_dd": 50.0,
+    "w_turnover": 0.0,
+    "w_risk_reject": 0.05,
+    "clip_reward": 15.0
+  },
+  "checkpoint_sha256": "c98f83b54ae820ad46d6a167c3a9e41d1cc9ee011c3a838e7cb503b318cf2141",
+  "scaler_sha256": "daf825c4b36f2e908fafcb29a0ade73c28265b0c633a5bd0ef414e48d8a5ec29"
+}

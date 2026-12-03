@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-03T09:09:36.847334+00:00",
+  "mode": "FULL_HYBRID",
+  "rows_total": 65120,
+  "rows_active_splits": 63320,
+  "checks": {
+    "chronological_per_symbol": true,
+    "split_train_before_val": true,
+    "split_val_before_test": true,
+    "split_test_before_holdout": true,
+    "train_val_strictly_oof_no_frozen_leakage": true,
+    "test_holdout_strictly_frozen_v2": true,
+    "quant_experts_authentic_and_finite": true,
+    "ml_v2_all_valid_and_finite": true,
+    "causal_trail_ret_zero_at_start": true
+  },
+  "all_passed": true
+}

@@ -1,0 +1,681 @@
+{
+  "timestamp_utc": "2026-12-02T22:18:20.974998+00:00",
+  "status": "BLOCKED",
+  "repository_url": "https://github.com/RehanKwatla/Quant-Layer-Stratyn.git",
+  "expected_file_count": 167,
+  "actual_file_count": 0,
+  "verified_authentic_count": 0,
+  "uncertain_count": 0,
+  "missing_count": 167,
+  "additional_files_count": 0,
+  "missing_expected_files": {
+    "quant_layer\\artifacts\\quant\\backtest_results\\breakout\\performance.json": {
+      "sha256": "1552dbe564549d64bbe0a6d9b111b60aca54b2c28e61125187c96803bc50b540",
+      "size_bytes": 2785
+    },
+    "quant_layer\\artifacts\\quant\\backtest_results\\mean_reversion\\performance.json": {
+      "sha256": "0d5723ca9eea754190f3e63bb4aade8555fc6521b9eeb2df742adc595e2a14a9",
+      "size_bytes": 2779
+    },
+    "quant_layer\\artifacts\\quant\\backtest_results\\momentum\\performance.json": {
+      "sha256": "7070c8382f70271fd75533b918c38cc73bac4a100f7bef2f3044bdb01c2a3931",
+      "size_bytes": 2764
+    },
+    "quant_layer\\artifacts\\quant\\backtest_results\\trend\\performance.json": {
+      "sha256": "a5a34bffa6b5a1b3711f764b9afc4e82c8f2c1e006fc2b9b8d23597d2b22f29a",
+      "size_bytes": 2792
+    },
+    "quant_layer\\artifacts\\quant\\calibrated_parameters\\breakout\\calibration.json": {
+      "sha256": "e5042b87d66cf3b6e42d6db302b32c93c7080ab62ba51cf3d3c93f145c3a265f",
+      "size_bytes": 705
+    },
+    "quant_layer\\artifacts\\quant\\calibrated_parameters\\mean_reversion\\calibration.json": {
+      "sha256": "55367493ed899b6b00d49284a312eb4120ca605fd5e7c589e3bbb8da6969341d",
+      "size_bytes": 701
+    },
+    "quant_layer\\artifacts\\quant\\calibrated_parameters\\momentum\\calibration.json": {
+      "sha256": "97e11476efbce2db969829f38228e44147dfdc740c731870e0dbb52e437fb3d2",
+      "size_bytes": 717
+    },
+    "quant_layer\\artifacts\\quant\\calibrated_parameters\\trend\\calibration.json": {
+      "sha256": "884788bfe0c6a4a65e1e4857871db391612fb58cd002b937aaa51f87deaa75c9",
+      "size_bytes": 698
+    },
+    "quant_layer\\artifacts\\quant\\dataset_audit\\data_quality_report.json": {
+      "sha256": "895049f60fa54a7fe4e0c3f75f5a94ebaa9f25c4f62506d69c8fe2910224810f",
+      "size_bytes": 633
+    },
+    "quant_layer\\artifacts\\quant\\dataset_audit\\dataset_metadata.json": {
+      "sha256": "eb20396ab3194a60a641c11514b670b43c47ed091574efac53277d7def418384",
+      "size_bytes": 1212
+    },
+    "quant_layer\\artifacts\\quant\\failure_analysis\\diagnostic_report.json": {
+      "sha256": "bdfe230b908a02d543b6881750ca1bf03d2bc2b90d3cc08527658ee3c8de2eee",
+      "size_bytes": 17882
+    },
+    "quant_layer\\artifacts\\quant\\final_reports\\phase2_summary.json": {
+      "sha256": "687f4a8a808c48cc6d065d33c5b122b623251e263bf0f29e518265c005059ad8",
+      "size_bytes": 29552
+    },
+    "quant_layer\\artifacts\\quant\\final_reports\\portfolio_risk_report.json": {
+      "sha256": "964172af401925c45c81ab46c71fe7319dc6818b61ad43f296df5c53e9c4c138",
+      "size_bytes": 4905
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\breakout\\validation_report.json": {
+      "sha256": "05d56685539005e4c146d89fd9ab7f7d50d71a610be390dde532f32a6463e0ba",
+      "size_bytes": 3940
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\calibration\\frozen_configs.json": {
+      "sha256": "a796922e66d51f24ee0bd07b5029bcfc2f20215195688cf92fba6832bec17bdb",
+      "size_bytes": 4333
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\calibration\\walk_forward_val.json": {
+      "sha256": "86d75d9c6f7d37692535a62881cc9d672014f11f792da2bff6940abaf3a76984",
+      "size_bytes": 17961
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\final_oos\\final_oos_results.json": {
+      "sha256": "b9cd7f10186fa72b5d0f7c35c35acff13d80914ebb4ec408a0deb83e9fa6ffb9",
+      "size_bytes": 9220
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\mean_reversion\\validation_report.json": {
+      "sha256": "2a582ecfbfbbe266c64d00ac7c314d37cfeeb90143d39ce2bc3fc4454c0dc1f7",
+      "size_bytes": 3951
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\momentum\\validation_report.json": {
+      "sha256": "ee40bc4652082e711f80df2bfa610e93277d7397f5ccdd700dc0a37d58f8f758",
+      "size_bytes": 4004
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\multi_stock_validation\\multi_stock_val.json": {
+      "sha256": "d61bfce2d75c313dea77eb40c46ce63ca9e582e0777f0bdd3c32cbe1576196a6",
+      "size_bytes": 7020
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\regime_analysis\\regime_val.json": {
+      "sha256": "d31255954fe67ee5104b69f4d7393483264a8409067a58a3f65681a373d64be6",
+      "size_bytes": 9153
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\reports\\phase2_2_summary.json": {
+      "sha256": "1efe875df101c4b7d62d9b64d1db3d64d2e1c2fc2cfd72bad7a48fce4170d3eb",
+      "size_bytes": 35715
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_2\\trend\\validation_report.json": {
+      "sha256": "27c6056d7d752034a35cbd8f6a4cd85437102e80f1a8f8e8f315f1186e526569",
+      "size_bytes": 3941
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\accepted_configs\\accepted_configs.json": {
+      "sha256": "c36b28a6e80e019f9c7ba71abee81d2d6a2ee8a9301be606c97fea98be6399d5",
+      "size_bytes": 22569
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\data_integrity\\dataset_verification.json": {
+      "sha256": "b1bf0cc8361a78595bd44af24c975fffab79c0fffafbed8d80dbdd79e68cdb33",
+      "size_bytes": 992
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiment_history\\all_experiments.json": {
+      "sha256": "afe07d3d7b97fe997eb699f2ccd3c9d06a1a824214021022ac86fa4314066e07",
+      "size_bytes": 77567
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\breakout\\BRK-2.3.1.json": {
+      "sha256": "c52d63a4717676962df989b9d98c3458e0054f42e23abde6d89ea250bfdabdc5",
+      "size_bytes": 4601
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\breakout\\BRK-2.3.2.json": {
+      "sha256": "80a98fea2333946d881f8f0aa6ba2916f7d7531443a40f4016b2222fc79ec796",
+      "size_bytes": 4409
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\breakout\\BRK-2.3.3.json": {
+      "sha256": "824315c80db6056595990bea373a5c548f02862d1b8628ccdbd9d2f50e01913b",
+      "size_bytes": 4623
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\mean_reversion\\MR-2.3.1.json": {
+      "sha256": "6f5468b3deb4dc7a9123c6b9b7ecaec87eeb78c494210eb4820bc32668610391",
+      "size_bytes": 4677
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\mean_reversion\\MR-2.3.2.json": {
+      "sha256": "7db3b4fbff48ce9c105398b31bbaeeb1cd3267a0e46dcac115658d95c9fb435f",
+      "size_bytes": 4651
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\mean_reversion\\MR-2.3.3.json": {
+      "sha256": "b0f8354471ae3cbb6cf44acd54509804091e29b28d1d8bf4fca977cc1a2c43a5",
+      "size_bytes": 4644
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\momentum\\MOM-2.3.1.json": {
+      "sha256": "0611bda988d698ebcc95f6acc5f22ac01a0be8a4dd8f004955aaf9e27a72c07d",
+      "size_bytes": 4666
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\momentum\\MOM-2.3.2.json": {
+      "sha256": "438bc74ba95997c2070c44be1d8f31ed9b2e98874961c7fc475cbcffdbe5f918",
+      "size_bytes": 4669
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\momentum\\MOM-2.3.3.json": {
+      "sha256": "1cdb12368b0b3e3d417db413a05cdf2c74e9bad1047a09abb1e472652a6312f0",
+      "size_bytes": 4650
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\trend\\TRD-2.3.1.json": {
+      "sha256": "a34a7173357cbf8baf32ebfecb06ed337c69ec3298229959a578d51e55aa23f6",
+      "size_bytes": 4631
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\trend\\TRD-2.3.2.json": {
+      "sha256": "88234fc613d52d270d9349f86b7c78d655084c13732adeb53229760bbaf2560b",
+      "size_bytes": 4608
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\experiments\\trend\\TRD-2.3.3.json": {
+      "sha256": "3d14d34b40b60529fdc281ed10e23f53e35144a5f68c6e8ff5522ab9c414216c",
+      "size_bytes": 4656
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\final_reports\\phase2_3_summary.json": {
+      "sha256": "cf0379a56f102306452c052747eaedf98abcf402031fb2b8aa8da9e20d205658",
+      "size_bytes": 715
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_3\\rejected_configs\\rejected_configs.json": {
+      "sha256": "fcb276cd49b056d0184dcd264fbd543302bb95c1b1b7eda6c8a8555c8c22cac3",
+      "size_bytes": 12202
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_5\\multi_symbol_run.json": {
+      "sha256": "fc9dbc43cf0e95ac2006c1b846fc1f65e612c7795398d2ebdf839d051e7616f5",
+      "size_bytes": 2564
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\accepted_policies.json": {
+      "sha256": "7c157f2558901660ae0ee31b090ac55d3e3048c1a888820762a7f8ab308a534f",
+      "size_bytes": 239
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\allocation_policy_results.json": {
+      "sha256": "166676609d98d40966e90a28aaf201bdfdef2a5184e3970ad0a48199a87c6792",
+      "size_bytes": 7631
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\baseline_inventory.json": {
+      "sha256": "730accf898963a259ebedbd5609e7466bd3bb0c8b1b4ede8ecaf45d60aaa1f53",
+      "size_bytes": 725
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\configuration_hashes.json": {
+      "sha256": "87b646bd5932cd8fe6429869479c6e9afd33e2b1a29631e7897144973b58e1f2",
+      "size_bytes": 687
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\configuration_registry.json": {
+      "sha256": "b601ee88384001d07fa5ae4e3d0df414b6e46ae806d4ad8849ef877792e4dd6a",
+      "size_bytes": 4871
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\conflict_resolution_results.json": {
+      "sha256": "20820d527f27f0b2dae9b7ca9d090d37c95eb45247978a3f7405100a8bb5465b",
+      "size_bytes": 9234
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\experiment_history.json": {
+      "sha256": "25ca087b094d859ec5d5cabec9c482e123b10fa799db0661dd05c06e7840ebbe",
+      "size_bytes": 29858
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\rejected_policies.json": {
+      "sha256": "71d12728811f05842a14ad7c87bcc4bebcb68087c86b6157f6f362d43640b5d5",
+      "size_bytes": 1758
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\strategy_attribution.json": {
+      "sha256": "3eb9edf0f465164f0a5cdd612e6a866152fc2bc62b214982cee41a4fe0b33c9b",
+      "size_bytes": 2337
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6\\strategy_combination_results.json": {
+      "sha256": "198a272a5afbed7b56203efc8151a64d256df8d1c579e39603d685e3cad88a26",
+      "size_bytes": 12999
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\allocation_attribution_audit.json": {
+      "sha256": "825f68b1dd3e18e00b5e69ccbcf0f5cba8b4d0962ab62a60f2a38379c5a97522",
+      "size_bytes": 3043
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\baseline_inventory.json": {
+      "sha256": "7c71f439acb0886379c43f87a1b2f471f644a0d31a8658e61ce118273d867d8f",
+      "size_bytes": 5985
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\dsr_methodology_audit.json": {
+      "sha256": "f5b146cdee8e071ef2b92f296515a36a9e39b0870ea3cdde3c41e66133c61223",
+      "size_bytes": 864
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\mathematical_consistency_report.json": {
+      "sha256": "4837be2b0888bb649956c5759bb5c78ea1c8cc7ea9802aa5e915cc828f67097b",
+      "size_bytes": 837
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\mean_reversion_semantic_audit.json": {
+      "sha256": "880e35383e91818a1893a09b32a0fd8a5f7dca940f5601729a4c24dfd4f82fc3",
+      "size_bytes": 1340
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\metric_consistency_report.json": {
+      "sha256": "8cd4ff902f506e2ae1f3cd3bab3fdc34ee51f68951696ded9cf36275c5655f1a",
+      "size_bytes": 1052
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\ou_confidence_audit.json": {
+      "sha256": "131cdcdf07494f96bdd55343837f8302a282d04d94ce72e87f83f06e8fd13720",
+      "size_bytes": 2236
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\runtime_policy_verification.json": {
+      "sha256": "bf4c6eee88c6be4fc55211318b77ae16f2374dfd8309de9ca24ab923dff1e654",
+      "size_bytes": 1104
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\test_results.json": {
+      "sha256": "fb11558cd33beb6cc89cbfce3d936179b83def49218b67dd2edbc213fd5c999b",
+      "size_bytes": 1951
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_6_1\\updated_config_hashes.json": {
+      "sha256": "2bed822fb83b38daf3ab5f20e8dc3d1e04d85afd090e3b711a29c9976c25ea03",
+      "size_bytes": 1000
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\baseline_reproduction.json": {
+      "sha256": "84adab7032c1aab2e1344abcbda0cd5e3f313e5ade987470af78791f1f96696e",
+      "size_bytes": 3997
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\configuration_hashes.json": {
+      "sha256": "458c0f62443246f8dbf899e9f8b41dc7745f516e395bdd6cb80ea7305d136ea5",
+      "size_bytes": 713
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\cross_stock_validation.json": {
+      "sha256": "165851f293aef9bdcf797906e2c6f2e6b9e08a31e90c8cc2fd0a96efe397a5b7",
+      "size_bytes": 21222
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\execution_filter_experiments.json": {
+      "sha256": "3285457dc611908f0ada5930badc2473ac298d9baf80c0ee1007450a3d1bba70",
+      "size_bytes": 11113
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\final_execution_policy.json": {
+      "sha256": "62d1436cf5ece6a6a053a76d8d4aa5be657bd833099785f27c30ff00c0f09630",
+      "size_bytes": 717
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\holdout_evaluation.json": {
+      "sha256": "6f4a13c43785ec11d4bdc08380b96607812a1d73de0683af92f008dbf8173dac",
+      "size_bytes": 1705
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\risk_override_verification.json": {
+      "sha256": "2aabdca0abe3686798f5654e45642d5d36848facea0a12c6ca1dbb34c630de06",
+      "size_bytes": 1541
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\robustness_report.json": {
+      "sha256": "83972787616577d379720a1b4840b270d1012a73a00b09c9207cff1c5f9d4504",
+      "size_bytes": 3477
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\signal_stability_report.json": {
+      "sha256": "677b94ff46268c85cb9c92351961bbe67c2811ecce8de991e8a3d4de1d0ca9c9",
+      "size_bytes": 390
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\strategy_attribution_report.json": {
+      "sha256": "cc75a8b89a7c575918fae62c96eb2a9d403eaf4eb02075bad0e311f2261f337a",
+      "size_bytes": 4989
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\test_results.json": {
+      "sha256": "775deab76515d064fb488103e09b165768fe7c8cb064bdcdb5ede283eb81c133",
+      "size_bytes": 215
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\transaction_cost_sensitivity.json": {
+      "sha256": "712ed398de418587dfe17f21f64969b21cfeeab3a4690c2a08cdfd9afeae51b3",
+      "size_bytes": 8385
+    },
+    "quant_layer\\artifacts\\quant\\phase_2_7\\turnover_diagnostics.json": {
+      "sha256": "27b4357fd76f3e03416e7df596f7f6b7086271e03817af46dc3cbe695c657f98",
+      "size_bytes": 1604
+    },
+    "quant_layer\\artifacts\\quant\\regime_analysis\\breakout_regimes.json": {
+      "sha256": "e4dc478c040e7f11a0cf41c9d8ca3f1ba332895bc999ac9e20f7910e32f133f0",
+      "size_bytes": 2277
+    },
+    "quant_layer\\artifacts\\quant\\regime_analysis\\mean_reversion_regimes.json": {
+      "sha256": "47637e92dd354af4bdf367b9512d5d454a3f4c1fea7993de5f6ba8fc27b6d04d",
+      "size_bytes": 2292
+    },
+    "quant_layer\\artifacts\\quant\\regime_analysis\\momentum_regimes.json": {
+      "sha256": "e956ff0e72333833573e54c2e978ab590b9cd7f29aaa9ab6026d4d86e9cefac2",
+      "size_bytes": 2276
+    },
+    "quant_layer\\artifacts\\quant\\regime_analysis\\trend_regimes.json": {
+      "sha256": "d40b8a1236163a7382903034548f66b365c3c34d595ebdee939085e270d0f2ab",
+      "size_bytes": 2273
+    },
+    "quant_layer\\artifacts\\quant\\robustness\\breakout_robustness.json": {
+      "sha256": "25cdef259823de9e81b2f6fb0f7d3c127e46b5913fb95f36fba27c4805bd5c82",
+      "size_bytes": 561
+    },
+    "quant_layer\\artifacts\\quant\\robustness\\mean_reversion_robustness.json": {
+      "sha256": "b391c922ea0f90f54413cd037bd6855a1627c99a542139188d3c78367dca4a1a",
+      "size_bytes": 570
+    },
+    "quant_layer\\artifacts\\quant\\robustness\\momentum_robustness.json": {
+      "sha256": "cd5ef77afc8ca24244561547b1fe60208eb5b8cf7956fccf125c8bfc4bdc5405",
+      "size_bytes": 567
+    },
+    "quant_layer\\artifacts\\quant\\robustness\\trend_robustness.json": {
+      "sha256": "918db0d0e439003eba583482b59d770d31b83cca53cf45e85dd7f990ae27a740",
+      "size_bytes": 561
+    },
+    "quant_layer\\artifacts\\quant\\walk_forward\\breakout_walk_forward.json": {
+      "sha256": "2fd7e13be7a79a6825813e029b26598355dc478029713fc114cb3de655313106",
+      "size_bytes": 4252
+    },
+    "quant_layer\\artifacts\\quant\\walk_forward\\mean_reversion_walk_forward.json": {
+      "sha256": "bd5a224edb7eb4acdfc3bcb397e92195bdfae5b1a70ddeeab351e9d9f607b252",
+      "size_bytes": 4160
+    },
+    "quant_layer\\artifacts\\quant\\walk_forward\\momentum_walk_forward.json": {
+      "sha256": "ce1b805fb0fc4b833272a6f05334779cbaeb7e33faa13cfab688f9faa0da2977",
+      "size_bytes": 4292
+    },
+    "quant_layer\\artifacts\\quant\\walk_forward\\trend_walk_forward.json": {
+      "sha256": "29ef70078b4ebb5acf84c4c9abf17daa8ba5d05703a4239232c3b125e555fbf4",
+      "size_bytes": 4233
+    },
+    "quant_layer\\models\\quant_engine\\__init__.py": {
+      "sha256": "c18358ae514696160a68d60f06d881486c52bfb035394e3ca0400f6074135a2d",
+      "size_bytes": 1227
+    },
+    "quant_layer\\models\\quant_engine\\backtesting\\__init__.py": {
+      "sha256": "1351277bcc06916a8513b4bf04e6f84c0a5cdd37a104609cb64b63070f96e655",
+      "size_bytes": 660
+    },
+    "quant_layer\\models\\quant_engine\\backtesting\\engine.py": {
+      "sha256": "4b2ce57cb5c9dc6ae0a13f4b2a9f9bd005fa78d8909afb192c513b25e38b5097",
+      "size_bytes": 15561
+    },
+    "quant_layer\\models\\quant_engine\\backtesting\\execution_simulator.py": {
+      "sha256": "7af66006b37b9afaecc5b2f64a4b0aa8e9535ac847c808df7952691b39373c89",
+      "size_bytes": 9254
+    },
+    "quant_layer\\models\\quant_engine\\backtesting\\performance_metrics.py": {
+      "sha256": "f71533de3521b3a9ef4c423d56ce15b1f9451bae0f7af73cc1c7c9dfa3ae1842",
+      "size_bytes": 9280
+    },
+    "quant_layer\\models\\quant_engine\\backtesting\\portfolio.py": {
+      "sha256": "db06985e003a03e3717247325e53d21a72160e0b95476a252a7950045546cf44",
+      "size_bytes": 6249
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\__init__.py": {
+      "sha256": "d2d86e1946f10ffb933866f8d2240ecf3fe12ba2ad41c0cee8ebfffecaefb60a",
+      "size_bytes": 350
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\atr.py": {
+      "sha256": "ff839dbc90ac28591fc2728dee5245469f04dff3beb2aa0b245a59e2767a8a54",
+      "size_bytes": 1002
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\breakout.py": {
+      "sha256": "98ab97af18d6fa1d976ac50f0672ced48c5dc7f4ad74c772e5f8a504d0a5eb1d",
+      "size_bytes": 7635
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\config.yaml": {
+      "sha256": "99ed30b9cbafa1fcf95e53c602d8a5f1b8716f2a1498be15accaebf35f972e63",
+      "size_bytes": 326
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\donchian.py": {
+      "sha256": "e088decf99d97f2cb2458af6badc09656279807adbc712bd28a06d96bbd43a0e",
+      "size_bytes": 1493
+    },
+    "quant_layer\\models\\quant_engine\\breakout_quant\\volume.py": {
+      "sha256": "60cdfc6f8fbe88315bced22f90fc94eaa2c14fa4782782ed7239ac91fe025f3d",
+      "size_bytes": 662
+    },
+    "quant_layer\\models\\quant_engine\\calibration\\__init__.py": {
+      "sha256": "fd4b25409fb4c5ab212c160c48cee07ceaffb6311b16f62052ca9a166fce8e67",
+      "size_bytes": 499
+    },
+    "quant_layer\\models\\quant_engine\\calibration\\parameter_optimizer.py": {
+      "sha256": "140f56a6e9457ab0f9abaf30661e505f73fa11c300773e7c0468755b1acd85e7",
+      "size_bytes": 3807
+    },
+    "quant_layer\\models\\quant_engine\\calibration\\walk_forward.py": {
+      "sha256": "795fc88d37f427257d71c4e362b992c5c08073765a10a774c3ca6715dac5368e",
+      "size_bytes": 8304
+    },
+    "quant_layer\\models\\quant_engine\\common\\__init__.py": {
+      "sha256": "ea9c4e13246a37ed0eae27898cce74f3bbcef67028bde8341bd4e48c5059ab46",
+      "size_bytes": 1323
+    },
+    "quant_layer\\models\\quant_engine\\common\\base_strategy.py": {
+      "sha256": "daf6a25f8dab20761d78fd3004b8b9bdce85cb988aac0f2a49fdf6781a908229",
+      "size_bytes": 8225
+    },
+    "quant_layer\\models\\quant_engine\\common\\data_loader.py": {
+      "sha256": "7d11dc7af79813183515a26462835c47e6cf08d2b17d7fd28872d972c55cc741",
+      "size_bytes": 20041
+    },
+    "quant_layer\\models\\quant_engine\\common\\indicators.py": {
+      "sha256": "fb8657e373f6fbd1147e9257b6bc65ce7af0203df37b318a70c9527b459a0d82",
+      "size_bytes": 5674
+    },
+    "quant_layer\\models\\quant_engine\\common\\preprocessing.py": {
+      "sha256": "042fbd8b82226d73b7a331580f7ff8bf191b21aa3d2dc767c7b03a030afe287c",
+      "size_bytes": 5827
+    },
+    "quant_layer\\models\\quant_engine\\common\\signal_schema.py": {
+      "sha256": "bad9a37ce3ca6ff70dc2bd6089229802ef7612aeccbcb8769a6f2af113422188",
+      "size_bytes": 6909
+    },
+    "quant_layer\\models\\quant_engine\\conflict_resolver.py": {
+      "sha256": "0ed406ae9916c0068d22871a66a88e0757cc3844d4970f11df939d09d7e0c89d",
+      "size_bytes": 6320
+    },
+    "quant_layer\\models\\quant_engine\\coordinated_engine.py": {
+      "sha256": "438aa6bb8ea7d7cab3417cf55b310a2e1998091a0c657d8aaff9d63a543a8916",
+      "size_bytes": 29610
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\__init__.py": {
+      "sha256": "d2549981d44d1e8a0f3c1223a9ec56176c0af7ef132148ba78f5aa65f4e34299",
+      "size_bytes": 556
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\cointegration.py": {
+      "sha256": "5ee657e0aba17562515175d8fddfa8184db341effa0926650ae4d5c1f97229a0",
+      "size_bytes": 1802
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\config.yaml": {
+      "sha256": "86446408b0599b4bac6a4584493bf9e74f7354271e97cb9709a6bd3896dd5929",
+      "size_bytes": 356
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\mean_reversion.py": {
+      "sha256": "f1f8f451b5c04a98639019f9751ff1738facc8d790179df2e22e6fad6ebdc785",
+      "size_bytes": 6801
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\ou_model.py": {
+      "sha256": "bd10f189748a42cbfa72d817c2523db309b3278c790650dca683955a4dd7cd63",
+      "size_bytes": 3556
+    },
+    "quant_layer\\models\\quant_engine\\mean_reversion_quant\\zscore.py": {
+      "sha256": "6d164be14030c71317ae9f611173b192dc3d5a53001245b7e145fa15a1570529",
+      "size_bytes": 1116
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\__init__.py": {
+      "sha256": "0a6a467203c6f2f4f76cde406d3a98ec296ef63cf51a7959317bd7b08087143c",
+      "size_bytes": 329
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\config.yaml": {
+      "sha256": "c4e5ad803e10c0bdc6559b76812ab5017f0297abfd4692e332f86cab04bceb08",
+      "size_bytes": 355
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\macd.py": {
+      "sha256": "8b118aa0481fc2e70cc62e632e1e1f0629550f0385285eba4a2c03f99205d2e7",
+      "size_bytes": 770
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\momentum.py": {
+      "sha256": "df3f84b2f6072bc8cb9039b742d833f84cdfe4baa51a6fc76a90c49e19e418d5",
+      "size_bytes": 7573
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\roc.py": {
+      "sha256": "170e7687141426922884f01bc0b839754dca52c36e781aefd1829848c016b966",
+      "size_bytes": 1603
+    },
+    "quant_layer\\models\\quant_engine\\momentum_quant\\rsi.py": {
+      "sha256": "1c1f59eae5704abe44b7411ccc212d2dd7fb774b2fba35c97c17cf4eef9ef869",
+      "size_bytes": 1010
+    },
+    "quant_layer\\models\\quant_engine\\multi_symbol_paper_trading.py": {
+      "sha256": "e9fc6c83a57a63bf8fe8fea070a92428a04a81c7f521b70211c05d9e9dd85287",
+      "size_bytes": 21555
+    },
+    "quant_layer\\models\\quant_engine\\paper_trading.py": {
+      "sha256": "30667769dfb837eec3960379213308bb4c20a874043741467ee92cf0456a42bf",
+      "size_bytes": 11627
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\__init__.py": {
+      "sha256": "19d5fb0a295e93c4215e0533f2163ceaab2957a3c7583cbbe0bd773a5e13e7ca",
+      "size_bytes": 725
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\config.yaml": {
+      "sha256": "566a3af9aff80f3610b8364002bbbb830116f792f88e92cd3e12ba91c2676994",
+      "size_bytes": 513
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\cvar.py": {
+      "sha256": "5b6477f22b9e15763e3a5d6d4e917dbc2336c1dcfd10760d614fb352bc09f83b",
+      "size_bytes": 2480
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\optimizer.py": {
+      "sha256": "5ff1d83919f56ff8b245a4cf01f5628f5bdf7e2257a062ac4be1a8ff3d612f27",
+      "size_bytes": 13393
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\position_sizing.py": {
+      "sha256": "bd9ae4bd6549bfbced66867b7f11e9c2af4ee01a8620b2764c3d2cce7baa7686",
+      "size_bytes": 7156
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\risk_controller.py": {
+      "sha256": "c3970bda593805594944d436c9e6cdfab6768e0f73957f00578998956d3613d0",
+      "size_bytes": 5910
+    },
+    "quant_layer\\models\\quant_engine\\portfolio_risk_quant\\risk_metrics.py": {
+      "sha256": "cdd643352b31b88fe859dec95e9086e5f3d8dcc6830fa7c791bc2d3d81c9e84d",
+      "size_bytes": 3141
+    },
+    "quant_layer\\models\\quant_engine\\quant_engine.py": {
+      "sha256": "86d74f66a6324ff7c0dc59f99de6bd1b71a00bd5c634d5d8800db6943560fdca",
+      "size_bytes": 5675
+    },
+    "quant_layer\\models\\quant_engine\\run_failure_analysis.py": {
+      "sha256": "355de22ca315f0221aa0a7985841d2ed79a3f7b3d0616f8dd2c5fa679426dc4c",
+      "size_bytes": 12467
+    },
+    "quant_layer\\models\\quant_engine\\run_historical_validation.py": {
+      "sha256": "fab5d55478efb8525de238b271e842e2029457c5a4e81f7510f48f03ca63b364",
+      "size_bytes": 12223
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_2_validation.py": {
+      "sha256": "234bd2c87b475c51416f30732403a09ac2f4650088ca561b09b3085ac6aa6961",
+      "size_bytes": 11941
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_3_research.py": {
+      "sha256": "c2bda978376f14c52188b01c387cd9699fc1a5705e46ce4091c894d58a1af380",
+      "size_bytes": 14377
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_5_validation.py": {
+      "sha256": "9bae84a39def098ff9cfd86d6937d8c4dead4ab2ea521c2f9444d7614a3fc4c7",
+      "size_bytes": 4373
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_6_1_audit.py": {
+      "sha256": "4818f60426a77b8a6651abbc96a814dd208d99613ffe79c56baa22a4a7bb5905",
+      "size_bytes": 19103
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_6_research.py": {
+      "sha256": "a76f456ea6a8a4e0e5dec880787e35b144a5ea019a9b364936ccbb10af42495e",
+      "size_bytes": 9826
+    },
+    "quant_layer\\models\\quant_engine\\run_phase2_7_research.py": {
+      "sha256": "c09c5397c596014e1e6aa6ffc87dd842bc767615afc976194cee53d13a70383e",
+      "size_bytes": 21222
+    },
+    "quant_layer\\models\\quant_engine\\signal_aggregator.py": {
+      "sha256": "f0da91a44c2fc01f256a43a2e899c1d2e58c3fb5d7f83c44ca8743328488ffb1",
+      "size_bytes": 3223
+    },
+    "quant_layer\\models\\quant_engine\\strategy_orchestrator.py": {
+      "sha256": "471b1625d754922aa2d94b862c65f2268eb0ec601369ab88cb4b5c0f63c5c0b3",
+      "size_bytes": 5700
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_backtesting.py": {
+      "sha256": "7149e7dfba32b34693f54689a7441723972976f27831175ea2b562e98f939152",
+      "size_bytes": 10575
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_breakout.py": {
+      "sha256": "23dff26f725a5a16a2e2969ac292acc8dd30e74558dfea1f534089a1697043f5",
+      "size_bytes": 1868
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_data_loader.py": {
+      "sha256": "b1d3e0cfff49db592c36eb9cb2c1af66a6949463aa9c3b16b50efcee73980e87",
+      "size_bytes": 3483
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_historical_integration.py": {
+      "sha256": "8e8d68c645d85c075693251cc48f6f9cb0355533a301027aa8ddaa3ff1ed67cd",
+      "size_bytes": 3040
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_indicators.py": {
+      "sha256": "926a3e38c0bc59c5f79c71f059d93f9aac6a2c9626609b4659487a9aa1a0d21b",
+      "size_bytes": 2130
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_mean_reversion.py": {
+      "sha256": "c6f7e64b2d6e1905df13d75c98987abf841004b9337d5837f8aaf293d711da34",
+      "size_bytes": 2385
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_momentum.py": {
+      "sha256": "85d3b28b9b1fefc3699ca576231b20202c48f9cb9dab146ab2542f9bac96ede7",
+      "size_bytes": 1684
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_2_refinements.py": {
+      "sha256": "0698a612ba0b09156ad2e6ed64f400f793937339511c6875ebbe657684b224b9",
+      "size_bytes": 4950
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_3_integrity.py": {
+      "sha256": "978ed8db899ae3905183d3df800c599a4de11d2dcf90bc5a1e9c804cf19653a7",
+      "size_bytes": 4582
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_4_readiness.py": {
+      "sha256": "67c8746a196bc8909bf73af5caaedbeb34e67987c4e6852dbf1c1554aa9ba175",
+      "size_bytes": 7674
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_5_multi_symbol.py": {
+      "sha256": "ac033abe47681320581f624fc76bcba4fe999d1ca866e05d569c538f6133dd91",
+      "size_bytes": 5536
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_6_1_integrity.py": {
+      "sha256": "5f0c17a53674ff2799b7d5db39a70ec5b7a25569b2e11d34d120c104b050d6c0",
+      "size_bytes": 15459
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_6_coordination.py": {
+      "sha256": "7b2a6711423647acab641b3213086541d21fc86042a2e116db8ed00342f8450d",
+      "size_bytes": 6399
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_phase2_7_execution.py": {
+      "sha256": "c8dac1fbe45eefd644348271b39d73e08bba56bee9d26bc604a0653842cbed27",
+      "size_bytes": 10391
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_portfolio_risk.py": {
+      "sha256": "a94cb890ffb14f23017bf30450c47fdba36829ced49b7567ecda8b32c2b0acc8",
+      "size_bytes": 5374
+    },
+    "quant_layer\\models\\quant_engine\\tests\\test_trend.py": {
+      "sha256": "c6a4f43132b6d68ddfe93a5d95689ea79dc7d97203e18962c62a0ed6893d3cc1",
+      "size_bytes": 1324
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\__init__.py": {
+      "sha256": "db4a57944a8732261105927ac676e8c217e30be131e3e057b8da5f30dea6754e",
+      "size_bytes": 337
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\adx.py": {
+      "sha256": "661bff5340d67b5f86884ae9f9caf202fe9ab83a2b06eef593683d6969e13c56",
+      "size_bytes": 809
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\config.yaml": {
+      "sha256": "7cd1739909b8dba7eeee4a7bf87f375ef5bb5768d4734b358031fd39cffef05c",
+      "size_bytes": 368
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\kalman.py": {
+      "sha256": "25270232eeb3dd92bb72eb2e1efc633aa87a7363ca25f0ad33c0ab37fbf32e2d",
+      "size_bytes": 2197
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\moving_averages.py": {
+      "sha256": "e280ba13a78e95019aa6c0dba59377c9f17c0d92e3f1fc991cbaeefd00164f8a",
+      "size_bytes": 1342
+    },
+    "quant_layer\\models\\quant_engine\\trend_quant\\trend.py": {
+      "sha256": "abc428e81fd62bb60f932088c73cdcd10dd9412dbae2d4d0401eac4877618115",
+      "size_bytes": 7551
+    },
+    "quant_layer\\models\\quant_engine\\validation\\__init__.py": {
+      "sha256": "dd4412e69322d061426c800794170d681812597bb0f9f63baa17603d0d99e3d2",
+      "size_bytes": 1303
+    },
+    "quant_layer\\models\\quant_engine\\validation\\data_quality.py": {
+      "sha256": "4c679c8a3610056d0f070cbf484f5828dd4e928661fb201e1f189972c2562ca3",
+      "size_bytes": 987
+    },
+    "quant_layer\\models\\quant_engine\\validation\\robustness.py": {
+      "sha256": "7f24c546c0dac81ada61cd919e27b1657da02c2bf1694309e92a4216145d6c7b",
+      "size_bytes": 16087
+    },
+    "quant_layer\\models\\quant_engine\\validation\\strategy_validator.py": {
+      "sha256": "1b9a0807103162a37e442455ceadb5a5eceb4551cd99c22b18660ad3f30447cc",
+      "size_bytes": 3256
+    }
+  }
+}

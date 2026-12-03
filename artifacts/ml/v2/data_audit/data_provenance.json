@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-12-02T20:50:29.130123+00:00",
+  "source_file": "Data\\Raw\\indian-market-historical-ohlcv.csv",
+  "source_sha256": "868b36e45e2c620ef39e38501c735b37c2ed3826793b9475860c10c734fedacc",
+  "source_modified_preserved": true,
+  "derived_artifacts": [
+    {
+      "path": "artifacts\\ml\\v2\\datasets\\adjusted_ohlcv_stocks.parquet",
+      "sha256": "f962881ddec5960674e792121f1b487d5f4a6703d7d5578423c9b158685d19a3"
+    },
+    {
+      "path": "artifacts\\ml\\v2\\datasets\\benchmark_nifty50.parquet",
+      "sha256": "0523b5ffb3aafe21b35abe4cfe2fa533c3f495aeeb6eca76482f59000e465787"
+    }
+  ],
+  "adjustment_formula": "AdjOHLC_t = RawOHLC_t * (adj_close_t / close_t); adj_volume_t = volume_t (already split-adjusted)",
+  "cleaning_rules": [
+    "Filter asset_type == 'stocks'",
+    "Drop rows with NaN or <= 0 in open, high, low, close, adj_close",
+    "Drop rows with high < low or severe OHLC envelope mismatch (> 1%)",
+    "Clamp sub-1% rounding noise so high >= max(open, close) and low <= min(open, close)",
+    "Deduplicate (symbol, date) keeping last record",
+    "Flag (do not drop) zero-volume and flat zero-volume bars"
+  ]
+}

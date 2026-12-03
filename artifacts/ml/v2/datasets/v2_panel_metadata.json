@@ -1,0 +1,16 @@
+{
+  "path": "artifacts\\ml\\v2\\datasets\\v2_panel_master.parquet",
+  "rows": 1415297,
+  "symbols": 400,
+  "train_pool_symbols": 300,
+  "unseen_100_symbols": 100,
+  "eval_30_symbols": 30,
+  "split_counts_train_pool": {
+    "train": 756259,
+    "val": 110639,
+    "excluded_boundary": 74938,
+    "test": 57896,
+    "final_holdout": 57233
+  },
+  "build_seconds": 101.82
+}

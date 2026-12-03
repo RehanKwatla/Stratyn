@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-02T20:51:23.870384+00:00",
+  "checks": {
+    "train_outcome_before_val_seq": true,
+    "val_outcome_before_test_seq": true,
+    "test_outcome_before_holdout_seq": true,
+    "embargo_min_5_days": true,
+    "zero_overlap_train_vs_unseen_100": true,
+    "sp03_29bar_overlap_eliminated": true
+  },
+  "all_passed": true,
+  "gate_5_2_status": "PASS"
+}

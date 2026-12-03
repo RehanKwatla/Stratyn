@@ -1,0 +1,32 @@
+{
+  "SP-01": {
+    "model": "5e8efdf2e46d1a234968509d5186fc2a1dd95f97f6fe83d684c7edff90007b23",
+    "preprocessing": "373afbfe5101a9f108363c83e323373a8a5eeec4447ec8319edf3e1ec2bab562",
+    "calibrators": "bee985aa8a00dcf6d8e9a89da99609c027e11213624b76a20cdeb86c2c104e9a",
+    "config": "defdd7cb48de57507002d8c58c2b7be1124463f5f3367c0bc3cd10f98fe45701"
+  },
+  "SP-02": {
+    "model": "a3b2b2888363422a3b0c81e4d18e25b7c6c20f0d2ead8a07803f7eb6306b30f0",
+    "preprocessing": "78b4fec80428b07ebb4b8c226049bb9fbe625d6d0b22d0c3109dc74b032b0675",
+    "calibrators": "b78312f228112c7d60a4006256d4e8bc7ffd673ffcbcebe711fe06133edcac69",
+    "config": "18330e68bbb8b07f7ecedeb34ea86b010e2cc5168dc9ac207517c4aec64c84d9"
+  },
+  "SP-03": {
+    "model": "5e064a1598e1422590357de33fd44e849c76924a16a177212ed1f94bc5e084ac",
+    "preprocessing": "76c9896d089172529e168c19928009be4e26b9692a2c8000f0a877c453a133e0",
+    "calibrators": "0754a17637a5277f20f2b9663ddeb88eec63a5f0540c8d32a294734990f368a8",
+    "config": "fbab772d04b1644407672fc8c309cf7ee6d6db4243dac4059b5a009cd41576f5"
+  },
+  "SP-04": {
+    "model": "5d281a0cea8203694a454b04c83aeac8cf0864ec040597c7416e789d26bc6adb",
+    "preprocessing": "cedbfbaea8d2f5f7caa80c62a3b999aadb527c41fb07cb1620adebd8954a4e07",
+    "calibrators": "81156d2ce887800f940e2ac7110a159f6c9f0dbc768564ead9e8ae6bd855ae6d",
+    "config": "2e36e65fca1124aae875b0f43e8c31aa5270375774cf6a91b0f44aa1af964654"
+  },
+  "SP-05": {
+    "model": "ae5670a16c0e0acaf2f806a01f9d04f21a8178135b5d24da81510331858a4b41",
+    "preprocessing": "90b07af656a5af8be586b3303b0bfd289767cd4684d6b4c6d147e0d53c4a0f05",
+    "calibrators": "32af5def64173c123fb8d4b987809ae30eb57ae9b20bf56e41228c15837aae92",
+    "config": "ff0c48578e1ea0048b91c59f00921ec4cbfb9dccf66330228e36cac240fbbe5e"
+  }
+}

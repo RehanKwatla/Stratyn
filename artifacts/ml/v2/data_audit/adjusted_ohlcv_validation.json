@@ -1,0 +1,309 @@
+{
+  "timestamp_utc": "2026-12-02T20:50:28.681210+00:00",
+  "raw_dataset": {
+    "path": "Data\\Raw\\indian-market-historical-ohlcv.csv",
+    "sha256": "868b36e45e2c620ef39e38501c735b37c2ed3826793b9475860c10c734fedacc",
+    "size_bytes": 941721054
+  },
+  "raw_integrity_summary": {
+    "total_rows": 7967459,
+    "duplicate_asset_symbol_date": 0,
+    "duplicate_symbol_date_across_asset_types": 0,
+    "null_counts": {
+      "asset_type": 0,
+      "date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 38549,
+      "adj_close": 38549,
+      "volume": 0,
+      "dividends": 0,
+      "stock_splits": 0,
+      "symbol": 0
+    },
+    "nonpositive_price_rows": 2399,
+    "high_lt_low_rows": 1,
+    "ohlc_envelope_violation_rows": 107,
+    "zero_volume_rows": 419140,
+    "negative_volume_rows": 0,
+    "flat_ohlc_zero_volume_rows": 347191,
+    "close_ne_adj_close_rows": 5337208,
+    "adj_close_gt_close_rows": 0,
+    "nonzero_dividend_rows": 24283,
+    "nonzero_split_rows": 1580
+  },
+  "by_asset_type": {
+    "commodities": {
+      "rows": 49134,
+      "unique_symbols": 8,
+      "min_date": "1997-10-29",
+      "max_date": "2026-10-25",
+      "null_close": 0,
+      "null_adj_close": 0
+    },
+    "etfs": {
+      "rows": 52359,
+      "unique_symbols": 17,
+      "min_date": "2009-01-02",
+      "max_date": "2026-10-23",
+      "null_close": 293,
+      "null_adj_close": 293
+    },
+    "forex": {
+      "rows": 46891,
+      "unique_symbols": 8,
+      "min_date": "2003-12-01",
+      "max_date": "2026-10-23",
+      "null_close": 244,
+      "null_adj_close": 244
+    },
+    "indices": {
+      "rows": 71320,
+      "unique_symbols": 17,
+      "min_date": "1997-07-01",
+      "max_date": "2026-10-23",
+      "null_close": 22,
+      "null_adj_close": 22
+    },
+    "stocks": {
+      "rows": 7747755,
+      "unique_symbols": 2654,
+      "min_date": "1991-01-02",
+      "max_date": "2026-10-23",
+      "null_close": 37990,
+      "null_adj_close": 37990
+    }
+  },
+  "corporate_action_validation": {
+    "total_stock_split_events": 1580,
+    "unadjusted_split_suspects_count": 6,
+    "factor_jump_on_split_count": 1,
+    "sample_split_events": [
+      {
+        "symbol": "20MICRONS",
+        "date": "2013-01-28",
+        "stock_splits": 2.0,
+        "close_ratio": 1.0524385300801247,
+        "adj_ret": 0.05243854753669819,
+        "factor_jump_ratio": 1.0000000165867868
+      },
+      {
+        "symbol": "360ONE",
+        "date": "2023-03-02",
+        "stock_splits": 2.0,
+        "close_ratio": 0.9948682696635216,
+        "adj_ret": -0.0051317041013942966,
+        "factor_jump_ratio": 1.0000000263704099
+      },
+      {
+        "symbol": "3IINFOLTD",
+        "date": "2007-08-27",
+        "stock_splits": 2.0,
+        "close_ratio": 0.9872727272727273,
+        "adj_ret": -0.012727307130072973,
+        "factor_jump_ratio": 0.9999999651537014
+      },
+      {
+        "symbol": "3IINFOLTD",
+        "date": "2021-08-30",
+        "stock_splits": 0.1,
+        "close_ratio": 1.0,
+        "adj_ret": 0.0,
+        "factor_jump_ratio": 1.0
+      },
+      {
+        "symbol": "AAATECH",
+        "date": "2022-09-13",
+        "stock_splits": 1.5,
+        "close_ratio": 0.9477247302912851,
+        "adj_ret": -0.05227541929689428,
+        "factor_jump_ratio": 0.9999998421607301
+      },
+      {
+        "symbol": "AAATECH",
+        "date": "2022-09-14",
+        "stock_splits": 1.5,
+        "close_ratio": 1.100000018165225,
+        "adj_ret": 0.10000021555184047,
+        "factor_jump_ratio": 1.0000001794423745
+      },
+      {
+        "symbol": "AAKASH",
+        "date": "2020-03-26",
+        "stock_splits": 1.5,
+        "close_ratio": 0.91150832855197,
+        "adj_ret": -0.08849167144803005,
+        "factor_jump_ratio": 1.0
+      },
+      {
+        "symbol": "AAKASH",
+        "date": "2022-02-03",
+        "stock_splits": 10.0,
+        "close_ratio": 1.1000885320605873,
+        "adj_ret": 0.10008853206058732,
+        "factor_jump_ratio": 1.0
+      },
+      {
+        "symbol": "AARON",
+        "date": "2019-08-29",
+        "stock_splits": 1.1,
+        "close_ratio": 1.0000000785378946,
+        "adj_ret": 8.080218472095169e-08,
+        "factor_jump_ratio": 1.0000000022642899
+      },
+      {
+        "symbol": "AARON",
+        "date": "2020-09-03",
+        "stock_splits": 1.9090909090909092,
+        "close_ratio": 1.0782829425418003,
+        "adj_ret": 0.07828294667419988,
+        "factor_jump_ratio": 1.0000000038323889
+      }
+    ],
+    "total_dividend_events": 24029,
+    "median_adj_vs_totalret_diff_on_div": 0.0001059238461371681,
+    "p95_adj_vs_totalret_diff_on_div": 0.00156369295118719,
+    "anomalous_factor_jumps_without_ca_count": 6,
+    "anomalous_factor_jumps_sample": [
+      {
+        "symbol": "BERGEPAINT",
+        "date": "2005-07-28",
+        "close": 18.953125,
+        "adj_close": 15.639994621276855,
+        "factor_change": 1.48226623833083
+      },
+      {
+        "symbol": "BERGEPAINT",
+        "date": "2005-07-29",
+        "close": 10.93305492401123,
+        "adj_close": 6.086547374725342,
+        "factor_change": 0.6746425119405189
+      },
+      {
+        "symbol": "BERGEPAINT",
+        "date": "2005-11-04",
+        "close": 11.532737731933594,
+        "adj_close": 9.516738891601562,
+        "factor_change": 1.4822663602324204
+      },
+      {
+        "symbol": "BERGEPAINT",
+        "date": "2005-11-07",
+        "close": 11.689604759216309,
+        "adj_close": 6.507727146148682,
+        "factor_change": 0.6746426143260541
+      },
+      {
+        "symbol": "NCC",
+        "date": "2002-08-12",
+        "close": 2.6593639850616455,
+        "adj_close": 2.115156412124634,
+        "factor_change": 4.572357359500762
+      },
+      {
+        "symbol": "NCC",
+        "date": "2004-04-27",
+        "close": 9.645934104919434,
+        "adj_close": 7.672008991241455,
+        "factor_change": 1.2690319771577698
+      }
+    ],
+    "conclusion": "Raw OHLC and Volume are already backward split-adjusted (Yahoo Finance convention), while adj_close additionally adjusts backward for cash dividends. Deriving AdjOpen/AdjHigh/AdjLow = Open/High/Low * (adj_close / close) produces consistent total-return-adjusted OHLC without double-adjusting splits or altering volume."
+  },
+  "sp01_data_prepared_comparison": {
+    "RELIANCE": {
+      "overlap_rows": 7734,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 46.115758,
+      "matches_adj_close": true
+    },
+    "TCS": {
+      "overlap_rows": 6011,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 501.841102,
+      "matches_adj_close": true
+    },
+    "INFY": {
+      "overlap_rows": 7738,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 235.2781,
+      "matches_adj_close": true
+    },
+    "HDFCBANK": {
+      "overlap_rows": 7738,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 55.497412,
+      "matches_adj_close": true
+    },
+    "ICICIBANK": {
+      "overlap_rows": 6040,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 50.370888,
+      "matches_adj_close": true
+    },
+    "SBIN": {
+      "overlap_rows": 7736,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 61.677901,
+      "matches_adj_close": true
+    },
+    "ITC": {
+      "overlap_rows": 7735,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 96.361862,
+      "matches_adj_close": true
+    },
+    "HINDUNILVR": {
+      "overlap_rows": 7737,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 262.350549,
+      "matches_adj_close": true
+    },
+    "LT": {
+      "overlap_rows": 6042,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 215.211592,
+      "matches_adj_close": true
+    },
+    "BHARTIARTL": {
+      "overlap_rows": 6040,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 40.977222,
+      "matches_adj_close": true
+    },
+    "TATASTEEL": {
+      "overlap_rows": 7738,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 74.045157,
+      "matches_adj_close": true
+    },
+    "SUNPHARMA": {
+      "overlap_rows": 7733,
+      "max_abs_diff_vs_adj_close": 5e-05,
+      "max_abs_diff_vs_raw_close": 98.499749,
+      "matches_adj_close": true
+    }
+  },
+  "cleaned_adjusted_panel": {
+    "path": "artifacts\\ml\\v2\\datasets\\adjusted_ohlcv_stocks.parquet",
+    "sha256": "f962881ddec5960674e792121f1b487d5f4a6703d7d5578423c9b158685d19a3",
+    "rows": 7512813,
+    "symbols": 1895,
+    "min_date": "1991-01-02",
+    "max_date": "2026-10-23",
+    "envelope_violations_minor_fixed": 22,
+    "envelope_violations_severe_dropped": 35,
+    "bad_adj_factor_dropped": 0,
+    "post_clean_high_lt_low": 0,
+    "post_clean_nonpositive_adj_prices": 0
+  },
+  "benchmark_nifty50": {
+    "path": "artifacts\\ml\\v2\\datasets\\benchmark_nifty50.parquet",
+    "sha256": "0523b5ffb3aafe21b35abe4cfe2fa533c3f495aeeb6eca76482f59000e465787",
+    "rows": 4684,
+    "min_date": "2007-09-17",
+    "max_date": "2026-10-23"
+  },
+  "gate_5_1_status": "PASS"
+}
