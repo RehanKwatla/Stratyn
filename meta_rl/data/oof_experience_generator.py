@@ -33,6 +33,59 @@ from trained_agents_v2.common.data_loader import load_v2_panel
 from trained_agents_v2.common.evaluation import fit_val_calibrators
 from trained_agents_v2.common.specialist_model import SpecialistV2Model
 from trained_agents_v2.common.specs import SPECIALIST_DIRS, SPECIALIST_SPECS
+
+
+def compute_causal_trail_ret_20_series(
+    proposed_dir: pd.Series | np.ndarray,
+    exec_ret_1d: pd.Series | np.ndarray,
+    window: int = 20,
+    min_periods: int = 5,
+    lag: int = 2,
+) -> pd.Series:
+    """Compute causal trailing mean counterfactual 1-bar return for one symbol's chronological series.
+
+    At decision bar t:
+      cf_ret_1d[k] = (1.0 if proposed_dir[k] > 0 else 0.0) * exec_ret_1d[k]
+      causal_trail_ret_20[t] = mean(cf_ret_1d[t - lag - window + 1 : t - lag + 1])
+    with `min_periods=5` and `fillna(0.0)` (decimal return units).
+    Because `exec_ret_1d[k] = adj_open[k+2] / adj_open[k+1] - 1.0`, `lag=2` guarantees
+    that at bar t only `adj_open[<= t]` is used (zero future leakage).
+    """
+    p_dir = np.asarray(proposed_dir, dtype=np.float64)
+    e_ret = pd.Series(np.asarray(exec_ret_1d, dtype=np.float64)).fillna(0.0)
+    e_ret = e_ret.where(np.isfinite(e_ret), 0.0)
+    pos_w = np.where(np.isfinite(p_dir) & (p_dir > 0.0), 1.0, 0.0)
+    cf_1d = pd.Series(pos_w * e_ret.to_numpy(dtype=np.float64))
+    if isinstance(proposed_dir, pd.Series):
+        cf_1d.index = proposed_dir.index
+    return cf_1d.shift(lag).rolling(window, min_periods=min_periods).mean().fillna(0.0).astype(np.float32)
+
+
+def compute_causal_trail_ret_20_at_last(
+    adj_open: pd.Series | np.ndarray,
+    proposed_dir: pd.Series | np.ndarray,
+    window: int = 20,
+    min_periods: int = 5,
+    lag: int = 2,
+) -> float:
+    """Point-in-time scalar `causal_trail_ret_20` at the final bar of `adj_open` (decimal units).
+
+    Strictly uses only `adj_open` up to the final bar (`t = len - 1`), because `exec_ret_1d[k]`
+    for `k <= t - 2` only references `adj_open[k + 1]` and `adj_open[k + 2]` (both `<= adj_open[t]`).
+    Returns `0.0` when fewer than `min_periods + lag` bars exist or values are non-finite.
+    """
+    ao = pd.Series(np.asarray(adj_open, dtype=np.float64))
+    p_dir = np.asarray(proposed_dir, dtype=np.float64)
+    n = min(len(ao), len(p_dir))
+    if n < min_periods + lag:
+        return 0.0
+    ao = ao.iloc[-n:].reset_index(drop=True)
+    p_dir = p_dir[-n:]
+    ao = ao.where(np.isfinite(ao) & (ao > 0.0), np.nan)
+    exec_ret_1d = (ao.shift(-2) / ao.shift(-1) - 1.0).clip(-0.30, 0.30)
+    trail_s = compute_causal_trail_ret_20_series(p_dir, exec_ret_1d, window=window, min_periods=min_periods, lag=lag)
+    val = float(trail_s.iloc[-1])
+    return val if np.isfinite(val) else 0.0
 from trained_agents_v2.common.splits import apply_preprocessor, compute_symbol_split_labels, fit_train_preprocessor
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -431,8 +484,12 @@ def generate_hybrid_experience_dataset(seed: int = 42) -> Path:
         cf_1d = pos_w * base["exec_ret_1d"].fillna(0.0)
         base[f"cf_ret_1d_{s}"] = cf_1d.astype(np.float32)  # RESEARCH/BASELINE LABEL ONLY, NEVER IN OBS!
         base[f"causal_trail_ret_20_{s}"] = (
-            base.groupby("symbol")[f"cf_ret_1d_{s}"]
-            .transform(lambda x: x.shift(2).rolling(20, min_periods=5).mean().fillna(0.0))
+            base.groupby("symbol", sort=False)
+            .apply(
+                lambda g: compute_causal_trail_ret_20_series(g[f"{s}_proposed_dir"], g["exec_ret_1d"]),
+                include_groups=False,
+            )
+            .reset_index(level=0, drop=True)
             .astype(np.float32)
         )
 

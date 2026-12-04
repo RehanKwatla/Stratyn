@@ -10,13 +10,14 @@ import numpy as np
 import pandas as pd
 from sb3_contrib import MaskablePPO
 
-from meta_rl.data.oof_experience_generator import CONTEXT_FEATURES
+from meta_rl.data.oof_experience_generator import CONTEXT_FEATURES, compute_causal_trail_ret_20_at_last
 from meta_rl.environment.risk_controller import DeterministicRiskController, RiskConfig
 from meta_rl.environment.trading_env import EXPERT_KEYS_ORDER
 from meta_rl.experts.adapter_registry import ExpertRegistry
 from meta_rl.experts.ml_v2_adapters import _ensure_ohlcv_columns
 from meta_rl.experts.schemas import ACTION_SPACE_MAPPING
 from trained_agents_v2.common.features import build_all_v2_features, build_benchmark_context_features
+from trained_agents_v2.common.splits import apply_preprocessor
 
 ROOT = Path(__file__).resolve().parents[2]
 FINAL_MODEL_DIR = ROOT / "meta_rl" / "models" / "final"
@@ -45,6 +46,67 @@ class HybridSelectorPredictor:
         self.reg_status = self.registry.verify_all()
         self.risk_ctrl = DeterministicRiskController(RiskConfig())
 
+    def _compute_causal_trail_rets(
+        self,
+        symbol: str,
+        s: pd.DataFrame,
+        feats: pd.DataFrame,
+        dir_outs: dict[str, Any],
+        expert_dir_history: dict[str, Any] | None = None,
+    ) -> dict[str, float]:
+        """Compute causal `causal_trail_ret_20` (decimal units) per directional expert at decision bar t."""
+        n = len(s)
+        ao = s["adj_open"].to_numpy(dtype=np.float64)
+        out: dict[str, float] = {}
+        hist_tail = 21  # need indices [n - 22 .. n - 3] for lag=2, window=20
+
+        for k in EXPERT_KEYS_ORDER:
+            eid = k.upper().replace("_", "-")
+            if not dir_outs[eid].validity or n < 7:
+                out[eid] = 0.0
+                continue
+
+            if expert_dir_history is not None and (eid in expert_dir_history or k in expert_dir_history):
+                raw_dirs = expert_dir_history.get(eid, expert_dir_history.get(k))
+                dirs_arr = np.asarray(raw_dirs, dtype=np.float64)
+                out[eid] = compute_causal_trail_ret_20_at_last(ao, dirs_arr)
+                continue
+
+            adp = self.registry.directional_adapters[eid]
+            start_idx = max(0, n - 1 - hist_tail)
+            end_idx = n - 1  # exclusive: [start_idx .. n - 2], lag=2 only uses <= n - 3
+            dirs_full = np.zeros(n, dtype=np.float64)
+
+            if eid.startswith("QP-"):
+                for idx in range(start_idx, max(start_idx, end_idx - 1)):
+                    sub_s = s.iloc[: idx + 1]
+                    if len(sub_s) >= 60:
+                        o_hist = adp.predict(symbol, sub_s)
+                        dirs_full[idx] = float(o_hist.direction) if o_hist.validity else 0.0
+            else:
+                model = adp.model
+                fcols = model.config["feature_columns"]
+                seq_len = int(model.config.get("seq_len", 30))
+                scaled_all = apply_preprocessor(feats[fcols].to_numpy(dtype=np.float32), model.preprocessor)
+                seqs, seq_idxs = [], []
+                for idx in range(start_idx, max(start_idx, end_idx - 1)):
+                    if idx - seq_len + 1 >= 0:
+                        w = scaled_all[idx - seq_len + 1 : idx + 1]
+                        if np.isfinite(w).all():
+                            seqs.append(w)
+                            seq_idxs.append(idx)
+                if seqs:
+                    reg_p, _, cal_p = model.predict_batch(np.asarray(seqs, dtype=np.float32))
+                    sigs = model.compute_directional_and_risk_signals(reg_p, cal_p)
+                    ds_arr = sigs["directional_score"]
+                    th = float(adp.entry_threshold)
+                    for pos_i, idx in enumerate(seq_idxs):
+                        ds = float(ds_arr[pos_i])
+                        dirs_full[idx] = 1.0 if ds > th else (-1.0 if ds < -th else 0.0)
+
+            out[eid] = compute_causal_trail_ret_20_at_last(ao, dirs_full)
+        return out
+
     def predict(
         self,
         symbol: str,
@@ -52,6 +114,7 @@ class HybridSelectorPredictor:
         bench_df: pd.DataFrame,
         portfolio_state: dict[str, float] | None = None,
         prev_action: int = 8,
+        expert_dir_history: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         ps = portfolio_state or {}
         pos_w = float(ps.get("position_weight", 0.0))
@@ -76,7 +139,7 @@ class HybridSelectorPredictor:
         if "date" not in s.columns:
             s["date"] = s.index
         s["date"] = pd.to_datetime(s["date"]).dt.normalize()
-        s = s.sort_values("date").reset_index(drop=True)
+        s = s.sort_values("date").drop_duplicates(subset=["date"], keep="last").reset_index(drop=True)
         for col in ("open", "high", "low", "close", "volume"):
             if f"adj_{col}" not in s.columns and col in s.columns:
                 if col == "volume":
@@ -96,14 +159,16 @@ class HybridSelectorPredictor:
             b["adj_close"] = b["close"]
         if "adj_open" not in b.columns:
             b["adj_open"] = b["open"] * (b["adj_close"] / b["close"])
+        b = b[~b.index.duplicated(keep="last")].sort_index()
 
         feats = build_all_v2_features(s, build_benchmark_context_features(b))
         last = feats.iloc[-1]
         ts = str(pd.Timestamp(last["date"]).date())
 
         # Run all 8 directional adapters + SP-05 risk adapter
-        dir_outs = {eid: adp.predict(symbol, stock_df, bench_df, position_state=pos_state) for eid, adp in self.registry.directional_adapters.items()}
-        sp05_out = self.registry.risk_adapter.predict_risk(symbol, stock_df, bench_df)
+        dir_outs = {eid: adp.predict(symbol, s, b, position_state=pos_state) for eid, adp in self.registry.directional_adapters.items()}
+        sp05_out = self.registry.risk_adapter.predict_risk(symbol, s, b)
+        trail_rets = self._compute_causal_trail_rets(symbol, s, feats, dir_outs, expert_dir_history=expert_dir_history)
 
         # Build exact scaled observation matching HybridStrategySelectorEnv
         raw_ctx = np.asarray([float(last[c]) for c in CONTEXT_FEATURES], dtype=np.float32)
@@ -132,7 +197,7 @@ class HybridSelectorPredictor:
                 exp_vals += [
                     1.0, float(o.directional_score or 0.0),
                     float(np.clip((o.expected_return or 0.0) * 10.0, -5.0, 5.0)),
-                    float(o.direction), 0.0,
+                    float(o.direction), float(np.clip(trail_rets.get(eid, 0.0) * 100.0, -5.0, 5.0)),
                     float(o.confidence or 0.0), float(o.uncertainty or 1.0),
                 ]
             else:
@@ -160,12 +225,13 @@ class HybridSelectorPredictor:
         sel_name = ACTION_SPACE_MAPPING[act_idx]
 
         if act_idx == 8:
-            prop_dir, prop_act, prop_conf, prop_w = 0, "NO_TRADE", 1.0, pos_w
+            prop_dir, prop_act, prop_conf, prop_exp_ret, prop_w = 0, "NO_TRADE", 1.0, 0.0, pos_w
         else:
             eo = dir_outs[sel_name]
             prop_dir = eo.direction
             prop_act = eo.proposed_action
             prop_conf = float(eo.confidence or 0.5)
+            prop_exp_ret = float(eo.expected_return or 0.0)
             prop_w = self.risk_ctrl.cfg.max_position_weight * max(0.35, prop_conf) if prop_dir > 0 else 0.0
 
         rdec = self.risk_ctrl.evaluate(
@@ -177,6 +243,11 @@ class HybridSelectorPredictor:
             portfolio_drawdown=p_dd,
             market_bench_dd_60=float(last["bench_dd_60"]) if np.isfinite(last["bench_dd_60"]) else 0.0,
             market_data_valid=True,
+            symbol=symbol,
+            strategy_id=sel_name,
+            expected_return=prop_exp_ret,
+            confidence=prop_conf,
+            signal_timestamp=pd.Timestamp(last["date"]).to_pydatetime(),
         )
 
         if rdec.action_taken == "FORCED_EXIT" or (rdec.approved and rdec.approved_target_weight < pos_w - 1e-4):

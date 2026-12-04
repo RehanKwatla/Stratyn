@@ -259,11 +259,14 @@ class HybridStrategySelectorEnv(gym.Env):
         if action == 8:
             prop_dir = 0
             prop_weight = curr_w
+            prop_conf = 1.0
+            prop_exp_ret = 0.0
         else:
             k = EXPERT_KEYS_ORDER[action]
             prop_dir = int(row[f"{k}_proposed_dir"])
-            conf = float(row[f"{k}_confidence"])
-            prop_weight = self.risk_ctrl.cfg.max_position_weight * max(0.35, conf) if prop_dir > 0 else 0.0
+            prop_conf = float(row[f"{k}_confidence"])
+            prop_exp_ret = float(row[f"{k}_expected_return"])
+            prop_weight = self.risk_ctrl.cfg.max_position_weight * max(0.35, prop_conf) if prop_dir > 0 else 0.0
 
         # Authoritative Deterministic RiskController Gate
         rdec = self.risk_ctrl.evaluate(
@@ -275,12 +278,21 @@ class HybridStrategySelectorEnv(gym.Env):
             portfolio_drawdown=pre_dd,
             market_bench_dd_60=float(row["bench_dd_60"]) if np.isfinite(row["bench_dd_60"]) else 0.0,
             market_data_valid=(fill_next > 0.0 and np.isfinite(fill_next)),
+            symbol=self._cur_sym,
+            strategy_id=ACTION_SPACE_MAPPING[action],
+            expected_return=prop_exp_ret,
+            confidence=prop_conf,
+            signal_timestamp=pd.Timestamp(row["date"]).to_pydatetime(),
         )
 
-        # Execute approved order at next_open
-        exec_res = self.executor.execute_target_weight(
-            self.portfolio, rdec.approved_target_weight, fill_next, is_zero_volume=is_zero_vol
-        )
+        # Execute approved order at next_open (never execute risk-rejected decisions)
+        if rdec.approved:
+            exec_res = self.executor.execute_target_weight(
+                self.portfolio, rdec.approved_target_weight, fill_next, is_zero_volume=is_zero_vol
+            )
+        else:
+            from meta_rl.environment.execution_engine import ExecutionResult
+            exec_res = ExecutionResult(False, "NONE", 0.0, fill_next, 0.0, 0.0, 0.0, "RISK_REJECTED")
 
         # Advance to next bar and mark portfolio to next2_open (exact 1-bar holding valuation)
         new_eq = self.portfolio.update_mark(next2_open)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 
 @dataclass
@@ -36,6 +37,8 @@ class PortfolioState:
         return float(max(0.0, 1.0 - eq / peak)) if peak > 1e-9 else 0.0
 
     def update_mark(self, mark_price: float) -> float:
+        if not math.isfinite(mark_price) or mark_price <= 0.0:
+            return float(self.last_equity)
         eq = self.equity(mark_price)
         self.peak_equity = max(self.peak_equity, eq)
         self.last_equity = eq

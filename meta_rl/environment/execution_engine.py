@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 from meta_rl.environment.portfolio_manager import PortfolioState
 
@@ -37,8 +38,10 @@ class DeliveryExecutionEngine:
         fill_price: float,
         is_zero_volume: bool = False,
     ) -> ExecutionResult:
-        if fill_price <= 0.0 or not (fill_price == fill_price):  # NaN/non-pos guard
+        if not math.isfinite(fill_price) or fill_price <= 0.0:
             return ExecutionResult(False, "NONE", 0.0, 0.0, 0.0, 0.0, 0.0, "INVALID_FILL_PRICE")
+        if not math.isfinite(target_weight):
+            return ExecutionResult(False, "NONE", 0.0, fill_price, 0.0, 0.0, 0.0, "INVALID_TARGET_WEIGHT")
         if is_zero_volume:
             return ExecutionResult(False, "NONE", 0.0, fill_price, 0.0, 0.0, 0.0, "ZERO_VOLUME_SUSPENDED")
 

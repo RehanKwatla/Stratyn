@@ -1,8 +1,10 @@
 """Independent Deterministic Fail-Closed Risk Controller (delegates to authentic Quant RiskController when present)."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -19,6 +21,22 @@ class RiskConfig:
     flatten_drawdown: float = 0.20          # 20% portfolio drawdown -> forced EXIT
     market_stress_dd: float = 0.14          # NIFTY 60d DD <= -14% -> halt new entries
     allow_short_selling: bool = False       # Indian equity delivery: long-only
+
+    @classmethod
+    def from_training_config(cls, config_path: Path | str) -> "RiskConfig":
+        """Load RiskConfig overrides from a hybrid_training_config.json file."""
+        raw = json.loads(Path(config_path).read_text(encoding="utf-8"))
+        sec = raw.get("execution_and_risk", {})
+        defaults = cls()
+        return cls(
+            max_position_weight=float(sec.get("max_position_weight", defaults.max_position_weight)),
+            position_stop_loss=float(sec.get("position_stop_loss", defaults.position_stop_loss)),
+            max_holding_bars=int(sec.get("max_holding_bars", defaults.max_holding_bars)),
+            halt_drawdown=float(sec.get("halt_drawdown", defaults.halt_drawdown)),
+            flatten_drawdown=float(sec.get("flatten_drawdown", defaults.flatten_drawdown)),
+            market_stress_dd=float(sec.get("market_stress_dd", defaults.market_stress_dd)),
+            allow_short_selling=bool(sec.get("allow_short_selling", defaults.allow_short_selling)),
+        )
 
 
 @dataclass
@@ -72,14 +90,29 @@ class DeterministicRiskController:
         market_bench_dd_60: float,
         market_data_valid: bool = True,
         symbol: str = "SINGLE_ASSET",
+        strategy_id: str = "meta_rl_selector",
+        expected_return: float = 0.01,
+        estimated_risk: float = 0.20,
+        confidence: float = 0.80,
+        holding_period: int = 5,
+        daily_return: float = 0.0,
+        signal_timestamp: datetime | None = None,
     ) -> RiskDecision:
         reasons: list[str] = []
 
-        # 0. Fail closed on invalid / non-finite state
-        if not market_data_valid or not (
-            np.isfinite(proposed_weight) and np.isfinite(current_weight) and
-            np.isfinite(unrealized_pnl_pct) and np.isfinite(portfolio_drawdown) and
-            np.isfinite(market_bench_dd_60)
+        # 0. Fail closed on invalid / non-finite state or out-of-domain direction/metadata
+        if (
+            not market_data_valid
+            or proposed_direction not in (-1, 0, 1)
+            or not (
+                np.isfinite(proposed_weight) and np.isfinite(current_weight) and
+                np.isfinite(unrealized_pnl_pct) and np.isfinite(portfolio_drawdown) and
+                np.isfinite(market_bench_dd_60) and np.isfinite(expected_return) and
+                np.isfinite(estimated_risk) and np.isfinite(confidence) and
+                np.isfinite(daily_return)
+            )
+            or estimated_risk < 0.0
+            or not (0.0 <= confidence <= 1.0)
         ):
             return RiskDecision(False, current_weight, "REJECTED", ["FAIL_CLOSED_INVALID_INPUT"])
 
@@ -116,17 +149,20 @@ class DeterministicRiskController:
 
             # Authentic Quant RiskController hard pre-trade enforcement when available
             if self.using_authentic_quant_risk and self._quant_rc is not None:
+                sig_ts = signal_timestamp or datetime.now(timezone.utc)
+                if sig_ts.tzinfo is None:
+                    sig_ts = sig_ts.replace(tzinfo=timezone.utc)
                 sig = self._StrategySignal(
-                    strategy_id="meta_rl_selector",
+                    strategy_id=str(strategy_id or "meta_rl_selector"),
                     strategy_type="portfolio_risk_quant",
                     symbol=symbol,
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=sig_ts,
                     direction=self._SignalDirection.LONG,
                     signal_strength=1.0,
-                    expected_return=0.01,
-                    estimated_risk=0.20,
-                    confidence=0.80,
-                    holding_period=5,
+                    expected_return=float(expected_return),
+                    estimated_risk=float(estimated_risk),
+                    confidence=float(confidence),
+                    holding_period=max(1, int(holding_period)),
                     valid=True,
                 )
                 q_dec = self._quant_rc.evaluate_order(
@@ -135,7 +171,7 @@ class DeterministicRiskController:
                     current_weights={symbol: float(current_weight)},
                     current_cash_fraction=float(max(0.0, 1.0 - current_weight)),
                     current_drawdown=float(max(0.0, portfolio_drawdown)),
-                    daily_return=0.0,
+                    daily_return=float(daily_return),
                 )
                 if not q_dec.approved:
                     return RiskDecision(False, float(q_dec.approved_weight), "REJECTED", list(q_dec.reasons))
