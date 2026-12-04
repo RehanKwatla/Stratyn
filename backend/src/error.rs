@@ -21,7 +21,7 @@ pub enum AppError {
 
 #[derive(Serialize)]
 struct ErrorBody {
-    status: &'static str,
+    status: u16,
     code: &'static str,
     message: String,
     timestamp_utc: String,
@@ -43,7 +43,7 @@ impl IntoResponse for AppError {
             AppError::Internal(msg) => (StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", msg),
         };
         let body = ErrorBody {
-            status: "ERROR",
+            status: status.as_u16(),
             code,
             message,
             timestamp_utc: Utc::now().to_rfc3339(),
