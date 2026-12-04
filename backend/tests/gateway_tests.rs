@@ -174,3 +174,25 @@ fn test_router_and_config_debug_redacts_secrets() {
     assert!(!debug_str.contains("test-secret-api-key"));
     assert!(debug_str.contains("[REDACTED]"));
 }
+
+#[tokio::test]
+async fn test_rust_to_python_intel_route_requires_auth_and_circuit_breaks() {
+    let app = build_router(AppState::new(test_config()));
+
+    // Must require Bearer auth (never expose Python endpoints publicly)
+    let unauth_req = Request::builder()
+        .uri("/api/v1/intel/candidates/RELIANCE")
+        .body(Body::empty())
+        .unwrap();
+    let unauth_resp = app.clone().oneshot(unauth_req).await.unwrap();
+    assert_eq!(unauth_resp.status(), StatusCode::UNAUTHORIZED);
+
+    // With valid auth and unreachable Python (port 59997), returns 503 ServiceUnavailable cleanly
+    let auth_req = Request::builder()
+        .uri("/api/v1/intel/candidates/RELIANCE")
+        .header(header::AUTHORIZATION, "Bearer test-secret-api-key")
+        .body(Body::empty())
+        .unwrap();
+    let auth_resp = app.oneshot(auth_req).await.unwrap();
+    assert_eq!(auth_resp.status(), StatusCode::SERVICE_UNAVAILABLE);
+}

@@ -11,6 +11,10 @@ pub enum AppError {
     Unauthorized,
     #[error("Bad request: {0}")]
     BadRequest(String),
+    #[error("Upstream service unavailable: {0}")]
+    ServiceUnavailable(String),
+    #[error("Upstream gateway error: {0}")]
+    BadGateway(String),
     #[error("Internal error: {0}")]
     Internal(String),
 }
@@ -32,11 +36,11 @@ impl IntoResponse for AppError {
                 "Missing or invalid bearer token".to_string(),
             ),
             AppError::BadRequest(msg) => (StatusCode::BAD_REQUEST, "BAD_REQUEST", msg),
-            AppError::Internal(msg) => (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "INTERNAL_ERROR",
-                msg,
-            ),
+            AppError::ServiceUnavailable(msg) => {
+                (StatusCode::SERVICE_UNAVAILABLE, "SERVICE_UNAVAILABLE", msg)
+            }
+            AppError::BadGateway(msg) => (StatusCode::BAD_GATEWAY, "BAD_GATEWAY", msg),
+            AppError::Internal(msg) => (StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", msg),
         };
         let body = ErrorBody {
             status: "ERROR",

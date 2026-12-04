@@ -6,7 +6,11 @@ pub mod routes;
 pub mod services;
 pub mod state;
 
-use axum::{middleware as axum_middleware, routing::get, Router};
+use axum::{
+    middleware as axum_middleware,
+    routing::{get, post},
+    Router,
+};
 use tower_http::{
     request_id::{MakeRequestUuid, PropagateRequestIdLayer, SetRequestIdLayer},
     services::ServeDir,
@@ -15,7 +19,13 @@ use tower_http::{
 
 use crate::{
     middleware::auth::require_bearer_auth,
-    routes::health::{health_handler, status_handler},
+    routes::{
+        health::{health_handler, status_handler},
+        intel::{
+            intel_candidates_handler, intel_market_handler, intel_risk_handler,
+            intel_selection_handler, intel_simulate_handler,
+        },
+    },
     state::AppState,
 };
 
@@ -24,6 +34,11 @@ use crate::{
 pub fn build_router(state: AppState) -> Router {
     let protected_api = Router::new()
         .route("/status", get(status_handler))
+        .route("/intel/candidates/:symbol", get(intel_candidates_handler))
+        .route("/intel/risk/:symbol", get(intel_risk_handler))
+        .route("/intel/selection/:symbol", post(intel_selection_handler))
+        .route("/intel/simulate", post(intel_simulate_handler))
+        .route("/intel/market/:symbol", get(intel_market_handler))
         .route_layer(axum_middleware::from_fn_with_state(
             state.clone(),
             require_bearer_auth,
