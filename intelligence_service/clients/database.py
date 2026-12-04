@@ -281,6 +281,84 @@ class TimescaleStorageClient:
             logger.warning("Failed to persist simulation outcome: %s", type(exc).__name__)
             return False
 
+    def persist_orchestration_decision(self, decision: Any) -> bool:
+        if self._engine is None:
+            return False
+        try:
+            self.ensure_instrument(decision.symbol)
+            with self._engine.begin() as conn:
+                conn.execute(
+                    text(
+                        """
+                        INSERT INTO orchestration_decisions (
+                            decision_id, symbol_id, action, paper_trading_only, selected_strategy,
+                            policy_version, config_version, inputs_hash, risk_approved,
+                            executed, execution_status, decision_json, created_at_utc
+                        )
+                        VALUES (
+                            :decision_id, :symbol_id, :action, TRUE, :selected_strategy,
+                            :policy_version, :config_version, :inputs_hash, :risk_approved,
+                            :executed, :execution_status, CAST(:decision_json AS JSONB), :created_at_utc
+                        )
+                        ON CONFLICT (decision_id) DO NOTHING
+                        """
+                    ),
+                    {
+                        "decision_id": decision.decision_id,
+                        "symbol_id": decision.symbol,
+                        "action": decision.action,
+                        "selected_strategy": decision.selected_strategy,
+                        "policy_version": decision.meta_policy.policy_version,
+                        "config_version": decision.allocation.config_version,
+                        "inputs_hash": decision.inputs_hash,
+                        "risk_approved": bool(decision.risk_approved),
+                        "executed": bool(decision.executed),
+                        "execution_status": decision.execution_status,
+                        "decision_json": decision.model_dump_json(),
+                        "created_at_utc": decision.decision_timestamp_utc,
+                    },
+                )
+            return True
+        except Exception as exc:
+            logger.warning("Failed to persist orchestration decision: %s", type(exc).__name__)
+            return False
+
+    def list_orchestration_decisions(self, limit: int = 25) -> list[dict[str, Any]]:
+        if self._engine is None:
+            return []
+        try:
+            with self._engine.connect() as conn:
+                rows = conn.execute(
+                    text(
+                        """
+                        SELECT decision_json FROM orchestration_decisions
+                        ORDER BY created_at_utc DESC
+                        LIMIT :lim
+                        """
+                    ),
+                    {"lim": max(1, min(int(limit), 200))},
+                ).fetchall()
+            return [r[0] if isinstance(r[0], dict) else json.loads(r[0]) for r in rows]
+        except Exception as exc:
+            logger.warning("Failed to list orchestration decisions: %s", type(exc).__name__)
+            return []
+
+    def get_orchestration_decision(self, decision_id: str) -> dict[str, Any] | None:
+        if self._engine is None:
+            return None
+        try:
+            with self._engine.connect() as conn:
+                row = conn.execute(
+                    text("SELECT decision_json FROM orchestration_decisions WHERE decision_id = :did"),
+                    {"did": decision_id},
+                ).fetchone()
+            if row is None:
+                return None
+            return row[0] if isinstance(row[0], dict) else json.loads(row[0])
+        except Exception as exc:
+            logger.warning("Failed to fetch orchestration decision %s: %s", decision_id, type(exc).__name__)
+            return None
+
     def dispose(self) -> None:
         if self._engine is not None:
             self._engine.dispose()

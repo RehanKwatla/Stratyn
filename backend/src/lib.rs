@@ -31,6 +31,11 @@ use crate::{
             intel_candidates_handler, intel_market_handler, intel_risk_handler,
             intel_selection_handler, intel_simulate_handler,
         },
+        orchestration::{
+            orchestration_decide_handler, orchestration_decision_by_id_handler,
+            orchestration_decisions_handler, orchestration_portfolio_handler,
+            orchestration_status_handler,
+        },
     },
     state::AppState,
 };
@@ -51,6 +56,21 @@ pub fn build_router(state: AppState) -> Router {
         .route("/selection/:symbol", post(intel_selection_handler))
         .route("/simulate", post(intel_simulate_handler))
         .route("/events/stream", get(events_stream_handler))
+        // H5 Orchestration routes
+        .route("/orchestration/decide", post(orchestration_decide_handler))
+        .route("/orchestration/status", get(orchestration_status_handler))
+        .route(
+            "/orchestration/decisions",
+            get(orchestration_decisions_handler),
+        )
+        .route(
+            "/orchestration/decisions/:decision_id",
+            get(orchestration_decision_by_id_handler),
+        )
+        .route(
+            "/orchestration/portfolio",
+            get(orchestration_portfolio_handler),
+        )
         // Backward-compatible H3 aliases
         .route("/intel/candidates/:symbol", get(intel_candidates_handler))
         .route("/intel/risk/:symbol", get(intel_risk_handler))

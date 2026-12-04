@@ -511,6 +511,54 @@ impl PythonIntelClient {
         self.get_json(&url, request_id).await
     }
 
+    pub async fn orchestration_decide(
+        &self,
+        body: &Value,
+        request_id: &str,
+    ) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/orchestration/decide", self.base_url);
+        self.post_json(&url, body, request_id).await
+    }
+
+    pub async fn orchestration_status(&self, request_id: &str) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/orchestration/status", self.base_url);
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn orchestration_decisions(
+        &self,
+        limit: u32,
+        request_id: &str,
+    ) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!(
+            "{}/intel/orchestration/decisions?limit={}",
+            self.base_url, limit
+        );
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn orchestration_decision_by_id(
+        &self,
+        decision_id: &str,
+        request_id: &str,
+    ) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!(
+            "{}/intel/orchestration/decisions/{}",
+            self.base_url, decision_id
+        );
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn orchestration_portfolio(&self, request_id: &str) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/orchestration/portfolio", self.base_url);
+        self.get_json(&url, request_id).await
+    }
+
     async fn get_json<T: for<'de> Deserialize<'de>>(
         &self,
         url: &str,
