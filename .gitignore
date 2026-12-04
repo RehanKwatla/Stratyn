@@ -1,7 +1,6 @@
 # Large raw & panel datasets (>100MB GitHub limit; rebuildable via ML V2 / Meta-RL scripts)
-Data/
-data/
-**/Data/
+/Data/
+/data/
 indian-market-historical-ohlcv.*
 artifacts/ml/v2/datasets/adjusted_ohlcv_stocks.parquet
 artifacts/ml/v2/datasets/v2_panel_master.parquet
@@ -13,3 +12,4 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 venv/
+/.venv*/
