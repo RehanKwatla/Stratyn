@@ -7,8 +7,8 @@ use serde::Deserialize;
 
 use crate::{
     clients::python_intel::{
-        CandidatesResponseDto, MarketDataResponseDto, RiskResponseDto, SelectionRequestDto,
-        SelectionResponseDto, SimulationRequestDto, SimulationResponseDto,
+        validate_symbol, CandidatesResponseDto, MarketDataResponseDto, RiskResponseDto,
+        SelectionRequestDto, SelectionResponseDto, SimulationRequestDto, SimulationResponseDto,
     },
     error::AppError,
     state::AppState,
@@ -34,10 +34,11 @@ pub async fn intel_candidates_handler(
     Query(query): Query<CandidatesQuery>,
     headers: HeaderMap,
 ) -> Result<Json<CandidatesResponseDto>, AppError> {
+    let canon = validate_symbol(&symbol)?;
     let req_id = correlation_id(&headers);
     let resp = state
         .intel_client
-        .get_candidates(&symbol, query.include_market_lab, &req_id)
+        .get_candidates(&canon, query.include_market_lab, &req_id)
         .await?;
     Ok(Json(resp))
 }
@@ -47,8 +48,9 @@ pub async fn intel_risk_handler(
     Path(symbol): Path<String>,
     headers: HeaderMap,
 ) -> Result<Json<RiskResponseDto>, AppError> {
+    let canon = validate_symbol(&symbol)?;
     let req_id = correlation_id(&headers);
-    let resp = state.intel_client.get_risk(&symbol, &req_id).await?;
+    let resp = state.intel_client.get_risk(&canon, &req_id).await?;
     Ok(Json(resp))
 }
 
@@ -58,10 +60,11 @@ pub async fn intel_selection_handler(
     headers: HeaderMap,
     Json(body): Json<SelectionRequestDto>,
 ) -> Result<Json<SelectionResponseDto>, AppError> {
+    let canon = validate_symbol(&symbol)?;
     let req_id = correlation_id(&headers);
     let resp = state
         .intel_client
-        .select_candidate(&symbol, &body, &req_id)
+        .select_candidate(&canon, &body, &req_id)
         .await?;
     Ok(Json(resp))
 }
@@ -81,7 +84,8 @@ pub async fn intel_market_handler(
     Path(symbol): Path<String>,
     headers: HeaderMap,
 ) -> Result<Json<MarketDataResponseDto>, AppError> {
+    let canon = validate_symbol(&symbol)?;
     let req_id = correlation_id(&headers);
-    let resp = state.intel_client.get_market_data(&symbol, &req_id).await?;
+    let resp = state.intel_client.get_market_data(&canon, &req_id).await?;
     Ok(Json(resp))
 }

@@ -7,6 +7,19 @@ use serde_json::Value;
 
 use crate::error::AppError;
 
+pub fn validate_symbol(raw: &str) -> Result<String, AppError> {
+    let up = raw.trim().to_ascii_uppercase();
+    if up.is_empty()
+        || up.len() > 32
+        || !up
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'^' || b == b'.' || b == b'_' || b == b'-')
+    {
+        return Err(AppError::InvalidRequest(format!("Invalid symbol: {raw}")));
+    }
+    Ok(up)
+}
+
 /// Preserves exact Phase G CandidateSignal contract across Rust <-> Python boundary.
 /// Optional fields remain `Option<...>` and are never coerced to 0.0.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -129,6 +142,95 @@ pub struct MarketDataResponseDto {
     pub errors: Vec<String>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PythonDependencyChecksDto {
+    pub timescaledb: String,
+    pub redis: String,
+    pub market_lab: String,
+    #[serde(default = "default_unverified")]
+    pub tredye_noti: String,
+}
+
+fn default_unverified() -> String {
+    "unverified".to_string()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PythonHealthDto {
+    pub status: String,
+    pub service: String,
+    pub version: String,
+    pub paper_trading_only: bool,
+    pub timestamp_utc: String,
+    pub checks: PythonDependencyChecksDto,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowMetricsDto {
+    pub ltp: Option<f64>,
+    pub vwap: Option<f64>,
+    pub poc: Option<f64>,
+    pub val: Option<f64>,
+    pub vah: Option<f64>,
+    pub buy_pct: Option<f64>,
+    pub sell_pct: Option<f64>,
+    pub book_buy_pct: Option<f64>,
+    pub cvd: Option<f64>,
+    pub imbalance: Option<f64>,
+    pub rupee_flow_cr: Option<f64>,
+    pub strength_score: Option<f64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowAggressorDto {
+    pub buy_volume: Option<f64>,
+    pub sell_volume: Option<f64>,
+    pub samples: Option<i64>,
+    pub reliable: bool,
+    pub status: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowIntelligenceResponseDto {
+    pub symbol: String,
+    pub classification: String,
+    pub source: String,
+    pub source_timestamp: Option<String>,
+    pub received_timestamp: String,
+    pub freshness: String,
+    pub quality: String,
+    pub metrics: FlowMetricsDto,
+    pub aggressor: FlowAggressorDto,
+    pub order_blocks: Option<Value>,
+    #[serde(default)]
+    pub errors: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowHistoryResponseDto {
+    pub symbol: String,
+    pub count: usize,
+    pub limit: u32,
+    pub snapshots: Vec<Value>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SourceCapabilityDto {
+    pub capability: String,
+    pub source_name: String,
+    pub available: bool,
+    pub freshness_status: String,
+    pub source_timestamp: Option<String>,
+    pub received_timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SourceAvailabilityResponseDto {
+    pub symbol: String,
+    pub primary_price_feed_tier: String,
+    pub capabilities: Vec<SourceCapabilityDto>,
+}
+
 #[derive(Debug)]
 struct BreakerState {
     consecutive_failures: u32,
@@ -136,7 +238,7 @@ struct BreakerState {
 }
 
 /// Typed HTTP client for internal Rust -> Python intelligence communication
-/// with request timeout, correlation ID forwarding, and circuit-breaker protection.
+/// with connection pooling, timeouts, correlation ID forwarding, and circuit-breaker protection.
 #[derive(Clone)]
 pub struct PythonIntelClient {
     base_url: String,
@@ -154,7 +256,9 @@ impl PythonIntelClient {
         cooldown_secs: u64,
     ) -> Self {
         let http = Client::builder()
+            .connect_timeout(Duration::from_millis(2500))
             .timeout(Duration::from_millis(timeout_ms))
+            .pool_max_idle_per_host(16)
             .build()
             .expect("reqwest client build");
         Self {
@@ -177,7 +281,6 @@ impl PythonIntelClient {
                     "Python intelligence circuit breaker open".to_string(),
                 ));
             }
-            // Half-open: allow one probe
             guard.opened_at = None;
         }
         Ok(())
@@ -195,6 +298,103 @@ impl PythonIntelClient {
         if guard.consecutive_failures >= self.failure_threshold {
             guard.opened_at = Some(Instant::now());
         }
+    }
+
+    fn map_reqwest_err(&self, err: reqwest::Error) -> AppError {
+        self.record_failure();
+        if err.is_timeout() {
+            AppError::UpstreamTimeout("Python intelligence request timed out".to_string())
+        } else {
+            AppError::ServiceUnavailable("Python intelligence unreachable".to_string())
+        }
+    }
+
+    fn map_status_err(&self, status: reqwest::StatusCode) -> AppError {
+        if status.is_server_error() {
+            self.record_failure();
+            return AppError::BadGateway(format!("Python intelligence returned HTTP {status}"));
+        }
+        match status.as_u16() {
+            400 | 422 => AppError::InvalidRequest("Upstream validation error".to_string()),
+            404 => AppError::NotFound("Resource not found".to_string()),
+            429 => AppError::RateLimited("Upstream rate limit exceeded".to_string()),
+            _ => AppError::BadGateway(format!("Python intelligence returned HTTP {status}")),
+        }
+    }
+
+    pub async fn get_health(&self, request_id: &str) -> Result<PythonHealthDto, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/health", self.base_url);
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn get_flow(
+        &self,
+        symbol: &str,
+        request_id: &str,
+    ) -> Result<FlowIntelligenceResponseDto, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/flow/{}", self.base_url, symbol);
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn get_flow_history(
+        &self,
+        symbol: &str,
+        start: Option<&str>,
+        end: Option<&str>,
+        limit: u32,
+        request_id: &str,
+    ) -> Result<FlowHistoryResponseDto, AppError> {
+        self.check_breaker()?;
+        let mut req = self
+            .http
+            .get(format!("{}/intel/flow/{}/history", self.base_url, symbol))
+            .header("x-request-id", request_id)
+            .query(&[("limit", limit.to_string())]);
+        if let Some(s) = start {
+            req = req.query(&[("start", s)]);
+        }
+        if let Some(e) = end {
+            req = req.query(&[("end", e)]);
+        }
+        let resp = req.send().await.map_err(|e| self.map_reqwest_err(e))?;
+        if !resp.status().is_success() {
+            return Err(self.map_status_err(resp.status()));
+        }
+        let parsed = resp.json::<FlowHistoryResponseDto>().await.map_err(|e| {
+            self.record_failure();
+            AppError::BadGateway(format!("Invalid Python payload: {e}"))
+        })?;
+        self.record_success();
+        Ok(parsed)
+    }
+
+    pub async fn get_sources(
+        &self,
+        symbol: &str,
+        request_id: &str,
+    ) -> Result<SourceAvailabilityResponseDto, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/sources/{}", self.base_url, symbol);
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn stream_events(&self, request_id: &str) -> Result<reqwest::Response, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}/intel/events/stream", self.base_url);
+        let resp = self
+            .http
+            .get(url)
+            .header("x-request-id", request_id)
+            .send()
+            .await
+            .map_err(|e| self.map_reqwest_err(e))?;
+        if !resp.status().is_success() {
+            return Err(self.map_status_err(resp.status()));
+        }
+        self.record_success();
+        Ok(resp)
     }
 
     pub async fn get_candidates(
@@ -263,17 +463,10 @@ impl PythonIntelClient {
             .header("x-request-id", request_id)
             .send()
             .await
-            .map_err(|e| {
-                self.record_failure();
-                AppError::ServiceUnavailable(format!("Python intelligence unreachable: {e}"))
-            })?;
+            .map_err(|e| self.map_reqwest_err(e))?;
 
         if !resp.status().is_success() {
-            let status = resp.status();
-            self.record_failure();
-            return Err(AppError::BadGateway(format!(
-                "Python intelligence returned HTTP {status}"
-            )));
+            return Err(self.map_status_err(resp.status()));
         }
 
         let parsed = resp.json::<T>().await.map_err(|e| {
@@ -297,17 +490,10 @@ impl PythonIntelClient {
             .json(body)
             .send()
             .await
-            .map_err(|e| {
-                self.record_failure();
-                AppError::ServiceUnavailable(format!("Python intelligence unreachable: {e}"))
-            })?;
+            .map_err(|e| self.map_reqwest_err(e))?;
 
         if !resp.status().is_success() {
-            let status = resp.status();
-            self.record_failure();
-            return Err(AppError::BadGateway(format!(
-                "Python intelligence returned HTTP {status}"
-            )));
+            return Err(self.map_status_err(resp.status()));
         }
 
         let parsed = resp.json::<T>().await.map_err(|e| {

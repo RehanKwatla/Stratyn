@@ -20,6 +20,8 @@ use tower_http::{
 use crate::{
     middleware::auth::require_bearer_auth,
     routes::{
+        events::events_stream_handler,
+        flow::{flow_history_handler, flow_symbol_handler, sources_symbol_handler},
         health::{health_handler, status_handler},
         intel::{
             intel_candidates_handler, intel_market_handler, intel_risk_handler,
@@ -34,6 +36,17 @@ use crate::{
 pub fn build_router(state: AppState) -> Router {
     let protected_api = Router::new()
         .route("/status", get(status_handler))
+        // Canonical H4.4 routes
+        .route("/flow/:symbol", get(flow_symbol_handler))
+        .route("/flow/:symbol/history", get(flow_history_handler))
+        .route("/sources/:symbol", get(sources_symbol_handler))
+        .route("/candidates/:symbol", get(intel_candidates_handler))
+        .route("/market/:symbol", get(intel_market_handler))
+        .route("/risk/:symbol", get(intel_risk_handler))
+        .route("/selection/:symbol", post(intel_selection_handler))
+        .route("/simulate", post(intel_simulate_handler))
+        .route("/events/stream", get(events_stream_handler))
+        // Backward-compatible H3 aliases
         .route("/intel/candidates/:symbol", get(intel_candidates_handler))
         .route("/intel/risk/:symbol", get(intel_risk_handler))
         .route("/intel/selection/:symbol", post(intel_selection_handler))

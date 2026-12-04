@@ -30,6 +30,7 @@ class IntelConfig:
     paper_trading_only: bool
     stock_parquet: Path
     bench_parquet: Path
+    tredye_url: str = "http://127.0.0.1:4600"
     redis_quote_ttl_seconds: int = 300
     redis_health_ttl_seconds: int = 30
     redis_context_ttl_seconds: int = 300
@@ -67,6 +68,7 @@ class IntelConfig:
             database_url=db_url,
             redis_url=redis_url,
             market_lab_url=os.getenv("MARKET_LAB_URL", "http://127.0.0.1:8810"),
+            tredye_url=os.getenv("TREDYE_URL", "http://127.0.0.1:4600"),
             paper_trading_only=True,
             stock_parquet=Path(
                 os.getenv(

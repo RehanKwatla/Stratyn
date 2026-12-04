@@ -104,7 +104,7 @@ async fn test_protected_status_accepts_valid_bearer_with_200() {
     assert_eq!(resp.status(), StatusCode::OK);
 
     let json = response_json(resp.into_body()).await;
-    assert_eq!(json["status"], "ok");
+    assert!(json["status"] == "HEALTHY" || json["status"] == "DEGRADED");
     assert_eq!(json["authenticated"], true);
     assert_eq!(json["paper_trading_only"], true);
 }

@@ -15,6 +15,7 @@ class DependencyStatus(BaseModel):
     timescaledb: HealthState
     redis: HealthState
     market_lab: HealthState
+    tredye_noti: HealthState = "unavailable"
 
 
 class HealthResponse(BaseModel):

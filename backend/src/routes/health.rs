@@ -1,4 +1,4 @@
-use axum::{extract::State, http::StatusCode, Json};
+use axum::{extract::State, http::HeaderMap, http::StatusCode, Json};
 use chrono::Utc;
 use serde::Serialize;
 
@@ -25,6 +25,11 @@ pub struct HealthResponse {
 #[derive(Debug, Serialize)]
 pub struct StatusResponse {
     pub status: &'static str,
+    pub gateway: &'static str,
+    pub python_intelligence: &'static str,
+    pub timescaledb: String,
+    pub redis: String,
+    pub tredye_noti: String,
     pub service: &'static str,
     pub version: &'static str,
     pub paper_trading_only: bool,
@@ -33,9 +38,6 @@ pub struct StatusResponse {
 }
 
 /// Public health endpoint (`GET /api/v1/health`).
-///
-/// Probes TCP reachability of TimescaleDB, Redis, Python intelligence, and Market Lab
-/// with short timeouts so dependency outages never crash or stall the gateway.
 pub async fn health_handler(State(state): State<AppState>) -> (StatusCode, Json<HealthResponse>) {
     let (timescaledb, redis, python_intelligence, market_lab) = tokio::join!(
         probe_tcp_dependency(&state.config.database_url, 250),
@@ -67,16 +69,62 @@ pub async fn health_handler(State(state): State<AppState>) -> (StatusCode, Json<
     (StatusCode::OK, Json(body))
 }
 
-/// Protected status endpoint (`GET /api/v1/status`) requiring Bearer authentication.
-pub async fn status_handler(State(state): State<AppState>) -> (StatusCode, Json<StatusResponse>) {
-    let body = StatusResponse {
-        status: "ok",
-        service: "stratyn-gateway",
-        version: env!("CARGO_PKG_VERSION"),
-        paper_trading_only: state.config.paper_trading_only,
-        authenticated: true,
-        timestamp_utc: Utc::now().to_rfc3339(),
-    };
+/// Protected status endpoint (`GET /api/v1/status`) aggregating live Python health.
+pub async fn status_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> (StatusCode, Json<StatusResponse>) {
+    let req_id = headers
+        .get("x-request-id")
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
 
-    (StatusCode::OK, Json(body))
+    match state.intel_client.get_health(&req_id).await {
+        Ok(py_health) => {
+            let py_status = if py_health.status == "healthy" {
+                "HEALTHY"
+            } else {
+                "DEGRADED"
+            };
+            let overall = if py_status == "HEALTHY" {
+                "HEALTHY"
+            } else {
+                "DEGRADED"
+            };
+            (
+                StatusCode::OK,
+                Json(StatusResponse {
+                    status: overall,
+                    gateway: "HEALTHY",
+                    python_intelligence: py_status,
+                    timescaledb: py_health.checks.timescaledb.to_ascii_uppercase(),
+                    redis: py_health.checks.redis.to_ascii_uppercase(),
+                    tredye_noti: py_health.checks.tredye_noti.to_ascii_uppercase(),
+                    service: "stratyn-gateway",
+                    version: env!("CARGO_PKG_VERSION"),
+                    paper_trading_only: state.config.paper_trading_only
+                        && py_health.paper_trading_only,
+                    authenticated: true,
+                    timestamp_utc: Utc::now().to_rfc3339(),
+                }),
+            )
+        }
+        Err(_) => (
+            StatusCode::OK,
+            Json(StatusResponse {
+                status: "DEGRADED",
+                gateway: "HEALTHY",
+                python_intelligence: "UNAVAILABLE",
+                timescaledb: "UNVERIFIED".to_string(),
+                redis: "UNVERIFIED".to_string(),
+                tredye_noti: "UNVERIFIED".to_string(),
+                service: "stratyn-gateway",
+                version: env!("CARGO_PKG_VERSION"),
+                paper_trading_only: state.config.paper_trading_only,
+                authenticated: true,
+                timestamp_utc: Utc::now().to_rfc3339(),
+            }),
+        ),
+    }
 }

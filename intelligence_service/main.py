@@ -15,7 +15,12 @@ from intelligence_service.clients.database import TimescaleStorageClient
 from intelligence_service.clients.redis_client import RedisCacheClient
 from intelligence_service.config import IntelConfig
 from intelligence_service.dependencies import ServiceContainer
-from intelligence_service.routes import candidates, health, market, risk, selection, simulation
+from intelligence_service.flow_engine import (
+    MarketFlowIntelligenceEngine,
+    TredyeDataAdapter,
+    TredyeEventAdapter,
+)
+from intelligence_service.routes import candidates, flow, health, market, risk, selection, simulation
 from intelligence_service.services.intelligence import IntelligenceEngine
 from intelligence_service.services.orchestration import OrchestrationService
 from intelligence_service.services.storage import StorageService
@@ -52,6 +57,14 @@ def build_container(config: IntelConfig) -> ServiceContainer:
     storage = StorageService(db=db, redis_cache=redis_client)
     engine = IntelligenceEngine(config=config)
     orchestration = OrchestrationService()
+    tredye_data = TredyeDataAdapter(base_url=config.tredye_url)
+    tredye_events = TredyeEventAdapter(base_url=config.tredye_url, engine=db._engine)
+    flow_engine = MarketFlowIntelligenceEngine(
+        data_adapter=tredye_data,
+        event_adapter=tredye_events,
+        engine=db._engine,
+        redis_cache=redis_client,
+    )
     return ServiceContainer(
         config=config,
         db=db,
@@ -59,6 +72,7 @@ def build_container(config: IntelConfig) -> ServiceContainer:
         storage=storage,
         engine=engine,
         orchestration=orchestration,
+        flow_engine=flow_engine,
     )
 
 
@@ -115,6 +129,7 @@ def create_app(
 
     app.include_router(health.router)
     app.include_router(candidates.router)
+    app.include_router(flow.router)
     app.include_router(risk.router)
     app.include_router(selection.router)
     app.include_router(simulation.router)

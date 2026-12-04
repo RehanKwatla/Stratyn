@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=D:\06_MetaRL\backend\target\debug\build\mime_guess/2cf41823487100ac\out\mime_types_generated.rs

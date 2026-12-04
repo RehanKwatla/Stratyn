@@ -9,8 +9,16 @@ use thiserror::Error;
 pub enum AppError {
     #[error("Unauthorized")]
     Unauthorized,
+    #[error("Invalid request: {0}")]
+    InvalidRequest(String),
     #[error("Bad request: {0}")]
     BadRequest(String),
+    #[error("Not found: {0}")]
+    NotFound(String),
+    #[error("Rate limited: {0}")]
+    RateLimited(String),
+    #[error("Upstream timeout: {0}")]
+    UpstreamTimeout(String),
     #[error("Upstream service unavailable: {0}")]
     ServiceUnavailable(String),
     #[error("Upstream gateway error: {0}")]
@@ -35,11 +43,18 @@ impl IntoResponse for AppError {
                 "UNAUTHORIZED",
                 "Missing or invalid bearer token".to_string(),
             ),
-            AppError::BadRequest(msg) => (StatusCode::BAD_REQUEST, "BAD_REQUEST", msg),
-            AppError::ServiceUnavailable(msg) => {
-                (StatusCode::SERVICE_UNAVAILABLE, "SERVICE_UNAVAILABLE", msg)
+            AppError::InvalidRequest(msg) | AppError::BadRequest(msg) => {
+                (StatusCode::BAD_REQUEST, "INVALID_REQUEST", msg)
             }
-            AppError::BadGateway(msg) => (StatusCode::BAD_GATEWAY, "BAD_GATEWAY", msg),
+            AppError::NotFound(msg) => (StatusCode::NOT_FOUND, "NOT_FOUND", msg),
+            AppError::RateLimited(msg) => (StatusCode::TOO_MANY_REQUESTS, "RATE_LIMITED", msg),
+            AppError::UpstreamTimeout(msg) => {
+                (StatusCode::GATEWAY_TIMEOUT, "UPSTREAM_TIMEOUT", msg)
+            }
+            AppError::ServiceUnavailable(msg) => {
+                (StatusCode::SERVICE_UNAVAILABLE, "UPSTREAM_UNAVAILABLE", msg)
+            }
+            AppError::BadGateway(msg) => (StatusCode::BAD_GATEWAY, "UPSTREAM_ERROR", msg),
             AppError::Internal(msg) => (StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", msg),
         };
         let body = ErrorBody {

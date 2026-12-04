@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 SCHEMA_VERSION = "1.0.0"
 
-SourceType = Literal["quant", "ml_v2", "market_lab"]
+SourceType = Literal["quant", "ml_v2", "market_lab", "tredye_noti"]
 HorizonType = Literal["1d", "5d", "10d", "20d", "exit_driven"]
 EvaluationStatus = Literal["ELIGIBLE", "INVESTIGATE", "RESTRICTED", "EXCLUDED", "UNVALUATED"]
 
