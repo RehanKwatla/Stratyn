@@ -16,6 +16,37 @@ use crate::{
 };
 
 #[derive(Debug, Deserialize)]
+pub struct UniverseQueryParams {
+    pub q: Option<String>,
+    pub feed_tier: Option<String>,
+    pub dominance_side: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+}
+
+pub async fn flow_universe_handler(
+    State(state): State<AppState>,
+    Query(params): Query<UniverseQueryParams>,
+    headers: HeaderMap,
+) -> Result<Json<serde_json::Value>, AppError> {
+    let page = params.page.unwrap_or(1).max(1);
+    let page_size = params.page_size.unwrap_or(50).clamp(1, 100);
+    let req_id = correlation_id(&headers);
+    let resp = state
+        .intel_client
+        .get_flow_universe(
+            params.q.as_deref(),
+            params.feed_tier.as_deref(),
+            params.dominance_side.as_deref(),
+            page,
+            page_size,
+            &req_id,
+        )
+        .await?;
+    Ok(Json(resp))
+}
+
+#[derive(Debug, Deserialize)]
 pub struct FlowHistoryParams {
     pub start: Option<String>,
     pub end: Option<String>,

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Stock Intelligence</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, fmtVal, pillHtml } from "/js/components/shell.js";
+
+    const params = new URLSearchParams(location.search);
+    let currentSym = (params.get("symbol") || "RELIANCE").toUpperCase();
+
+    mountShell({
+      activeId: "stock",
+      title: "Stock Intelligence",
+      onAuthenticated: async (container) => {
+        container.innerHTML = `
+          <div class="card">
+            <div class="controls-row">
+              <input id="s-sym" value="${currentSym}" placeholder="Symbol" />
+              <button class="primary" id="s-load">Inspect Symbol</button>
+              <a id="s-flow-link" class="pill" href="/flow.html?symbol=${encodeURIComponent(currentSym)}">Open Flow Charts →</a>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-title">Price & Market Context</div>
+              <div id="s-market">Loading…</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Tredye Flow Intelligence</div>
+              <div id="s-flow">Loading…</div>
+            </div>
+            <div class="card">
+              <div class="card-title">SP-05 Risk Intelligence (Non-Directional)</div>
+              <div id="s-risk">Loading…</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Source Availability & Capabilities <span id="s-tier" class="pill">—</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Capability</th><th>Source</th><th>Available</th><th>Freshness</th><th>Source Timestamp</th></tr></thead>
+                <tbody id="s-src-body"><tr><td colspan="5">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Combined Candidate Signals (Quant, ML V2, Market Lab, Tredye)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Source</th><th>Strategy</th><th>Dir</th><th>Horizon</th><th>Status</th><th>Confidence</th><th>Expected Ret</th><th>Stop</th></tr></thead>
+                <tbody id="s-cand-body"><tr><td colspan="8">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        const loadAll = async () => {
+          document.getElementById("s-flow-link").href = `/flow.html?symbol=${encodeURIComponent(currentSym)}`;
+          const [mkt, flow, risk, src, cands] = await Promise.allSettled([
+            api.getMarket(currentSym),
+            api.getFlow(currentSym),
+            api.getRisk(currentSym),
+            api.getSources(currentSym),
+            api.getCandidates(currentSym, true),
+          ]);
+
+          if (mkt.status === "fulfilled") {
+            const m = mkt.value;
+            const bar = m.latest_bar || {};
+            document.getElementById("s-market").innerHTML = `
+              <div>Status: ${pillHtml(m.status, m.status)}</div>
+              <div class="mono" style="margin-top:6px">Close: ${fmtVal(bar.close)} · Bars: ${m.bars_count}</div>
+              <div style="color:var(--text-secondary);margin-top:4px">Sector: ${m.sector || "—"} · Causal Swings: ${m.causal_swings_count}</div>
+            `;
+          } else {
+            document.getElementById("s-market").textContent = mkt.reason?.message || "Unavailable";
+          }
+
+          if (flow.status === "fulfilled") {
+            const f = flow.value;
+            document.getElementById("s-flow").innerHTML = `
+              <div>${pillHtml(f.classification, f.classification)} ${pillHtml(f.freshness, f.freshness)}</div>
+              <div class="mono" style="margin-top:6px">LTP: ${fmtVal(f.metrics?.ltp)} · Buy%: ${fmtVal(f.metrics?.buy_pct, 1)}</div>
+              <div class="mono" style="color:var(--text-secondary);margin-top:4px">CVD: ${fmtVal(f.metrics?.cvd, 0)} · Imb: ${fmtVal(f.metrics?.imbalance, 2)}</div>
+            `;
+          } else {
+            document.getElementById("s-flow").textContent = flow.reason?.message || "Unavailable";
+          }
+
+          if (risk.status === "fulfilled") {
+            const r = risk.value;
+            document.getElementById("s-risk").innerHTML = `
+              <div>Class: ${pillHtml(r.risk_classification, r.risk_classification)} <span class="pill">NON-DIRECTIONAL</span></div>
+              <div class="mono" style="margin-top:6px">Vol Forecast: ${fmtVal(r.volatility_forecast, 4)} · HighVolProb: ${fmtVal(r.high_vol_prob, 3)}</div>
+              <div class="mono" style="color:var(--text-secondary);margin-top:4px">Suitability: ${fmtVal(r.trade_suitability, 3)}</div>
+            `;
+          } else {
+            document.getElementById("s-risk").textContent = risk.reason?.message || "Unavailable";
+          }
+
+          if (src.status === "fulfilled") {
+            const s = src.value;
+            document.getElementById("s-tier").textContent = `Primary Tier: ${s.primary_price_feed_tier}`;
+            document.getElementById("s-src-body").innerHTML = (s.capabilities || []).map(c => `
+              <tr>
+                <td class="mono">${c.capability}</td>
+                <td class="mono">${c.source_name}</td>
+                <td>${pillHtml(c.available ? "AVAILABLE" : "UNAVAILABLE", c.available ? "available" : "unavailable")}</td>
+                <td>${pillHtml(c.freshness_status, c.freshness_status)}</td>
+                <td class="mono">${c.source_timestamp || "—"}</td>
+              </tr>
+            `).join("") || `<tr><td colspan="5">No recorded capability rows yet</td></tr>`;
+          }
+
+          if (cands.status === "fulfilled") {
+            const list = cands.value.candidates || [];
+            document.getElementById("s-cand-body").innerHTML = list.map(c => `
+              <tr>
+                <td class="mono">${c.source_type}</td>
+                <td>${c.strategy_id}</td>
+                <td class="mono">${c.direction === 1 ? "LONG (1)" : c.direction === -1 ? "SHORT (-1)" : "FLAT (0)"}</td>
+                <td class="mono">${c.prediction_horizon}</td>
+                <td>${pillHtml(c.evaluation_status || "UNVALUATED", c.evaluation_status || "unvaluated")}</td>
+                <td class="mono">${fmtVal(c.confidence, 3)}</td>
+                <td class="mono">${fmtVal(c.expected_return, 4)}</td>
+                <td class="mono">${fmtVal(c.stop_price, 2)}</td>
+              </tr>
+            `).join("") || `<tr><td colspan="8">No candidates</td></tr>`;
+          }
+        };
+
+        document.getElementById("s-load").onclick = () => {
+          currentSym = (document.getElementById("s-sym").value || "RELIANCE").trim().toUpperCase();
+          loadAll();
+        };
+        await loadAll();
+      },
+    });
+  </script>
+</body>
+</html>

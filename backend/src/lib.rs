@@ -20,8 +20,12 @@ use tower_http::{
 use crate::{
     middleware::auth::require_bearer_auth,
     routes::{
+        auth::{create_session_handler, logout_session_handler, session_status_handler},
         events::events_stream_handler,
-        flow::{flow_history_handler, flow_symbol_handler, sources_symbol_handler},
+        flow::{
+            flow_history_handler, flow_symbol_handler, flow_universe_handler,
+            sources_symbol_handler,
+        },
         health::{health_handler, status_handler},
         intel::{
             intel_candidates_handler, intel_market_handler, intel_risk_handler,
@@ -36,7 +40,8 @@ use crate::{
 pub fn build_router(state: AppState) -> Router {
     let protected_api = Router::new()
         .route("/status", get(status_handler))
-        // Canonical H4.4 routes
+        // Canonical H4.4 / H4.5 routes
+        .route("/flow/universe", get(flow_universe_handler))
         .route("/flow/:symbol", get(flow_symbol_handler))
         .route("/flow/:symbol/history", get(flow_history_handler))
         .route("/sources/:symbol", get(sources_symbol_handler))
@@ -57,7 +62,13 @@ pub fn build_router(state: AppState) -> Router {
             require_bearer_auth,
         ));
 
-    let public_api = Router::new().route("/health", get(health_handler));
+    let public_api = Router::new()
+        .route("/health", get(health_handler))
+        .route(
+            "/auth/session",
+            get(session_status_handler).post(create_session_handler),
+        )
+        .route("/auth/logout", post(logout_session_handler));
 
     let api_routes = Router::new().merge(public_api).merge(protected_api);
 

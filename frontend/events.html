@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Alerts & Events</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, pillHtml } from "/js/components/shell.js";
+
+    mountShell({
+      activeId: "events",
+      title: "Alerts & Live Events (SSE)",
+      onAuthenticated: async (container) => {
+        const MAX_EVENTS = 100;
+        const seenIds = new Set();
+        const events = [];
+        let paused = false;
+        let es = null;
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="controls-row">
+              <span id="e-conn" class="pill">CONNECTING</span>
+              <button id="e-pause">Pause</button>
+              <button id="e-reconnect" class="primary">Reconnect</button>
+              <span class="mono" style="margin-left:auto;color:var(--text-secondary)">Bounded buffer: max ${MAX_EVENTS} events</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Event ID</th><th>Type</th><th>Symbol</th><th>Timestamp</th><th>Payload</th></tr></thead>
+                <tbody id="e-body"><tr><td colspan="5">Waiting for SSE events…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        const render = () => {
+          document.getElementById("e-body").innerHTML = events.map(ev => `
+            <tr>
+              <td class="mono">${ev.id || "—"}</td>
+              <td>${pillHtml(ev.type, ev.type === "heartbeat" ? "healthy" : "neutral")}</td>
+              <td class="mono">${ev.data?.symbol || "—"}</td>
+              <td class="mono">${ev.data?.timestamp_utc || ev.data?.received_timestamp || "—"}</td>
+              <td class="mono">${JSON.stringify(ev.data).slice(0, 140)}</td>
+            </tr>
+          `).join("") || `<tr><td colspan="5">No events received yet</td></tr>`;
+        };
+
+        const connect = () => {
+          if (es) es.close();
+          es = api.openEventStream({
+            onStatus: st => {
+              const el = document.getElementById("e-conn");
+              el.textContent = st;
+              el.className = `pill ${st === "CONNECTED" ? "healthy" : "unavailable"}`;
+            },
+            onEvent: (type, id, data) => {
+              if (paused) return;
+              const dedupKey = id || `${type}:${JSON.stringify(data)}`;
+              if (seenIds.has(dedupKey)) return;
+              seenIds.add(dedupKey);
+              events.unshift({ id: dedupKey, type, data });
+              if (events.length > MAX_EVENTS) events.pop();
+              render();
+            },
+          });
+        };
+
+        document.getElementById("e-pause").onclick = () => {
+          paused = !paused;
+          document.getElementById("e-pause").textContent = paused ? "Resume" : "Pause";
+        };
+        document.getElementById("e-reconnect").onclick = connect;
+        connect();
+      },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Market Flow</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { updater } from "/js/api/updater.js";
+    import { mountShell, fmtVal, pillHtml } from "/js/components/shell.js";
+
+    const params = new URLSearchParams(location.search);
+    let currentSym = (params.get("symbol") || "RELIANCE").toUpperCase();
+
+    mountShell({
+      activeId: "flow",
+      title: "Market Flow Intelligence",
+      onAuthenticated: async (container) => {
+        container.innerHTML = `
+          <div class="card">
+            <div class="controls-row">
+              <input id="f-sym" value="${currentSym}" placeholder="Symbol" />
+              <select id="f-limit">
+                <option value="50">50 snapshots</option>
+                <option value="100" selected>100 snapshots</option>
+                <option value="250">250 snapshots</option>
+              </select>
+              <button class="primary" id="f-load">Load Flow</button>
+              <span id="f-class" class="pill">—</span>
+              <span id="f-fresh" class="pill">—</span>
+              <span id="f-ts" class="mono" style="margin-left:auto;color:var(--text-secondary)">—</span>
+            </div>
+          </div>
+
+          <div id="f-warn" class="banner-warn" style="display:none"></div>
+
+          <div class="grid-4">
+            <div class="card"><div class="card-title">Buy % / Sell %</div><div class="kpi-val" id="m-buy">—</div><div class="kpi-sub" id="m-book">Book Buy %: —</div></div>
+            <div class="card"><div class="card-title">CVD</div><div class="kpi-val" id="m-cvd">—</div><div class="kpi-sub" id="m-rupee">Rupee Flow (Cr): —</div></div>
+            <div class="card"><div class="card-title">Order-Book Imbalance</div><div class="kpi-val" id="m-imb">—</div><div class="kpi-sub" id="m-str">Strength Score: —</div></div>
+            <div class="card"><div class="card-title">Aggressor (min 20 samples)</div><div class="kpi-val" id="m-agg">—</div><div class="kpi-sub" id="m-agg-sub">Samples: —</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Price & Value Area</div>
+              <div class="table-wrap">
+                <table>
+                  <tbody>
+                    <tr><td>LTP</td><td class="mono" id="v-ltp">—</td><td>VWAP</td><td class="mono" id="v-vwap">—</td></tr>
+                    <tr><td>POC</td><td class="mono" id="v-poc">—</td><td>VAL / VAH</td><td class="mono" id="v-va">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-title" style="margin-top:12px">Order Block Context</div>
+              <pre id="v-ob" class="mono" style="margin:0;color:var(--text-secondary);white-space:pre-wrap">—</pre>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Historical Intraday Flow (Persisted Snapshots Only)</div>
+              <div id="flow-chart" class="chart-box"></div>
+              <div id="chart-empty" style="color:var(--text-secondary);margin-top:6px;display:none">No persisted historical snapshots for this symbol yet.</div>
+            </div>
+          </div>
+        `;
+
+        let chart = null;
+        let lineSeries = null;
+        const initChart = () => {
+          const box = document.getElementById("flow-chart");
+          if (chart) return;
+          if (window.LightweightCharts) {
+            chart = window.LightweightCharts.createChart(box, {
+              layout: { background: { color: "#0B0D10" }, textColor: "#8D98A7" },
+              grid: { vertLines: { color: "#191F27" }, horzLines: { color: "#191F27" } },
+              width: box.clientWidth,
+              height: 290,
+            });
+            lineSeries = chart.addLineSeries({ color: "#36C98F", lineWidth: 2 });
+          }
+        };
+
+        const loadFlow = async () => {
+          const limit = Number(document.getElementById("f-limit").value || 100);
+          try {
+            const [flow, hist] = await Promise.all([
+              api.getFlow(currentSym),
+              api.getFlowHistory(currentSym, { limit }),
+            ]);
+            document.getElementById("f-class").outerHTML = `<span id="f-class">${pillHtml(flow.classification, flow.classification)}</span>`;
+            document.getElementById("f-fresh").outerHTML = `<span id="f-fresh">${pillHtml(flow.freshness, flow.freshness)}</span>`;
+            document.getElementById("f-ts").textContent = `Source TS: ${flow.source_timestamp || "UNAVAILABLE"}`;
+
+            const warn = document.getElementById("f-warn");
+            if (flow.classification === "UNAVAILABLE" || flow.freshness === "STALE") {
+              warn.style.display = "block";
+              warn.textContent = `Flow intelligence is ${flow.classification} (freshness: ${flow.freshness}). Missing values are preserved as null.`;
+            } else {
+              warn.style.display = "none";
+            }
+
+            const m = flow.metrics || {};
+            document.getElementById("m-buy").textContent = m.buy_pct !== null ? `${fmtVal(m.buy_pct, 1)}% / ${fmtVal(m.sell_pct, 1)}%` : "—";
+            document.getElementById("m-book").textContent = `Book Buy %: ${fmtVal(m.book_buy_pct, 1)}`;
+            document.getElementById("m-cvd").textContent = fmtVal(m.cvd, 0);
+            document.getElementById("m-rupee").textContent = `Rupee Flow (Cr): ${fmtVal(m.rupee_flow_cr, 2)}`;
+            document.getElementById("m-imb").textContent = fmtVal(m.imbalance, 2);
+            document.getElementById("m-str").textContent = `Strength Score: ${fmtVal(m.strength_score, 1)}`;
+
+            const agg = flow.aggressor || {};
+            document.getElementById("m-agg").textContent = agg.reliable ? `${fmtVal(agg.buy_volume, 0)} / ${fmtVal(agg.sell_volume, 0)}` : (agg.status === "INSUFFICIENT_SAMPLES" ? "INSUFFICIENT SAMPLES" : "UNAVAILABLE");
+            document.getElementById("m-agg-sub").textContent = `Samples: ${agg.samples ?? 0} / 20 · Reliable: ${agg.reliable}`;
+
+            document.getElementById("v-ltp").textContent = fmtVal(m.ltp);
+            document.getElementById("v-vwap").textContent = fmtVal(m.vwap);
+            document.getElementById("v-poc").textContent = fmtVal(m.poc);
+            document.getElementById("v-va").textContent = `${fmtVal(m.val)} / ${fmtVal(m.vah)}`;
+            document.getElementById("v-ob").textContent = flow.order_blocks ? JSON.stringify(flow.order_blocks, null, 2) : "No active order-block context";
+
+            initChart();
+            const pts = (hist.snapshots || [])
+              .filter(s => s.ts_utc && s.buy_pct !== null && s.buy_pct !== undefined)
+              .map(s => ({ time: Math.floor(Date.parse(s.ts_utc) / 1000), value: Number(s.buy_pct) }))
+              .sort((a, b) => a.time - b.time);
+            const emptyEl = document.getElementById("chart-empty");
+            if (lineSeries && pts.length > 0) {
+              lineSeries.setData(pts);
+              emptyEl.style.display = "none";
+            } else {
+              if (lineSeries) lineSeries.setData([]);
+              emptyEl.style.display = "block";
+            }
+          } catch (err) {
+            const warn = document.getElementById("f-warn");
+            warn.style.display = "block";
+            warn.textContent = err.message;
+          }
+        };
+
+        document.getElementById("f-load").onclick = () => {
+          currentSym = (document.getElementById("f-sym").value || "RELIANCE").trim().toUpperCase();
+          loadFlow();
+        };
+        updater.register("flow", loadFlow, 15000);
+      },
+    });
+  </script>
+</body>
+</html>

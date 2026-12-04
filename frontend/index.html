@@ -1,56 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-<style>
-html,body{margin:0;background:#edf0f3}
-.section{display:block}
-.divider{height:1px;background:#d9dee6;margin:8px 22px 6px}
-#disc{position:sticky;top:0;z-index:50;background:#fff7e0;border-bottom:1px solid #f1d58a;color:#6b4e00;font:12px Inter,system-ui,sans-serif;padding:7px 22px;text-align:center}
-#boot{font:13px Inter,system-ui,sans-serif;color:#6b7487;padding:40px;text-align:center}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Market Overview</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
 </head>
 <body>
-<!-- Each part keeps its own styles and code inside its own shadow root, so the two never clash
-     and more parts can be added below the same way. -->
-<div id="disc"><b>Educational software · not investment advice.</b> Everything on this page is computed on your own computer from public data. Patterns and backtests are not recommendations. You are responsible for your own trades.</div>
-<div id="boot">Loading the dashboard…</div>
-<div class="section" id="smart-host"></div>
-<div class="divider"></div>
-<div class="section" id="sector-host"></div>
-<div class="divider"></div>
-<div class="section" id="lab-host"></div>
-<script>
-async function mount(hostId, url) {
-  const html = await (await fetch(url, {cache: "no-store"})).text();
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const host = document.getElementById(hostId), root = host.attachShadow({mode: "open"});
-  // the part's page styles were written for a whole page: :root and body become the part itself
-  const css = [...doc.querySelectorAll("style")].map(s => s.textContent).join("\n")
-    .replace(/:root/g, ":host").replace(/html,body\{/g, ":host{display:block;");
-  const code = [...doc.querySelectorAll("script:not([src])")].map(s => s.textContent);
-  doc.querySelectorAll("script").forEach(s => s.remove());
-  root.innerHTML = `<style>${css}</style>` + doc.body.innerHTML;
-  // its code looks things up in its own part only
-  const scoped = new Proxy(document, {get(t, p) {
-    if (p === "getElementById") return id => root.getElementById(id);
-    if (p === "querySelector") return s => root.querySelector(s);
-    if (p === "querySelectorAll") return s => root.querySelectorAll(s);
-    const v = t[p]; return typeof v === "function" ? v.bind(t) : v;
-  }});
-  code.forEach(c => new Function("document", c)(scoped));
-}
-(async () => {
-  await mount("smart-host", "/smart.html");
-  document.getElementById("boot").remove();
-  await mount("sector-host", "/sector.html");
-  await mount("lab-host", "/lab.html");
-})();
-</script>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { updater } from "/js/api/updater.js";
+    import { mountShell, pillHtml } from "/js/components/shell.js";
+
+    mountShell({
+      activeId: "dashboard",
+      title: "Market Overview",
+      onAuthenticated: async (container) => {
+        container.innerHTML = `
+          <div class="grid-4" id="kpi-row">
+            <div class="card"><div class="card-title">System Status</div><div class="kpi-val" id="k-sys">—</div><div class="kpi-sub" id="k-deps">Loading…</div></div>
+            <div class="card"><div class="card-title">NSE Universe</div><div class="kpi-val" id="k-uni">—</div><div class="kpi-sub" id="k-tiers">Loading…</div></div>
+            <div class="card"><div class="card-title">Flow Dominance</div><div class="kpi-val" id="k-flow">—</div><div class="kpi-sub" id="k-flow-sub">Bull / Bear / Flat / Unavail</div></div>
+            <div class="card"><div class="card-title">Execution Mode</div><div class="kpi-val" style="color:var(--accent)">PAPER ONLY</div><div class="kpi-sub">DeterministicRiskController active</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Index & Market Breadth <span class="pill unavailable">FEED CHECK</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Benchmark</th><th>Status</th><th>Notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>NIFTY 50 (^NSEI)</td><td>${pillHtml("HISTORICAL PARQUET", "available")}</td><td style="color:var(--text-secondary)">Available in /market/^NSEI; live index quote endpoint not exposed in H4.4</td></tr>
+                    <tr><td>SENSEX</td><td>${pillHtml("UNAVAILABLE", "unavailable")}</td><td style="color:var(--text-secondary)">No upstream SENSEX feed configured</td></tr>
+                    <tr><td>NIFTY BANK</td><td>${pillHtml("UNAVAILABLE", "unavailable")}</td><td style="color:var(--text-secondary)">No upstream NIFTY BANK feed configured</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Quick Navigation & Market Lab Modules</div>
+              <div class="controls-row" style="margin-bottom:10px">
+                <input id="quick-sym" placeholder="Jump to symbol (e.g. RELIANCE)" value="RELIANCE" />
+                <button class="primary" id="btn-go-stock">Stock Intelligence</button>
+                <button id="btn-go-flow">Market Flow</button>
+              </div>
+              <div class="controls-row">
+                <a class="pill" href="/lab.html">Market Lab: 23 Swing Strategies</a>
+                <a class="pill" href="/sector.html">Market Lab: Sector Map</a>
+                <a class="pill" href="/smart.html">Market Lab: Smart Money</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Top Active Universe Preview <a href="/universe.html">Open Full 2,766-Equity Watch →</a></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Symbol</th><th>F&O</th><th>Price Feed Tier</th><th>Freshness</th><th>Flow</th><th>LTP</th><th>Buy %</th></tr></thead>
+                <tbody id="preview-body"><tr><td colspan="7">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("btn-go-stock").onclick = () => {
+          const s = (document.getElementById("quick-sym").value || "RELIANCE").trim().toUpperCase();
+          location.href = `/stock.html?symbol=${encodeURIComponent(s)}`;
+        };
+        document.getElementById("btn-go-flow").onclick = () => {
+          const s = (document.getElementById("quick-sym").value || "RELIANCE").trim().toUpperCase();
+          location.href = `/flow.html?symbol=${encodeURIComponent(s)}`;
+        };
+
+        const refresh = async () => {
+          try {
+            const [st, uni] = await Promise.all([
+              api.getStatus(),
+              api.getUniverse({ page: 1, pageSize: 10 }),
+            ]);
+            document.getElementById("k-sys").innerHTML = pillHtml(st.status, st.status);
+            document.getElementById("k-deps").textContent = `Py: ${st.python_intelligence} · DB: ${st.timescaledb} · Redis: ${st.redis} · Tredye: ${st.tredye_noti}`;
+
+            const tc = uni.tier_counts || {};
+            document.getElementById("k-uni").textContent = uni.total ?? "—";
+            document.getElementById("k-tiers").textContent = `WS: ${tc.WS_FULL_LIVE || 0} · REST: ${tc.REST_POLL_ROTATED || 0} · Tredye: ${tc.TREDYE_FO || 0}`;
+
+            const dc = uni.dominance_counts || {};
+            document.getElementById("k-flow").textContent = `${dc.BULL || 0}B / ${dc.BEAR || 0}S`;
+            document.getElementById("k-flow-sub").textContent = `Flat: ${dc.FLAT || 0} · Unavailable: ${dc.UNAVAILABLE || 0}`;
+
+            const rows = (uni.items || []).map(r => `
+              <tr>
+                <td><a href="/stock.html?symbol=${encodeURIComponent(r.symbol_id)}"><strong>${r.symbol_id}</strong></a></td>
+                <td>${r.is_fo ? "F&O" : "EQ"}</td>
+                <td class="mono">${r.feed_tier}</td>
+                <td>${pillHtml(r.freshness_status, r.freshness_status)}</td>
+                <td>${pillHtml(r.dominance_side, r.dominance_side)}</td>
+                <td class="mono">${r.ltp ?? "—"}</td>
+                <td class="mono">${r.buy_pct ?? "—"}</td>
+              </tr>
+            `).join("");
+            document.getElementById("preview-body").innerHTML = rows || `<tr><td colspan="7">No rows</td></tr>`;
+          } catch (err) {
+            document.getElementById("k-deps").textContent = err.message;
+          }
+        };
+        updater.register("dashboard", refresh, 20000);
+      },
+    });
+  </script>
 </body>
 </html>

@@ -73,9 +73,13 @@ pub struct RiskResponseDto {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SelectionRequestDto {
     pub symbol: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub as_of: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub include_market_lab: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub compatible_horizons: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_age_seconds: Option<f64>,
 }
 
@@ -94,15 +98,25 @@ pub struct SelectionResponseDto {
 pub struct SimulationRequestDto {
     pub candidate: CandidateSignalDto,
     pub fill_price: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub mark_price: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub initial_capital: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub current_cash: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub current_shares: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub avg_entry_price: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub holding_bars: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub market_bench_dd_60: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub daily_return: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub is_zero_volume: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub risk_context: Option<Value>,
 }
 
@@ -326,6 +340,51 @@ impl PythonIntelClient {
         self.check_breaker()?;
         let url = format!("{}/health", self.base_url);
         self.get_json(&url, request_id).await
+    }
+
+    pub async fn get_flow_universe(
+        &self,
+        q: Option<&str>,
+        feed_tier: Option<&str>,
+        dominance_side: Option<&str>,
+        page: u32,
+        page_size: u32,
+        request_id: &str,
+    ) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let mut req = self
+            .http
+            .get(format!("{}/intel/flow/universe", self.base_url))
+            .header("x-request-id", request_id)
+            .query(&[
+                ("page", page.to_string()),
+                ("page_size", page_size.to_string()),
+            ]);
+        if let Some(qv) = q {
+            if !qv.trim().is_empty() {
+                req = req.query(&[("q", qv.trim())]);
+            }
+        }
+        if let Some(ft) = feed_tier {
+            if !ft.trim().is_empty() {
+                req = req.query(&[("feed_tier", ft.trim())]);
+            }
+        }
+        if let Some(ds) = dominance_side {
+            if !ds.trim().is_empty() {
+                req = req.query(&[("dominance_side", ds.trim())]);
+            }
+        }
+        let resp = req.send().await.map_err(|e| self.map_reqwest_err(e))?;
+        if !resp.status().is_success() {
+            return Err(self.map_status_err(resp.status()));
+        }
+        let parsed = resp.json::<Value>().await.map_err(|e| {
+            self.record_failure();
+            AppError::BadGateway(format!("Invalid Python payload: {e}"))
+        })?;
+        self.record_success();
+        Ok(parsed)
     }
 
     pub async fn get_flow(

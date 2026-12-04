@@ -441,3 +441,93 @@ class MarketFlowIntelligenceEngine:
                 return out
         except Exception:
             return []
+
+    def query_universe_page(
+        self,
+        q: str | None = None,
+        feed_tier: str | None = None,
+        dominance_side: str | None = None,
+        page: int = 1,
+        page_size: int = 50,
+    ) -> dict[str, Any]:
+        if self._engine is None:
+            return {"total": 0, "page": page, "page_size": page_size, "tier_counts": {}, "dominance_counts": {}, "items": []}
+        safe_page = max(1, int(page))
+        safe_size = max(1, min(100, int(page_size)))
+        offset = (safe_page - 1) * safe_size
+
+        where_parts = ["u.is_active = TRUE"]
+        params: dict[str, Any] = {"lim": safe_size, "off": offset}
+        if q and q.strip():
+            where_parts.append("u.symbol_id ILIKE :q_pat")
+            params["q_pat"] = f"%{q.strip().upper()}%"
+        if feed_tier and feed_tier.strip().upper() != "ALL":
+            where_parts.append("u.feed_tier = :ft")
+            params["ft"] = feed_tier.strip().upper()
+        if dominance_side and dominance_side.strip().upper() != "ALL":
+            ds = dominance_side.strip().upper()
+            if ds == "UNAVAILABLE":
+                where_parts.append("COALESCE(f.dominance_side, 'UNAVAILABLE') = 'UNAVAILABLE'")
+            else:
+                where_parts.append("f.dominance_side = :ds")
+                params["ds"] = ds
+        where_sql = " AND ".join(where_parts)
+
+        cte_sql = """
+            WITH latest_flow AS (
+                SELECT DISTINCT ON (symbol_id)
+                    symbol_id, ts_utc, ltp, vwap, buy_pct, cvd, imb, strength_score, dominance_side
+                FROM intraday_flow_snapshots
+                ORDER BY symbol_id, ts_utc DESC
+            )
+        """
+        try:
+            with self._engine.connect() as conn:
+                total = conn.execute(
+                    text(
+                        f"{cte_sql} SELECT COUNT(*) FROM nse_universe_registry u LEFT JOIN latest_flow f ON f.symbol_id = u.symbol_id WHERE {where_sql}"
+                    ),
+                    params,
+                ).scalar() or 0
+                rows = conn.execute(
+                    text(
+                        f"""
+                        {cte_sql}
+                        SELECT u.symbol_id, u.instrument_key, u.is_fo, u.feed_tier, u.freshness_status,
+                               u.last_receive_ts_utc, f.ts_utc AS flow_ts_utc, f.ltp, f.vwap,
+                               f.buy_pct, f.cvd, f.imb, f.strength_score,
+                               COALESCE(f.dominance_side, 'UNAVAILABLE') AS dominance_side
+                        FROM nse_universe_registry u
+                        LEFT JOIN latest_flow f ON f.symbol_id = u.symbol_id
+                        WHERE {where_sql}
+                        ORDER BY u.is_fo DESC, u.symbol_id ASC
+                        LIMIT :lim OFFSET :off
+                        """
+                    ),
+                    params,
+                ).mappings().fetchall()
+                tier_rows = conn.execute(
+                    text("SELECT feed_tier, COUNT(*) AS cnt FROM nse_universe_registry WHERE is_active = TRUE GROUP BY feed_tier")
+                ).fetchall()
+                dom_rows = conn.execute(
+                    text(
+                        f"{cte_sql} SELECT COALESCE(f.dominance_side, 'UNAVAILABLE') AS side, COUNT(*) AS cnt FROM nse_universe_registry u LEFT JOIN latest_flow f ON f.symbol_id = u.symbol_id WHERE u.is_active = TRUE GROUP BY side"
+                    )
+                ).fetchall()
+            items = []
+            for r in rows:
+                d = dict(r)
+                for k in ("last_receive_ts_utc", "flow_ts_utc"):
+                    if isinstance(d.get(k), datetime):
+                        d[k] = d[k].isoformat()
+                items.append(d)
+            return {
+                "total": int(total),
+                "page": safe_page,
+                "page_size": safe_size,
+                "tier_counts": {str(r[0]): int(r[1]) for r in tier_rows},
+                "dominance_counts": {str(r[0]): int(r[1]) for r in dom_rows},
+                "items": items,
+            }
+        except Exception:
+            return {"total": 0, "page": safe_page, "page_size": safe_size, "tier_counts": {}, "dominance_counts": {}, "items": []}

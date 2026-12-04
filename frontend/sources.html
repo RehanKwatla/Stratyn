@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Data Sources</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, pillHtml } from "/js/components/shell.js";
+
+    mountShell({
+      activeId: "sources",
+      title: "Data Source Monitor",
+      onAuthenticated: async (container) => {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-title">System Services Status</div>
+            <div id="src-sys" class="controls-row">Loading…</div>
+          </div>
+          <div class="card">
+            <div class="controls-row" style="margin-bottom:10px">
+              <input id="src-sym" value="RELIANCE" placeholder="Symbol" />
+              <button class="primary" id="src-load">Check Capabilities</button>
+              <span id="src-tier" class="pill">—</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Capability</th><th>Source</th><th>Available</th><th>Freshness</th><th>Source Timestamp</th><th>Received Timestamp</th></tr></thead>
+                <tbody id="src-body"><tr><td colspan="6">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        const load = async () => {
+          const sym = (document.getElementById("src-sym").value || "RELIANCE").trim().toUpperCase();
+          const [st, src] = await Promise.all([api.getStatus(), api.getSources(sym)]);
+          document.getElementById("src-sys").innerHTML = `
+            Gateway: ${pillHtml(st.gateway, st.gateway)}
+            Python: ${pillHtml(st.python_intelligence, st.python_intelligence)}
+            TimescaleDB: ${pillHtml(st.timescaledb, st.timescaledb)}
+            Redis: ${pillHtml(st.redis, st.redis)}
+            Tredye Noti: ${pillHtml(st.tredye_noti, st.tredye_noti)}
+          `;
+          document.getElementById("src-tier").textContent = `Primary Price Tier: ${src.primary_price_feed_tier}`;
+          document.getElementById("src-body").innerHTML = (src.capabilities || []).map(c => `
+            <tr>
+              <td class="mono">${c.capability}</td>
+              <td class="mono">${c.source_name}</td>
+              <td>${pillHtml(c.available ? "AVAILABLE" : "UNAVAILABLE", c.available ? "available" : "unavailable")}</td>
+              <td>${pillHtml(c.freshness_status, c.freshness_status)}</td>
+              <td class="mono">${c.source_timestamp || "—"}</td>
+              <td class="mono">${c.received_timestamp || "—"}</td>
+            </tr>
+          `).join("") || `<tr><td colspan="6">No capability rows recorded for ${sym} yet</td></tr>`;
+        };
+        document.getElementById("src-load").onclick = load;
+        await load();
+      },
+    });
+  </script>
+</body>
+</html>

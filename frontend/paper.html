@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Paper Trading</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, fmtVal, pillHtml } from "/js/components/shell.js";
+
+    mountShell({
+      activeId: "paper",
+      title: "Paper Trading & Simulation",
+      onAuthenticated: async (container) => {
+        const sessionHistory = [];
+        container.innerHTML = `
+          <div class="banner-warn"><strong>PAPER TRADING ONLY:</strong> Simulated delivery execution via Python RiskExecutionBridge. Live brokerage execution is disabled in Rust, Python, and SQL.</div>
+          <div class="card">
+            <div class="controls-row">
+              <input id="p-sym" value="RELIANCE" placeholder="Symbol" />
+              <input id="p-price" type="number" step="0.05" value="1300" placeholder="Fill Price" />
+              <input id="p-cap" type="number" step="1000" value="100000" placeholder="Capital" />
+              <button class="primary" id="p-run">Run Selection + Paper Simulate</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Latest Simulation Outcome</div>
+              <pre id="p-out" class="mono" style="margin:0;white-space:pre-wrap">Click Run to simulate.</pre>
+            </div>
+            <div class="card">
+              <div class="card-title">Session Simulation Log <span class="pill">LOCAL SESSION</span></div>
+              <div class="kpi-sub" style="margin-bottom:8px">Note: Persisted SQL ledger history endpoint is not yet exposed by H4.4; showing current browser session runs.</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Candidate</th><th>Approved</th><th>Side</th><th>Shares</th><th>Cost</th><th>Equity</th></tr></thead>
+                  <tbody id="p-hist"><tr><td colspan="6">No simulations run yet</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("p-run").onclick = async () => {
+          const sym = (document.getElementById("p-sym").value || "RELIANCE").trim().toUpperCase();
+          const fillPrice = Number(document.getElementById("p-price").value || 1300);
+          const cap = Number(document.getElementById("p-cap").value || 100000);
+          const outEl = document.getElementById("p-out");
+          try {
+            const sel = await api.runSelection(sym, { symbol: sym, include_market_lab: false, max_age_seconds: 86400 * 3650 });
+            if (!sel.selected_candidate) {
+              outEl.textContent = `Selection returned NO_TRADE (${(sel.reason_codes || []).join(", ")}). Nothing sent to simulator.`;
+              return;
+            }
+            const sim = await api.runSimulate({
+              candidate: sel.selected_candidate,
+              fill_price: fillPrice,
+              initial_capital: cap,
+              current_cash: cap,
+              current_shares: 0,
+            });
+            outEl.textContent = JSON.stringify(sim, null, 2);
+            sessionHistory.unshift(sim);
+            document.getElementById("p-hist").innerHTML = sessionHistory.slice(0, 20).map(s => `
+              <tr>
+                <td class="mono">${s.candidate_id}</td>
+                <td>${pillHtml(s.approved ? "APPROVED" : "REJECTED", s.approved ? "bull" : "bear")}</td>
+                <td class="mono">${s.side}</td>
+                <td class="mono">${fmtVal(s.shares_delta, 2)}</td>
+                <td class="mono">${fmtVal(s.cost_paid, 2)}</td>
+                <td class="mono">${fmtVal(s.portfolio_equity, 2)}</td>
+              </tr>
+            `).join("");
+          } catch (err) {
+            outEl.textContent = err.message;
+          }
+        };
+      },
+    });
+  </script>
+</body>
+</html>

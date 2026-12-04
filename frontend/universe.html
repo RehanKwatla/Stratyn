@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — NSE Universe</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, fmtVal, pillHtml } from "/js/components/shell.js";
+
+    const WATCH_KEY = "stratyn_watchlist";
+    const getWatch = () => new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
+    const toggleWatch = sym => {
+      const s = getWatch();
+      if (s.has(sym)) s.delete(sym); else s.add(sym);
+      localStorage.setItem(WATCH_KEY, JSON.stringify([...s]));
+    };
+
+    mountShell({
+      activeId: "universe",
+      title: "NSE Equity Universe",
+      onAuthenticated: async (container) => {
+        let state = { q: "", feedTier: "ALL", dominanceSide: "ALL", page: 1, pageSize: 50, sortBy: "default" };
+        container.innerHTML = `
+          <div class="card">
+            <div class="controls-row">
+              <input id="u-search" placeholder="Search symbol (e.g. RELIANCE)" />
+              <select id="u-tier">
+                <option value="ALL">All Feed Tiers</option>
+                <option value="WS_FULL_LIVE">WS_FULL_LIVE (<=500)</option>
+                <option value="REST_POLL_ROTATED">REST_POLL_ROTATED</option>
+                <option value="TREDYE_FO">TREDYE_FO</option>
+                <option value="UNAVAILABLE">UNAVAILABLE</option>
+              </select>
+              <select id="u-dom">
+                <option value="ALL">All Flow Sides</option>
+                <option value="BULL">BULL</option>
+                <option value="BEAR">BEAR</option>
+                <option value="FLAT">FLAT</option>
+                <option value="UNAVAILABLE">UNAVAILABLE</option>
+              </select>
+              <select id="u-sort">
+                <option value="default">Sort: F&O + Symbol</option>
+                <option value="ltp">Sort: LTP (desc)</option>
+                <option value="buy_pct">Sort: Buy % (desc)</option>
+                <option value="strength">Sort: Strength (desc)</option>
+              </select>
+              <button class="primary" id="u-apply">Apply</button>
+              <span id="u-meta" class="pill" style="margin-left:auto">—</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Watch</th><th>Symbol</th><th>Instrument Key</th><th>F&O</th><th>Primary Feed Tier</th><th>Freshness</th><th>Flow</th><th>LTP</th><th>Buy %</th><th>Strength</th><th>Last Update</th></tr></thead>
+                <tbody id="u-body"><tr><td colspan="11">Loading…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="controls-row" style="margin-top:10px;justify-content:space-between">
+              <button id="u-prev">← Prev</button>
+              <span id="u-page-info" class="mono">Page 1</span>
+              <button id="u-next">Next →</button>
+            </div>
+          </div>
+        `;
+
+        const load = async () => {
+          const data = await api.getUniverse(state);
+          let items = [...(data.items || [])];
+          if (state.sortBy === "ltp") items.sort((a, b) => (b.ltp ?? -1) - (a.ltp ?? -1));
+          if (state.sortBy === "buy_pct") items.sort((a, b) => (b.buy_pct ?? -1) - (a.buy_pct ?? -1));
+          if (state.sortBy === "strength") items.sort((a, b) => (b.strength_score ?? -1) - (a.strength_score ?? -1));
+
+          const watch = getWatch();
+          document.getElementById("u-meta").textContent = `Total matching: ${data.total}`;
+          const maxPage = Math.max(1, Math.ceil((data.total || 0) / state.pageSize));
+          document.getElementById("u-page-info").textContent = `Page ${state.page} / ${maxPage}`;
+          document.getElementById("u-prev").disabled = state.page <= 1;
+          document.getElementById("u-next").disabled = state.page >= maxPage;
+
+          document.getElementById("u-body").innerHTML = items.map(r => `
+            <tr>
+              <td><button class="watch-btn" data-sym="${r.symbol_id}">${watch.has(r.symbol_id) ? "★" : "☆"}</button></td>
+              <td><a href="/stock.html?symbol=${encodeURIComponent(r.symbol_id)}"><strong>${r.symbol_id}</strong></a></td>
+              <td class="mono">${r.instrument_key}</td>
+              <td>${r.is_fo ? "F&O" : "EQ"}</td>
+              <td class="mono">${r.feed_tier}</td>
+              <td>${pillHtml(r.freshness_status, r.freshness_status)}</td>
+              <td>${pillHtml(r.dominance_side, r.dominance_side)}</td>
+              <td class="mono">${fmtVal(r.ltp)}</td>
+              <td class="mono">${fmtVal(r.buy_pct)}</td>
+              <td class="mono">${fmtVal(r.strength_score, 1)}</td>
+              <td class="mono">${r.flow_ts_utc || r.last_receive_ts_utc || "—"}</td>
+            </tr>
+          `).join("") || `<tr><td colspan="11">No matching symbols</td></tr>`;
+
+          document.querySelectorAll(".watch-btn").forEach(btn => {
+            btn.onclick = () => { toggleWatch(btn.dataset.sym); load(); };
+          });
+        };
+
+        document.getElementById("u-apply").onclick = () => {
+          state.q = document.getElementById("u-search").value.trim();
+          state.feedTier = document.getElementById("u-tier").value;
+          state.dominanceSide = document.getElementById("u-dom").value;
+          state.sortBy = document.getElementById("u-sort").value;
+          state.page = 1;
+          load();
+        };
+        document.getElementById("u-prev").onclick = () => { if (state.page > 1) { state.page--; load(); } };
+        document.getElementById("u-next").onclick = () => { state.page++; load(); };
+        await load();
+      },
+    });
+  </script>
+</body>
+</html>

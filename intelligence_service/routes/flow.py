@@ -13,6 +13,26 @@ from intelligence_service.dependencies import ServiceContainer, get_container
 router = APIRouter(prefix="/intel", tags=["flow"])
 
 
+@router.get("/flow/universe")
+def get_flow_universe(
+    q: str | None = Query(default=None),
+    feed_tier: str | None = Query(default=None),
+    dominance_side: str | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=100),
+    container: ServiceContainer = Depends(get_container),
+) -> dict[str, Any]:
+    if container.flow_engine is None:
+        raise HTTPException(status_code=503, detail="Flow engine not initialized")
+    return container.flow_engine.query_universe_page(
+        q=q,
+        feed_tier=feed_tier,
+        dominance_side=dominance_side,
+        page=page,
+        page_size=page_size,
+    )
+
+
 @router.get("/flow/{symbol}")
 def get_flow_intelligence(
     symbol: str,

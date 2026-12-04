@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATYN — Risk Monitor</title>
+  <link rel="stylesheet" href="/css/stratyn.css">
+</head>
+<body>
+  <div id="app-shell"></div>
+  <script type="module">
+    import { api } from "/js/api/client.js";
+    import { mountShell, fmtVal, pillHtml } from "/js/components/shell.js";
+
+    mountShell({
+      activeId: "risk",
+      title: "Risk Monitor (SP-05 & Deterministic Gate)",
+      onAuthenticated: async (container) => {
+        container.innerHTML = `
+          <div class="banner-warn">SP-05 is strictly non-directional risk intelligence. Final trade gating is enforced by Python's DeterministicRiskController.</div>
+          <div class="card">
+            <div class="controls-row">
+              <input id="r-sym" value="RELIANCE" placeholder="Symbol" />
+              <button class="primary" id="r-check">Evaluate Risk & Selection</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">SP-05 Risk Assessment</div>
+              <div id="r-sp05">Loading…</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Selection & NO_TRADE Gate</div>
+              <div id="r-sel">Loading…</div>
+            </div>
+          </div>
+        `;
+
+        const load = async () => {
+          const sym = (document.getElementById("r-sym").value || "RELIANCE").trim().toUpperCase();
+          try {
+            const [risk, sel] = await Promise.all([
+              api.getRisk(sym),
+              api.runSelection(sym, { symbol: sym, include_market_lab: true, max_age_seconds: 86400 * 3650 }),
+            ]);
+            document.getElementById("r-sp05").innerHTML = `
+              <div>Classification: ${pillHtml(risk.risk_classification, risk.risk_classification)}</div>
+              <div class="mono" style="margin-top:8px">Volatility Forecast: ${fmtVal(risk.volatility_forecast, 4)}</div>
+              <div class="mono">High Vol Prob: ${fmtVal(risk.high_vol_prob, 3)} · Tail Loss Prob: ${fmtVal(risk.tail_loss_prob, 3)}</div>
+              <div class="mono">Trade Suitability: ${fmtVal(risk.trade_suitability, 3)} · Uncertainty: ${fmtVal(risk.uncertainty, 3)}</div>
+              <div class="mono" style="color:var(--text-secondary);margin-top:4px">TS: ${risk.data_timestamp}</div>
+            `;
+            document.getElementById("r-sel").innerHTML = `
+              <div>Action: ${pillHtml(sel.action, sel.action === "SELECT" ? "bull" : "neutral")}</div>
+              <div class="mono" style="margin-top:8px">Reasons: ${(sel.reason_codes || []).join(", ") || "—"}</div>
+              <div class="mono">Eligible Pool: ${sel.eligible_count}</div>
+              <div class="mono" style="color:var(--text-secondary);margin-top:4px">Selected: ${sel.selected_candidate ? `${sel.selected_candidate.strategy_id} (${sel.selected_candidate.prediction_horizon})` : "NONE (NO_TRADE)"}</div>
+            `;
+          } catch (err) {
+            document.getElementById("r-sp05").textContent = err.message;
+          }
+        };
+        document.getElementById("r-check").onclick = load;
+        await load();
+      },
+    });
+  </script>
+</body>
+</html>
