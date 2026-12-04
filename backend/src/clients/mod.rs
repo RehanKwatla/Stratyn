@@ -15,7 +15,8 @@ pub async fn probe_tcp_dependency(raw_url: &str, timeout_ms: u64) -> &'static st
         return "unreachable";
     };
     for addr in addrs {
-        if let Ok(Ok(_)) = timeout(Duration::from_millis(timeout_ms), TcpStream::connect(addr)).await
+        if let Ok(Ok(_)) =
+            timeout(Duration::from_millis(timeout_ms), TcpStream::connect(addr)).await
         {
             return "ok";
         }
@@ -33,7 +34,10 @@ fn extract_host_port(raw_url: &str) -> Option<String> {
         .map(|(_, rest)| rest)
         .unwrap_or(trimmed);
     let authority = after_scheme.split('/').next()?.split('?').next()?;
-    let host_port = authority.rsplit_once('@').map(|(_, hp)| hp).unwrap_or(authority);
+    let host_port = authority
+        .rsplit_once('@')
+        .map(|(_, hp)| hp)
+        .unwrap_or(authority);
     if host_port.is_empty() {
         return None;
     }

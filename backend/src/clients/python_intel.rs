@@ -147,7 +147,12 @@ pub struct PythonIntelClient {
 }
 
 impl PythonIntelClient {
-    pub fn new(base_url: String, timeout_ms: u64, failure_threshold: u32, cooldown_secs: u64) -> Self {
+    pub fn new(
+        base_url: String,
+        timeout_ms: u64,
+        failure_threshold: u32,
+        cooldown_secs: u64,
+    ) -> Self {
         let http = Client::builder()
             .timeout(Duration::from_millis(timeout_ms))
             .build()

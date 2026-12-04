@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
       POSTGRES_DB: ${POSTGRES_DB:-stratyn}
     ports:
-      - "127.0.0.1:${TIMESCALEDB_HOST_PORT:-5433}:5432"
+      - "127.0.0.1:${TIMESCALEDB_HOST_PORT:-5434}:5432"
     volumes:
       - stratyn_timescaledb_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d:ro
