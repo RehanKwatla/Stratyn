@@ -27,14 +27,20 @@ pub fn extract_session_cookie(headers: &axum::http::HeaderMap) -> Option<String>
     None
 }
 
-/// Checks if request has a valid Bearer token or non-expired server-side session cookie.
-pub fn is_authorized(state: &AppState, headers: &axum::http::HeaderMap) -> bool {
+/// Returns true if the request carries a valid `Authorization: Bearer <api_key>` header.
+pub fn has_valid_bearer(state: &AppState, headers: &axum::http::HeaderMap) -> bool {
     if let Some(auth_val) = headers.get(AUTHORIZATION).and_then(|v| v.to_str().ok()) {
         if let Some(token) = auth_val.strip_prefix("Bearer ") {
-            if constant_time_eq(token.as_bytes(), state.config.api_key.as_bytes()) {
-                return true;
-            }
+            return constant_time_eq(token.as_bytes(), state.config.api_key.as_bytes());
         }
+    }
+    false
+}
+
+/// Checks if request has a valid Bearer token or non-expired server-side session cookie.
+pub fn is_authorized(state: &AppState, headers: &axum::http::HeaderMap) -> bool {
+    if has_valid_bearer(state, headers) {
+        return true;
     }
     if let Some(sess_id) = extract_session_cookie(headers) {
         if let Ok(mut guard) = state.sessions.lock() {
@@ -50,10 +56,11 @@ pub fn is_authorized(state: &AppState, headers: &axum::http::HeaderMap) -> bool 
     false
 }
 
-/// Validates that any `Origin` header on state-changing requests matches `Host` or configured host.
+/// Validates that any `Origin` header on state-changing requests matches `Host` or configured host,
+/// and rejects cookie-authenticated mutations that omit `Origin` (while preserving Bearer clients).
 fn validate_same_origin(state: &AppState, headers: &axum::http::HeaderMap) -> bool {
     let Some(origin_raw) = headers.get(ORIGIN).and_then(|v| v.to_str().ok()) else {
-        return true;
+        return has_valid_bearer(state, headers);
     };
     let origin_host_port = origin_raw
         .split_once("://")

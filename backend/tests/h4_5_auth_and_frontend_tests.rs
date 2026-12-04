@@ -114,6 +114,55 @@ async fn test_h45_httponly_session_auth_and_static_serving() {
         .unwrap();
     assert_eq!(r_csrf.status(), StatusCode::UNAUTHORIZED);
 
+    // 5b. Cookie-authenticated mutation with missing Origin must be rejected (401)
+    let r_missing_origin = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/v1/selection/RELIANCE")
+                .header(header::COOKIE, &cookie_pair)
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(r#"{"symbol":"RELIANCE"}"#))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(r_missing_origin.status(), StatusCode::UNAUTHORIZED);
+
+    // 5c. Cookie-authenticated mutation with same-origin Origin passes auth/CSRF (hits mock upstream 503)
+    let r_same_origin = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/v1/selection/RELIANCE")
+                .header(header::COOKIE, &cookie_pair)
+                .header(header::ORIGIN, "http://127.0.0.1:8080")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(r#"{"symbol":"RELIANCE"}"#))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(r_same_origin.status(), StatusCode::SERVICE_UNAVAILABLE);
+
+    // 5d. Non-browser Bearer mutation without Origin passes auth/CSRF (hits mock upstream 503)
+    let r_bearer_no_origin = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/v1/selection/RELIANCE")
+                .header(header::AUTHORIZATION, "Bearer h45-session-secret")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(r#"{"symbol":"RELIANCE"}"#))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(r_bearer_no_origin.status(), StatusCode::SERVICE_UNAVAILABLE);
+
     // 6. Logout invalidates the session cookie
     let r_out = app
         .clone()
