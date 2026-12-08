@@ -103,6 +103,19 @@ export class StratynApiClient {
   runSelection(symbol, payload) { return this.request(`/selection/${encodeURIComponent(symbol)}`, { method: "POST", body: payload }); }
   runSimulate(payload) { return this.request("/simulate", { method: "POST", body: payload }); }
 
+  // H6 Live Paper Trading & Portfolio Intelligence
+  getPaperStatus() { return this.request("/paper/status", { key: "paper_status" }); }
+  getPaperPortfolio() { return this.request("/paper/portfolio", { key: "paper_portfolio" }); }
+  getPaperPositions() { return this.request("/paper/positions", { key: "paper_positions" }); }
+  getPaperOrders(limit = 50) { return this.request(`/paper/orders?limit=${limit}`, { key: "paper_orders" }); }
+  getPaperFills(limit = 50) { return this.request(`/paper/fills?limit=${limit}`, { key: "paper_fills" }); }
+  getPaperPerformance() { return this.request("/paper/performance", { key: "paper_perf" }); }
+  getPaperFeedStatus() { return this.request("/paper/feed-status", { key: "paper_feed" }); }
+  startPaperEngine() { return this.request("/paper/start", { method: "POST", body: {} }); }
+  pausePaperEngine() { return this.request("/paper/pause", { method: "POST", body: {} }); }
+  executePaperDecision(payload) { return this.request("/paper/execute-decision", { method: "POST", body: payload }); }
+  cancelPaperOrder(orderId) { return this.request(`/paper/orders/${encodeURIComponent(orderId)}/cancel`, { method: "POST", body: {} }); }
+
   openEventStream({ onEvent, onStatus }) {
     const es = new EventSource(`${this.baseUrl}/events/stream`, { withCredentials: true });
     es.onopen = () => onStatus?.("CONNECTED");

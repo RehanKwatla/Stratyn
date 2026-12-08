@@ -559,6 +559,23 @@ impl PythonIntelClient {
         self.get_json(&url, request_id).await
     }
 
+    pub async fn proxy_get_json(&self, path: &str, request_id: &str) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}{}", self.base_url, path);
+        self.get_json(&url, request_id).await
+    }
+
+    pub async fn proxy_post_json(
+        &self,
+        path: &str,
+        body: &Value,
+        request_id: &str,
+    ) -> Result<Value, AppError> {
+        self.check_breaker()?;
+        let url = format!("{}{}", self.base_url, path);
+        self.post_json(&url, body, request_id).await
+    }
+
     async fn get_json<T: for<'de> Deserialize<'de>>(
         &self,
         url: &str,

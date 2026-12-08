@@ -14,71 +14,154 @@
 
     mountShell({
       activeId: "paper",
-      title: "Paper Trading & Simulation",
+      title: "Live Paper Trading & Portfolio Intelligence",
       onAuthenticated: async (container) => {
-        const sessionHistory = [];
         container.innerHTML = `
-          <div class="banner-warn"><strong>PAPER TRADING ONLY:</strong> Simulated delivery execution via Python RiskExecutionBridge. Live brokerage execution is disabled in Rust, Python, and SQL.</div>
+          <div class="banner-warn"><strong>PAPER TRADING ONLY:</strong> Simulated execution via H6 LivePaperTradingEngine &amp; SP-05. All orders and fills are SIMULATED; live brokerage execution is disabled.</div>
           <div class="card">
             <div class="controls-row">
+              <span id="h6-eng-pill">${pillHtml("LOADING", "neutral")}</span>
+              <span id="h6-sess-pill">${pillHtml("SESSION", "neutral")}</span>
+              <span id="h6-feed-pill">${pillHtml("FEED", "neutral")}</span>
+              <button id="h6-start" class="primary">Start Engine</button>
+              <button id="h6-pause">Pause Engine</button>
+              <button id="h6-refresh">Refresh</button>
+            </div>
+          </div>
+          <div class="grid-4" id="h6-kpis">
+            <div class="card"><div class="kpi-label">Initial Capital</div><div class="kpi-val" id="k-init">—</div></div>
+            <div class="card"><div class="kpi-label">Available Cash</div><div class="kpi-val" id="k-cash">—</div></div>
+            <div class="card"><div class="kpi-label">Portfolio Value</div><div class="kpi-val" id="k-val">—</div></div>
+            <div class="card"><div class="kpi-label">Total / Realized P&amp;L</div><div class="kpi-val" id="k-pnl">—</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">H5 → H6 Paper Order Execution</div>
+            <div class="controls-row">
               <input id="p-sym" value="RELIANCE" placeholder="Symbol" />
-              <input id="p-price" type="number" step="0.05" value="1300" placeholder="Fill Price" />
-              <input id="p-cap" type="number" step="1000" value="100000" placeholder="Capital" />
-              <button class="primary" id="p-run">Run Selection + Paper Simulate</button>
+              <select id="p-otype">
+                <option value="MARKET">MARKET</option>
+                <option value="LIMIT">LIMIT</option>
+                <option value="STOP_LOSS_MARKET">STOP_LOSS_MARKET</option>
+              </select>
+              <input id="p-price" type="number" step="0.05" placeholder="Limit / Stop Price (optional)" />
+              <button class="primary" id="p-exec">Run H5 Decision + Paper Order</button>
+              <button id="p-run">H4 Quick Simulate</button>
+            </div>
+            <pre id="p-out" class="mono" style="margin-top:10px;white-space:pre-wrap">Ready.</pre>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Live Paper Positions</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Symbol</th><th>Qty</th><th>Avg Entry</th><th>LTP</th><th>Unrealized P&amp;L</th><th>Status</th></tr></thead>
+                  <tbody id="h6-pos"><tr><td colspan="6">Loading...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Execution Analytics <span class="pill">SIMULATED</span></div>
+              <div id="h6-perf" class="mono" style="white-space:pre-wrap">Loading...</div>
             </div>
           </div>
           <div class="grid-2">
             <div class="card">
-              <div class="card-title">Latest Simulation Outcome</div>
-              <pre id="p-out" class="mono" style="margin:0;white-space:pre-wrap">Click Run to simulate.</pre>
-            </div>
-            <div class="card">
-              <div class="card-title">Session Simulation Log <span class="pill">LOCAL SESSION</span></div>
-              <div class="kpi-sub" style="margin-bottom:8px">Note: Persisted SQL ledger history endpoint is not yet exposed by H4.4; showing current browser session runs.</div>
+              <div class="card-title">Paper Orders</div>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Candidate</th><th>Approved</th><th>Side</th><th>Shares</th><th>Cost</th><th>Equity</th></tr></thead>
-                  <tbody id="p-hist"><tr><td colspan="6">No simulations run yet</td></tr></tbody>
+                  <thead><tr><th>Order ID</th><th>Symbol</th><th>Side</th><th>Type</th><th>Qty</th><th>Avg Fill</th><th>Status</th></tr></thead>
+                  <tbody id="h6-orders"><tr><td colspan="7">Loading...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Simulated Fills</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Fill ID</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Exec Price</th><th>Slippage</th><th>Costs</th></tr></thead>
+                  <tbody id="h6-fills"><tr><td colspan="7">Loading...</td></tr></tbody>
                 </table>
               </div>
             </div>
           </div>
         `;
 
+        async function refreshAll() {
+          try {
+            const [st, port, orders, fills, perf, feed] = await Promise.all([
+              api.getPaperStatus(),
+              api.getPaperPortfolio(),
+              api.getPaperOrders(25),
+              api.getPaperFills(25),
+              api.getPaperPerformance(),
+              api.getPaperFeedStatus(),
+            ]);
+            document.getElementById("h6-eng-pill").innerHTML = pillHtml(`ENGINE: ${st.engine_status}`, st.engine_status === "RUNNING" ? "bull" : "neutral");
+            document.getElementById("h6-sess-pill").innerHTML = pillHtml(`NSE: ${st.market_session?.state || "UNKNOWN"}`, st.market_session?.is_executable ? "bull" : "neutral");
+            document.getElementById("h6-feed-pill").innerHTML = pillHtml(`MARKET LAB LIVE:${feed.live ?? 0} DELAYED:${feed.delayed ?? 0}`, (feed.live || feed.delayed) ? "bull" : "neutral");
+
+            document.getElementById("k-init").textContent = fmtVal(port.initial_capital, 2);
+            document.getElementById("k-cash").textContent = fmtVal(port.available_cash, 2);
+            document.getElementById("k-val").textContent = port.portfolio_value !== null ? fmtVal(port.portfolio_value, 2) : "UNAVAILABLE";
+            document.getElementById("k-pnl").textContent = `${port.total_pnl !== null ? fmtVal(port.total_pnl, 2) : "—"} / ${fmtVal(port.realized_pnl, 2)}`;
+
+            const posRows = port.positions || [];
+            document.getElementById("h6-pos").innerHTML = posRows.length
+              ? posRows.map(p => `<tr><td class="mono">${p.symbol}</td><td class="mono">${fmtVal(p.net_quantity, 4)}</td><td class="mono">${fmtVal(p.avg_entry_price, 2)}</td><td class="mono">${p.current_price !== null ? fmtVal(p.current_price, 2) : "—"}</td><td class="mono">${p.unrealized_pnl !== null ? fmtVal(p.unrealized_pnl, 2) : "—"}</td><td>${pillHtml(p.status, p.status === "OPEN" ? "bull" : "neutral")}</td></tr>`).join("")
+              : `<tr><td colspan="6">No positions</td></tr>`;
+
+            document.getElementById("h6-perf").textContent = JSON.stringify(perf, null, 2);
+
+            const ordRows = orders.orders || [];
+            document.getElementById("h6-orders").innerHTML = ordRows.length
+              ? ordRows.map(o => `<tr><td class="mono">${o.order_id}</td><td class="mono">${o.symbol}</td><td class="mono">${o.side}</td><td class="mono">${o.order_type}</td><td class="mono">${fmtVal(o.filled_qty, 2)}/${fmtVal(o.requested_qty, 2)}</td><td class="mono">${o.avg_fill_price !== null ? fmtVal(o.avg_fill_price, 2) : "—"}</td><td>${pillHtml(o.status, o.status === "FILLED" ? "bull" : o.status === "REJECTED" ? "bear" : "neutral")}</td></tr>`).join("")
+              : `<tr><td colspan="7">No paper orders</td></tr>`;
+
+            const fillRows = fills.fills || [];
+            document.getElementById("h6-fills").innerHTML = fillRows.length
+              ? fillRows.map(f => `<tr><td class="mono">${f.fill_id}</td><td class="mono">${f.symbol}</td><td class="mono">${f.side}</td><td class="mono">${fmtVal(f.quantity, 2)}</td><td class="mono">${fmtVal(f.execution_price, 2)}</td><td class="mono">${fmtVal(f.slippage_amount, 2)}</td><td class="mono">${fmtVal(f.transaction_costs, 2)}</td></tr>`).join("")
+              : `<tr><td colspan="7">No simulated fills</td></tr>`;
+          } catch (err) {
+            document.getElementById("p-out").textContent = err.message;
+          }
+        }
+
+        document.getElementById("h6-start").onclick = async () => { await api.startPaperEngine(); await refreshAll(); };
+        document.getElementById("h6-pause").onclick = async () => { await api.pausePaperEngine(); await refreshAll(); };
+        document.getElementById("h6-refresh").onclick = refreshAll;
+
+        document.getElementById("p-exec").onclick = async () => {
+          const sym = (document.getElementById("p-sym").value || "RELIANCE").trim().toUpperCase();
+          const otype = document.getElementById("p-otype").value;
+          const pxRaw = document.getElementById("p-price").value;
+          const payload = { symbol: sym, order_type: otype };
+          if (pxRaw) payload.requested_price = Number(pxRaw);
+          try {
+            const res = await api.executePaperDecision(payload);
+            document.getElementById("p-out").textContent = JSON.stringify(res, null, 2);
+            await refreshAll();
+          } catch (err) {
+            document.getElementById("p-out").textContent = err.message;
+          }
+        };
+
         document.getElementById("p-run").onclick = async () => {
           const sym = (document.getElementById("p-sym").value || "RELIANCE").trim().toUpperCase();
           const fillPrice = Number(document.getElementById("p-price").value || 1300);
-          const cap = Number(document.getElementById("p-cap").value || 100000);
-          const outEl = document.getElementById("p-out");
           try {
             const sel = await api.runSelection(sym, { symbol: sym, include_market_lab: false, max_age_seconds: 86400 * 3650 });
             if (!sel.selected_candidate) {
-              outEl.textContent = `Selection returned NO_TRADE (${(sel.reason_codes || []).join(", ")}). Nothing sent to simulator.`;
+              document.getElementById("p-out").textContent = `Selection returned NO_TRADE (${(sel.reason_codes || []).join(", ")}).`;
               return;
             }
-            const sim = await api.runSimulate({
-              candidate: sel.selected_candidate,
-              fill_price: fillPrice,
-              initial_capital: cap,
-              current_cash: cap,
-              current_shares: 0,
-            });
-            outEl.textContent = JSON.stringify(sim, null, 2);
-            sessionHistory.unshift(sim);
-            document.getElementById("p-hist").innerHTML = sessionHistory.slice(0, 20).map(s => `
-              <tr>
-                <td class="mono">${s.candidate_id}</td>
-                <td>${pillHtml(s.approved ? "APPROVED" : "REJECTED", s.approved ? "bull" : "bear")}</td>
-                <td class="mono">${s.side}</td>
-                <td class="mono">${fmtVal(s.shares_delta, 2)}</td>
-                <td class="mono">${fmtVal(s.cost_paid, 2)}</td>
-                <td class="mono">${fmtVal(s.portfolio_equity, 2)}</td>
-              </tr>
-            `).join("");
+            const sim = await api.runSimulate({ candidate: sel.selected_candidate, fill_price: fillPrice, initial_capital: 100000, current_cash: 100000, current_shares: 0 });
+            document.getElementById("p-out").textContent = JSON.stringify(sim, null, 2);
           } catch (err) {
-            outEl.textContent = err.message;
+            document.getElementById("p-out").textContent = err.message;
           }
         };
+
+        await refreshAll();
       },
     });
   </script>

@@ -20,7 +20,7 @@ from intelligence_service.flow_engine import (
     TredyeDataAdapter,
     TredyeEventAdapter,
 )
-from intelligence_service.routes import candidates, flow, health, market, orchestration, risk, selection, simulation
+from intelligence_service.routes import candidates, flow, health, market, orchestration, paper, risk, selection, simulation
 from intelligence_service.services.intelligence import IntelligenceEngine
 from intelligence_service.services.orchestration import OrchestrationService
 from intelligence_service.services.storage import StorageService
@@ -135,6 +135,7 @@ def create_app(
     app.include_router(simulation.router)
     app.include_router(market.router)
     app.include_router(orchestration.router)
+    app.include_router(paper.router)
     return app
 
 

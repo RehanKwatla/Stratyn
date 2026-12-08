@@ -36,6 +36,13 @@ use crate::{
             orchestration_decisions_handler, orchestration_portfolio_handler,
             orchestration_status_handler,
         },
+        paper::{
+            paper_cancel_order_handler, paper_execute_decision_handler, paper_feed_status_handler,
+            paper_fills_handler, paper_market_status_handler, paper_order_detail_handler,
+            paper_orders_handler, paper_pause_handler, paper_performance_handler,
+            paper_portfolio_handler, paper_positions_handler, paper_resume_handler,
+            paper_start_handler, paper_status_handler, paper_trades_handler,
+        },
     },
     state::AppState,
 };
@@ -70,6 +77,28 @@ pub fn build_router(state: AppState) -> Router {
         .route(
             "/orchestration/portfolio",
             get(orchestration_portfolio_handler),
+        )
+        // H6 Live Paper Trading routes
+        .route("/paper/status", get(paper_status_handler))
+        .route("/paper/portfolio", get(paper_portfolio_handler))
+        .route("/paper/positions", get(paper_positions_handler))
+        .route("/paper/orders", get(paper_orders_handler))
+        .route("/paper/orders/:order_id", get(paper_order_detail_handler))
+        .route(
+            "/paper/orders/:order_id/cancel",
+            post(paper_cancel_order_handler),
+        )
+        .route("/paper/fills", get(paper_fills_handler))
+        .route("/paper/trades", get(paper_trades_handler))
+        .route("/paper/performance", get(paper_performance_handler))
+        .route("/paper/market-status", get(paper_market_status_handler))
+        .route("/paper/feed-status", get(paper_feed_status_handler))
+        .route("/paper/start", post(paper_start_handler))
+        .route("/paper/pause", post(paper_pause_handler))
+        .route("/paper/resume", post(paper_resume_handler))
+        .route(
+            "/paper/execute-decision",
+            post(paper_execute_decision_handler),
         )
         // Backward-compatible H3 aliases
         .route("/intel/candidates/:symbol", get(intel_candidates_handler))
